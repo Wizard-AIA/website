@@ -20,6 +20,10 @@ export const RELEASES: Release[] = [
     date: "2026-12-03",
     highlights: [
       {
+        title: "Back Up Your History First",
+        body: "Upgrading does not carry over sessions, chat history, memory or uploaded files, and Homebrew deletes the old folder. The v1.0.16 release notes give the steps to copy them across.",
+      },
+      {
         title: "Wizard Never Switches on Your Behalf",
         body: "Changing data mode no longer moves a role to another provider or model, and a failed model is not swapped for another. Wizard names the model and the reason and asks you to pick.",
       },
