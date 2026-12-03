@@ -21,7 +21,7 @@ export const RELEASES: Release[] = [
     highlights: [
       {
         title: "Back Up Your History First",
-        body: "Upgrading does not carry over sessions, chat history, memory or uploaded files, and Homebrew deletes the old folder. The v1.0.16 release notes give the steps to copy them across.",
+        body: "Upgrading does not carry over chat history, memory or uploaded files, and Homebrew deletes the old folder. The v1.0.16 release notes give the steps to copy them across.",
       },
       {
         title: "Wizard Never Switches on Your Behalf",
