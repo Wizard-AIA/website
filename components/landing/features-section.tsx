@@ -24,7 +24,7 @@ const features = [
   {
     number: "04",
     title: "Local by default, Cloud when needed",
-    description: "Runs 100% locally with zero bytes outbound using Ollama or LM Studio. Seamlessly escalates to Gemini, Claude, or OpenAI with automatic schema-only privacy redaction.",
+    description: "Runs 100% locally with zero bytes outbound using Ollama or LM Studio. Seamlessly escalates to Gemini, Claude, or OpenAI with dataset rows withheld by default (best effort).",
     stats: { value: "0", label: "bytes sent by default" },
   },
 ];

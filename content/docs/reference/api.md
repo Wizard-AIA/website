@@ -11,7 +11,7 @@ Interactive OpenAPI 3.1 documentation is served live on your instance at **`http
 | Header | Required | Purpose | Example |
 |---|:---:|---|---|
 | `X-Session-Id` | Optional | Binds the request to an existing analytical session. Auto-created if omitted. | `7ce22de891044f8e82342468aafe940c` |
-| `X-API-Key` | Conditional | Required for mutating routes when `API_KEY` is configured in `backend/.env`. | `wiz_secret_key_994` |
+| `X-API-Key` | Conditional | Required on data and control routes when `API_KEY` is configured in `backend/.env`; health and metrics routes do not need it. A browser WebSocket, which cannot set headers, sends it as the subprotocol `wizard-api-key.<base64url>` beside `wizard.chat.v1`. | `wiz_secret_key_994` |
 | `Content-Type` | Yes | Standard MIME type for JSON payloads (`application/json`) or multipart uploads. | `application/json` |
 
 ---
@@ -42,6 +42,26 @@ Interactive OpenAPI 3.1 documentation is served live on your instance at **`http
 ### Skills & Knowledge
 - `GET /api/skills`: Returns all discovered built-in, user, and project skills.
 - `POST /api/skills/install`: Stages and imports an external skill from a Git URL.
+
+### Saved Sessions
+- `GET /api/sessions`: Lists saved sessions.
+- `POST /api/sessions/{session_id}/resume`: Resumes one.
+- `GET /api/sessions/{session_id}/export`: Downloads a session bundle.
+
+With a shared `API_KEY`, anyone who has the key can resume or export any session.
+
+### Workflows & Read-Only SQL
+- `POST /api/workflows`, `GET /api/workflows`, `GET /api/workflows/{run_id}`: Create, list and read durable workflow runs.
+- `GET /api/workflows/{run_id}/events`: Server-Sent Events for one run.
+- `POST /api/workflows/{run_id}/pause`, `/resume`, `/cancel`: Control a run.
+- `POST /api/workflows/{run_id}/nodes/{node_id}/decide`: Approve or deny a paused step.
+- `GET /api/workflows/swarm/tree`: The sub-agent tree.
+- `POST /api/workflows/sql`: A read-only `SELECT`, `WITH` or `EXPLAIN` over session tables and saved connections.
+
+### What the responses say when something is limited
+- A data-mode change lists `blocked_roles`: roles the mode forbids, refused until you pick a model.
+- A document upload returns `warnings`, for example that its text goes to a cloud provider under "Summaries only".
+- `GET /api/config` returns `embeddings_error` when the embedding model has failed.
 
 ### Analytical Turn Execution
 - `POST /api/chat`: Executes a synchronous analytical turn and returns the complete synthesized response with code and citations. Includes idempotency locking.
