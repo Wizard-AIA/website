@@ -38,8 +38,9 @@ Wizard is engineered around deterministic containment, graceful degradation, and
 - **Root Cause**: Since v1.0.14 every provider client is part of the base install (`requirements.txt`), so this means the environment was built without it: an older install, or a hand-built environment.
 - **Remediation**: Run `wizard update`, or `uv pip install -r requirements.txt`. To carry on without a cloud provider, set `API_PROVIDER=ollama`.
 
-### Embedding Server Backoff & Lexical Fallback
-- **Behavior**: If an embedding endpoint (e.g. `embeddinggemma` on Ollama) is unreachable or fails during indexing, Wizard does not crash. It applies exponential backoff and automatically falls back to an in-process lexical hashing encoder to preserve RAG retrieval functionality.
+### Embedding Model Failure
+- **Behavior**: If the embedding model cannot be reached or fails, search keeps working with a local sentence-transformers model, or by keywords if there is none. Wizard names the failed model, the reason and what is standing in: on document upload, during a question that searches documents, and on the Settings page.
+- **Remediation**: Fix the model, or pick another with `EMBEDDING_PROVIDER` and `EMBEDDING_REMOTE_MODEL`.
 
 ---
 
@@ -53,10 +54,15 @@ Wizard is engineered around deterministic containment, graceful degradation, and
   ```
 
 ### Docker Daemon Unreachable Under `EXECUTION_BACKEND=docker`
-- **Behavior**: Wizard logs a degradation warning and safely switches runtime containment to the Host OS Sandbox (`HOST_SANDBOX=best-effort`) instead of falling back to insecure in-process mode.
+- **Behavior**: The code is not run and the message says why. Wizard does not switch to the host sandbox or run the code in its own process.
+- **Remediation**: Start Docker, or change `EXECUTION_BACKEND` yourself.
+
+### The Code Sandbox Cannot Start
+- **Behavior**: The code is not run and the message says why.
+- **Remediation**: Fix the cause and ask again. `wizard doctor` reports what this machine can enforce.
 
 ### Linux Landlock & Seccomp Availability
-- **Behavior**: On Linux kernels prior to 5.13 lacking Landlock LSM support, Wizard enforces Seccomp-BPF socket filters and process namespace isolation, reporting `"Landlock unsupported, fallback to process namespace isolation"` in `wizard doctor`.
+- **Behavior**: Kernels older than 5.13 have no Landlock, so files are not confined by the kernel. With `HOST_SANDBOX=best-effort` code runs with the controls that are available; with `require` it is refused.
 
 ### Permission Grants Restarting Execution Children
 - **Behavior**: When an interactive consent grant widens directory access (`allowed_roots`), the execution child process is restarted to bake the new OS security profile into the kernel table from inception. Intermediary Python runtime variables are reset, but loaded datasets are automatically rehydrated into memory.
@@ -82,9 +88,9 @@ Wizard is engineered around deterministic containment, graceful degradation, and
   you didn't pick. A plan step that would search the web is dropped with a
   warning instead of turned into a consent prompt — there's no consent that
   would make it allowed.
-- **Switching data mode clears role assignments the new mode forbids.**
-  The alternative would be your very next question simply failing, which
-  would make a safer setting read as a broken app.
+- **Switching data mode never picks a model for you.** Roles the new mode
+  forbids are named, and refused until you choose. Wizard does not move your
+  work to a provider you did not ask for.
 - **Redaction is decided per prompt, not once per turn.** Under a mixed
   setup (cloud planner, local code generator), the same turn can send a
   redacted prompt to one model and an unredacted one to the other.

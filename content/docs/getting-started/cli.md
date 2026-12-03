@@ -49,7 +49,7 @@ wizard init [flags]
 | Flag | Type | Description | Default |
 |---|---|---|---|
 | `--provider` | `string` | Configures the primary LLM provider: `ollama`, `lmstudio`, `gemini`, `anthropic`, `openai`, or `custom_gateway`. | `ollama` |
-| `--data-mode` | `string` | Configures privacy policy: `local-only` (zero cloud egress), `hybrid` (redacted cloud queries), or `cloud-only`. | `local-only` |
+| `--data-mode` | `string` | Sets `DATA_MODE`: `local-only` (no cloud model calls), `hybrid`, or `cloud-only`. Empty leaves it to follow the provider. | `""` |
 | `--embedding-provider` | `string` | Configures the embedding provider: `ollama`, `lmstudio`, `openai`, `gemini`, or `custom_gateway`. Empty follows `--provider`. | `""` (follows provider) |
 | `--embedding-model` | `string` | Pins the vector embedding model (e.g. `nomic-embed-text`, `bge-m3`, `text-embedding-3-small`). | `""` (auto-discover/default) |
 | `--manager-model` | `string` | Pins the Manager reasoning model (e.g. `qwen3:8b`, `gemini-2.5-flash`, `claude-3-5-sonnet-20241022`). | `qwen3:8b` |
@@ -61,6 +61,8 @@ wizard init [flags]
 | `--gateway-url` | `string` | Sets OpenAI-compatible gateway endpoint URL (Groq, Together, vLLM, OpenRouter). | `""` |
 | `--gateway-key` | `string` | Injects authentication bearer token for custom gateway. | `""` |
 | `--base-url` | `string` | Overrides base URL for the active provider. | `""` |
+| `--profile` | `string` | What gets installed: `cloud` (core server, DuckDB, sqlite-vec) or `local` / `full` (adds the local analysis toolkit). `wizard update` keeps the choice. | `cloud` |
+| `--database-driver` | `string` | `postgres` adds the PostgreSQL driver (`psycopg`, LGPL). | `""` |
 | `--interactive` | `bool` | Forces the guided setup prompts even when other flags are supplied. | `false` |
 | `--non-interactive` | `bool` | Disables prompts for scripts and CI; missing values use defaults. | `false` |
 | `--lmstudio-key` | `string` | Injects an LM Studio API key when the provider requires one. | `""` |
@@ -168,6 +170,17 @@ wizard update          # apply the available release or update a source checkout
 
 ---
 
+### Headless commands
+These talk to a running backend (`--url`, default `http://127.0.0.1:8000`) and work outside a checkout. Add `--api-key` if `API_KEY` is set.
+
+| Command | What it does |
+|---|---|
+| `wizard run --goal "..."` | Runs one question, optionally uploading `--data` first. `--workflow` runs it as a durable workflow; `--json` for scripts. |
+| `wizard run-follow --run-id <id> --session <sid>` | Follows a running workflow's events. |
+| `wizard workflow <list\|status\|pause\|resume\|cancel\|swarm\|gate\|approve\|deny>` | Inspects and controls workflow runs and approval gates. |
+| `wizard sessions <list\|resume\|export>` | Lists, resumes and exports saved sessions. |
+| `wizard mcp` | A local stdio MCP server. Sessions, datasets and runs are denied unless you pre-authorize them. |
+
 ### `wizard skills`
 Manages the modular corporate skill ecosystem. Allows installing, updating, inspecting, and removing analytical skills with security scanning.
 
@@ -213,7 +226,7 @@ Outputs the CLI version and the backend API compatibility target. It makes no ne
 
 ```bash
 wizard version            # also: wizard --version
-# Output: wizard CLI v1.0.15, backend API compat v4.0.0
+# Output: wizard CLI v1.0.16, backend API compat v4.0.0
 ```
 
 Global flags go before the command: `wizard --no-color doctor`, `wizard --verbose update`. `NO_COLOR` also disables colour, and `wizard help <command>` shows a command's flags.

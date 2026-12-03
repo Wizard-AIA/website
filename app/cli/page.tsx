@@ -146,7 +146,7 @@ const CLI_COMMANDS = [
     command: "wizard version",
     badge: "Metadata",
     summary: "Prints the CLI version and the backend API it targets.",
-    description: "For example: wizard CLI v1.0.15, backend API compat v4.0.0. Makes no network request; use wizard update --check to look for a newer release.",
+    description: "For example: wizard CLI v1.0.16, backend API compat v4.0.0. Makes no network request; use wizard update --check to look for a newer release.",
     flags: [],
   },
 ]
@@ -169,7 +169,7 @@ const SETUP_RECIPES = [
   {
     name: "Enterprise Hybrid Mode",
     icon: Layers,
-    tagline: "Cloud reasoning with strict row-level data redaction.",
+    tagline: "Cloud reasoning with data rows withheld (best effort).",
     command: "wizard init --data-mode hybrid --anthropic-key sk-ant-... --provider anthropic",
     notes: "Raw datasets remain strictly on host; only masked schemas and metadata reach the cloud manager.",
   },

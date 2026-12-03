@@ -6,63 +6,47 @@ In enterprise analytics, data residency and confidentiality are non-negotiable. 
 
 ## 1. The Three Governance Modes
 
-Governed by `DATA_MODE` in `backend/.env` or configured per-session:
+Set `DATA_MODE` in `backend/.env`, or switch it in the app. It is one setting for the whole install: a switch is saved and applies to every session. Left empty, it is `cloud-only` when `API_PROVIDER` is a cloud provider and `local-only` otherwise.
 
-| Mode | Air-Gap Guarantee | Cloud Model Call Policy | Data Egress Behavior |
-|---|:---:|---|---|
-| **`local-only`** *(Default)* | **100% Air-Gapped** | **STRICTLY PROHIBITED**: Calling an external API raises `DataModeViolation`. | Zero outbound traffic. Web search tools are completely disabled. Embeddings run locally. |
-| **`hybrid`** | **Selective Redaction** | **PERMITTED BY ROLE**: Cloud Manager (reasoning) + Local Worker (code execution) or vice versa. | Raw row data is dynamically stripped via the Redaction Engine before cloud submission. |
-| **`cloud-only`** | **Frontier Cloud** | **ENABLED**: Directly dispatches prompts to Gemini, Claude, OpenAI, or custom gateways. | Full prompt telemetry with token and financial usage tracking. |
+| Mode | Which providers a role may use | What leaves your machine |
+|---|---|---|
+| **`local-only`** | Local ones only. A cloud or remote provider is refused. | No prompts, embeddings or web searches. Downloads you start yourself (models, packages, skills) still use the network. |
+| **`hybrid`** | Local or cloud, role by role. | Prompts for cloud roles, filtered under "Summaries only". |
+| **`cloud-only`** | Cloud or remote ones. | Prompts for every role, filtered under "Summaries only". |
 
 ---
 
 ## 2. Hard Security Boundaries vs "Silent Fallbacks"
 
-In Wizard, privacy boundaries are enforced as deterministic policy checks, never as soft preference hints:
+The mode is checked at the one place every model call passes through. A call the mode forbids is refused with the mode, the role and the provider named.
 
-```python
-# Code snippet representing runtime enforcement in LLMProvider
-if session.data_mode == "local-only" and provider.is_cloud:
-    raise DataModeViolation(
-        f"{provider.name} is a cloud provider and this session is set to local-only. "
-        "It cannot be used for the manager or worker role."
-    )
-```
-
-If a user switches a live session to `local-only`, any active cloud model assignments are immediately revoked from the session state to prevent accidental leakage on subsequent queries.
+**Switching mode never moves a role to another provider or model.** Roles the new mode forbids are named on screen and their calls are refused until you pick a model. A switch to `local-only` with no local provider at all is refused.
 
 ---
 
-## 3. Dynamic Semantic Redaction Engine
+## 3. "Summaries only" (`DATA_SCHEMA_ONLY`, on by default)
 
-When operating in `hybrid` mode where a cloud model serves as the **Manager** (planner) and a local model operates as the **Worker** (coder), Wizard activates the **Prompt Redaction Engine**:
+When a prompt is going to a cloud provider, Wizard filters it on your machine first. It is decided per prompt: with a cloud manager and a local worker, the planner's prompt is filtered and the coder's is not.
 
-```diagram
-Raw Ingested Dataset (e.g. payroll.csv)
-├── Employee Name: "Jane Doe" ───────────────► REDACTED (Withheld)
-├── Base Salary: $185,000 ──────────────────► REDACTED (Withheld)
-├── Department: "Engineering" ──────────────► REDACTED (Replaced with distinct count: 6)
-├── Column Names & Types ───────────────────► PRESERVED (string, float64, int32)
-└── Null Value Ratios ──────────────────────► PRESERVED (0.0% nulls)
-```
+**What the cloud model gets:** table and column names, types, null rates, computed summaries, grouped totals and category labels, and the error type and line when code fails.
 
-### What Cloud Prompts Carry Under Redaction:
-1. **Schema & Structural Metadata**: Table names, column names, resolved data types, row counts.
-2. **Missingness & Distribution Metrics**: Null percentages, column sparsity.
-3. **Explicit Masking Invariant**: The cloud model receives an explicit instruction: `"Cell values have been withheld under corporate data protection policy. Author code to compute calculations directly on the execution node."`
+**What is withheld:** data rows, column dumps, email addresses, and values of identifier, contact, person-name and free-text columns. In an answer you still see your own values: the model writes a numbered placeholder and Wizard fills it in locally.
 
-### Granular Source-Level Overrides:
-Privacy policies can be attached to individual data sources. For example, a public `country_codes.csv` table can be marked `unrestricted` while an adjoining `patient_records.parquet` is pinned to `strict-redaction`.
+**What it does not cover:**
+- **What you type** is sent as you typed it.
+- **Reference documents** you attach are sent as text, with recognised secrets and identifiers masked in prompts. The upload says so.
+- **Small lookup tables** (a code and its name) are treated as reference data.
+- It is **best effort, not anonymisation**. A transformed or rounded value is not recognised, and an aggregate can imply something about a person. If data must not leave the machine, use `local-only`.
+
+You can turn it on or off for one dataset or one connection, or leave it following the session default.
 
 ---
 
-## 4. Vector Embeddings & Tri-Model Privacy Governance
+## 4. Embeddings (document, memory and skill search)
 
-Text chunks indexed for Retrieval-Augmented Generation (RAG), table schema indexing, and skill discovery adhere to the session's active data mode:
-- **`local-only` Mode:** Cloud embedding providers (OpenAI, Gemini, Custom Gateways) are strictly forbidden. The system utilizes local Ollama embeddings (`nomic-embed-text`, `bge-m3`), in-process sentence-transformers (`all-MiniLM-L6-v2`), or cascades safely to the deterministic Blake2b hashing encoder.
-- **`hybrid` Mode:** Users may choose high-dimensional cloud embeddings (such as OpenAI `text-embedding-3-small` or Gemini `text-embedding-004`). Prompt text is subjected to statistical schema redaction (`should_redact`), guaranteeing raw cell contents are stripped before reaching external embedding APIs.
-- **`cloud-only` Mode:** All three roles (Manager, Worker, Embeddings) communicate over encrypted HTTPS endpoints with token budgeting and financial telemetry.
-- **Offline Fallback Guarantee:** If network connectivity drops or a model is uninstalled, the embedding role automatically falls back to an instant zero-disk 384-dimensional Blake2b hashing encoder without analytical interruption.
+- **`local-only`:** cloud embedders are not used.
+- **`hybrid` and `cloud-only`:** a remote embedder, if you use one, receives the text **as written**, including whole reference documents and your questions. "Summaries only" does not filter embedding requests. Set `EMBEDDINGS_REMOTE_ENABLED=false` to embed on this machine only.
+- **When the embedder fails or is not allowed:** Wizard uses a local sentence-transformers model if one is installed, otherwise search ranks by keywords (BM25). A failure is shown with the model and the reason.
 
 ---
 

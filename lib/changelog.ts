@@ -13,6 +13,43 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "v1.0.16",
+    tag: "v1.0.16",
+    kind: "feature",
+    title: "Your Models, Your Choice, and a Tighter Sandbox",
+    date: "2026-12-03",
+    highlights: [
+      {
+        title: "Back Up Your History First",
+        body: "Upgrading does not carry over chat history, memory or uploaded files, and Homebrew deletes the old folder. The v1.0.16 release notes give the steps to copy them across.",
+      },
+      {
+        title: "Wizard Never Switches on Your Behalf",
+        body: "Changing data mode no longer moves a role to another provider or model, and a failed model is not swapped for another. Wizard names the model and the reason and asks you to pick.",
+      },
+      {
+        title: "Code Runs Contained or Not at All",
+        body: "The macOS sandbox now works; before, generated code ran unconfined. If a sandbox or Docker cannot start, the code is refused with the reason and never runs inside Wizard itself.",
+      },
+      {
+        title: "Less Reaches a Cloud Model",
+        body: "\"Summaries only\" now filters printed output and error messages too. It is best effort, and attached documents are not covered: the upload says so.",
+      },
+      {
+        title: "Workflows, SQL and Headless Runs",
+        body: "Durable multi-step workflows with approval gates, read-only SQL over your tables and connections, saved sessions, and the `wizard run`, `workflow`, `sessions` and `mcp` commands.",
+      },
+      {
+        title: "Failures Are Shown",
+        body: "Failed web searches, embedding models, skipped cleaning and dropped CSV rows are reported instead of passing silently.",
+      },
+      {
+        title: "After Upgrading",
+        body: "Reload open browser tabs. With Docker Compose, rebuild both images and remove the old sandbox image. The first search re-indexes older documents.",
+      },
+    ],
+  },
+  {
     version: "v1.0.15",
     tag: "v1.0.15",
     kind: "feature",

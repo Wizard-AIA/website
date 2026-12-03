@@ -21,7 +21,7 @@ Every line of Python code authored by Wizard passes through two independent secu
 │  - macOS: Apple Seatbelt (SBPL) deny-all profile             │
 │  - Linux: Landlock LSM + Seccomp-BPF socket denial           │
 │  - Windows: Job Object limits + Low-Integrity token          │
-│  - Docker: Ephemeral container with read-only rootfs         │
+│  - Docker: Ephemeral container, capabilities dropped         │
 └──────────────────────────────┬───────────────────────────────┘
                                │
                                ▼
@@ -60,7 +60,9 @@ Selected via `EXECUTION_BACKEND` in `backend/.env`:
 Spawns an isolated Python subprocess daemon per session over a loopback socket. Operating system containment is governed by `HOST_SANDBOX`:
 - `off`: Spawns standard subprocess with no OS policy applied (development only).
 - `best-effort` *(Default)*: Applies all kernel security capabilities supported by the host.
-- `require`: Refuses to launch unless the kernel enforces hardware/OS isolation.
+- `require`: Refuses to run code unless the kernel enforces file and network isolation.
+
+If the runtime cannot start, in any of these modes, the code is refused with the reason.
 
 #### Platform-Specific Isolation Mechanisms:
 - **macOS (Apple Seatbelt)**: Applies an SBPL sandbox profile denying unauthorized file writes, network sockets, and Mach service lookups.
@@ -71,19 +73,18 @@ Spawns an isolated Python subprocess daemon per session over a loopback socket. 
 
 ### 2. Containerized Docker Backend (`EXECUTION_BACKEND=docker`)
 Spawns a dedicated Docker micro-container per session with full cgroups isolation:
-- **Read-Only Root Filesystem**: Mounts the container rootfs as read-only (`read_only=True`), preventing modification of base runtime libraries.
-- **Unprivileged Non-Root User**: Runs as `user="1000:1000"` with `cap_drop=["ALL"]` and `security_opt=["no-new-privileges:true"]`.
-- **Docker Socket Mount Prevention**: Hardened `validate_container_config` blocks `/var/run/docker.sock` from ever being mounted into sandbox containers, preventing container breakout attacks.
-- **Memory Ceiling (`SANDBOX_MEM_LIMIT=2g`)**: Prevents out-of-memory exhaustion of the host machine.
-- **PIDs Limit (`SANDBOX_PIDS_LIMIT=256`)**: Prevents fork bombs or runaway multithreading.
-- **Network Disablement (`SANDBOX_NETWORK_DISABLED=true`)**: Drops the `eth0` container interface, preventing any network egress.
+- **Dropped privileges**: `cap_drop=["ALL"]` and `no-new-privileges`. The process is root inside the container and the container filesystem is writable.
+- **Only the session workspace is mounted**, and a configuration that would mount the Docker socket is refused.
+- **Memory ceiling** (`SANDBOX_MEM_LIMIT`, default `2g`) and **process limit** (`SANDBOX_PIDS_LIMIT`, default `256`).
+- **Network**: set `SANDBOX_NETWORK_DISABLED=true` to cut it. It is on by default.
+- **Optional gVisor** through `SANDBOX_DOCKER_RUNTIME=runsc`.
 
-> **Graceful Degradation Guarantee**: If `EXECUTION_BACKEND=docker` is configured but the Docker daemon is unreachable, Wizard logs a degradation warning and automatically activates the Host OS sandbox rather than failing the user's turn.
+> If Docker is unreachable, code is refused with the reason. Wizard does not switch to another backend on its own.
 
 ---
 
 ### 3. In-Process Mode (`EXECUTION_BACKEND=inprocess`)
-Executes code in the API thread with stripped builtins. Strictly reserved for CI unit tests with mock execution. Production sessions will never default to in-process mode.
+Executes code inside the API process with no boundary. It is for tests, and is only used when you set it yourself.
 
 ---
 

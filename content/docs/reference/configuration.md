@@ -27,14 +27,15 @@ Settings resolve with deterministic precedence (highest to lowest):
 | Variable | Type | Default | Description |
 |---|---|---|---|
 | `API_PROVIDER` | `string` | `ollama` | Default inference provider: `ollama`, `lmstudio`, `gemini`, `anthropic`, `openai`, or `custom_gateway`. |
-| `DATA_MODE` | `string` | `local-only` | Session privacy mode: `local-only` (100% air-gapped), `hybrid` (redacted), or `cloud-only`. |
+| `DATA_MODE` | `string` | `""` | `local-only`, `hybrid` or `cloud-only`. Empty follows `API_PROVIDER`: `cloud-only` for a cloud provider, `local-only` otherwise. |
+| `DATA_SCHEMA_ONLY` | `bool` | `true` | "Summaries only": filters dataset values out of cloud-bound prompts. Best effort; documents are not covered. |
 | `MODEL_NAME` | `string` | `""` | Pins the Manager reasoning model (e.g. `qwen3:8b`, `gemini-2.5-flash`). Empty = auto-select. |
 | `WORKER_MODEL_NAME` | `string` | `""` | Pins the Worker coding model (e.g. `qwen2.5-coder:7b`). |
 | `EMBEDDING_PROVIDER` | `string` | `""` | Pins vector embedding provider: `ollama`, `lmstudio`, `openai`, `gemini`, `custom_gateway`, `none`. Empty follows `API_PROVIDER`. |
 | `EMBEDDING_REMOTE_MODEL` | `string` | `""` | Pins remote embedding model id (e.g. `nomic-embed-text`, `text-embedding-3-small`). Empty = auto-discover. |
-| `EMBEDDINGS_REMOTE_ENABLED`| `bool` | `true` | When true, attempts provider or local sentence-transformers before falling back to Blake2b. |
+| `EMBEDDINGS_REMOTE_ENABLED`| `bool` | `true` | When false, text is never sent to a remote embedder. |
 | `EMBEDDINGS_FORCE_FALLBACK`| `bool` | `false` | When true, forces deterministic 384-dimensional Blake2b lexical hashing encoder. |
-| `RAG_ENABLED` | `bool` | `false` | Enables semantic document retrieval across uploaded PDF/DOCX attachments. |
+| `RAG_ENABLED` | `bool` | `true` | Enables semantic document retrieval across uploaded PDF/DOCX attachments. |
 | `VISION_MODEL_NAME` | `string` | `""` | Model used for visual chart inspection and aesthetic critique (e.g. `llama3.2-vision`). |
 | `TEMPERATURE` | `float` | `0.0` | Sampling temperature for analytical determinism. |
 | `MAX_TOKENS` | `int` | `4096` | Upper token generation limit per completion turn. |

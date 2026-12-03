@@ -65,7 +65,7 @@ Wizard decouples analytical intelligence into three first-class, independently c
 - **Core Responsibility:** Strategic planning, hypothesis formation, investigation depth control, subagent branching, and synthesizing verified analytical reports.
 - **Topologies:**
   - **Local:** Runs locally on Ollama or LM Studio (`qwen3:8b`, `llama3.1:8b`). 100% private.
-  - **Hybrid / Cloud:** Uses frontier cloud models (Claude 3.5 Sonnet, GPT-4o, Gemini 2.5 Flash/Pro) with automatic statistical schema redaction.
+  - **Hybrid / Cloud:** Uses frontier cloud models (Claude 3.5 Sonnet, GPT-4o, Gemini 2.5 Flash/Pro) Cloud-bound prompts are filtered under "Summaries only" (on by default).
 
 ### 2. Worker Role (`WORKER_MODEL_NAME`)
 - **Core Responsibility:** Authoring precision Python, DuckDB, and Polars code, executing queries, parsing execution tracebacks, and iterating on errors until intermediate data is valid.
@@ -77,9 +77,8 @@ Wizard decouples analytical intelligence into three first-class, independently c
 - **Core Responsibility:** Vectorizing document chunks (PDF/DOCX), indexing table schemas, retrieving community skills, and computing cosine similarities for analytical RAG.
 - **Topologies:**
   - **Local:** Dedicated local embeddings via Ollama (`nomic-embed-text`, `bge-m3`) or in-process models (`all-MiniLM-L6-v2`).
-  - **Cloud:** High-dimensional vector models (OpenAI `text-embedding-3-small` / `text-embedding-3-large`, Google `text-embedding-004`).
-  - **Hybrid:** Local Manager/Worker with cloud embeddings under strict schema redaction policies.
-  - **Deterministic Offline Fallback:** When no model server is reachable, Wizard automatically cascades to an instant, zero-disk 384-dimensional Blake2b deterministic hashing encoder.
+  - **Cloud:** An embedding model on your provider, discovered automatically or pinned with `EMBEDDING_REMOTE_MODEL`. It receives the text as written: "Summaries only" does not filter embedding requests.
+  - **When it fails or is not allowed:** A local sentence-transformers model if installed, otherwise keyword (BM25) ranking, with the failure shown.
 
 ---
 
