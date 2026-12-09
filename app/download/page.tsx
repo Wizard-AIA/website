@@ -1,17 +1,18 @@
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import Link from "next/link"
-import { Download, FileCheck, Info, Container, Github } from "lucide-react"
+import { ArrowUpRight, Download, FileCheck, Info, Container, Github } from "lucide-react"
 import { Navigation } from "@/components/landing/navigation"
 import { FooterSection } from "@/components/landing/footer-section"
 import { CopyCommand } from "@/components/copy-command"
 import { HeroTerminal } from "@/components/hero-terminal"
 import { Reveal } from "@/components/reveal"
+import { CLOUD_APP_URL } from "@/lib/cloud-url"
 import { getLatestRelease, assetForSuffix, formatBytes, PLATFORMS, CODESPACES_URL, DOCS_URL } from "@/lib/wizard"
 
 export const metadata: Metadata = {
   title: "Download",
-  description: "Download Wizard for macOS, Linux, and Windows — 1-line Homebrew installation, standalone zip bundles, Docker compose, or GitHub Codespaces.",
+  description: "Run Wizard in your browser via Cloud Mode, or download for macOS, Linux, and Windows — 1-line Homebrew installation, standalone zip bundles, Docker compose, or GitHub Codespaces.",
   alternates: {
     canonical: "/download",
   },
@@ -71,8 +72,27 @@ export default async function DownloadPage() {
           </Link>
         </Reveal>
 
+        {/* Browser Cloud Mode banner */}
+        <Reveal delay={60} className="mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-lg border border-border bg-secondary/40 p-5">
+          <div>
+            <p className="font-medium text-sm">Skip local installation</p>
+            <p className="text-sm text-muted-foreground mt-0.5">
+              Try Cloud Mode directly in your browser with the preloaded SaaS sample dataset and bring-your-own API key (BYOK).
+            </p>
+          </div>
+          <a
+            href={CLOUD_APP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-1.5 shrink-0 rounded-full bg-foreground text-background px-5 py-2.5 text-sm font-medium hover:bg-foreground/90 transition-colors"
+          >
+            <span>Open Web App</span>
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+        </Reveal>
+
         {/* Primary CTA — 1-click commands for macOS, Linux, and Windows */}
-        <Reveal delay={100} className="mt-12">
+        <Reveal delay={100} className="mt-8">
           <HeroTerminal
             label="1-line install"
             tabs={[

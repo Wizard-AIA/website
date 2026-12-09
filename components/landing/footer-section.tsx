@@ -1,9 +1,11 @@
 "use client";
 
 import { ArrowUpRight } from "lucide-react";
+import { CLOUD_APP_URL } from "@/lib/cloud-url";
 
 const footerLinks = {
   Product: [
+    { name: "Web App (Cloud)", href: CLOUD_APP_URL },
     { name: "Capabilities", href: "/#features" },
     { name: "How it works", href: "/#how-it-works" },
     { name: "Setups", href: "/#pricing" },
@@ -63,7 +65,7 @@ export function FooterSection() {
               </a>
 
               <p className="text-white/50 leading-relaxed mb-8 max-w-xs text-sm">
-                A local-first autonomous data analysis agent. Nothing leaves your machine unless you say so.
+                A local-first autonomous data analysis agent. Run everything on your machine or launch Cloud Mode in your browser.
               </p>
 
               {/* Social Links */}
@@ -90,7 +92,10 @@ export function FooterSection() {
                     <li key={link.name}>
                       <a
                         href={link.href}
-                        className="text-sm text-white/40 hover:text-white transition-colors inline-flex items-center gap-2"
+                        {...(link.href.startsWith("http")
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                        className="text-sm text-white/40 hover:text-white transition-colors inline-flex items-center gap-1.5"
                       >
                         {link.name}
                       </a>

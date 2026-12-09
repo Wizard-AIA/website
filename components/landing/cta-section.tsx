@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { CLOUD_APP_URL } from "@/lib/cloud-url";
 
 export function CtaSection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -58,11 +59,10 @@ export function CtaSection() {
                 </h2>
 
                 <p className="text-xl text-muted-foreground mb-12 leading-relaxed max-w-xl">
-                  Local-first, no API key required. Two small Ollama models are
-                  enough to get started.
+                  Local-first with two small Ollama models — or launch Cloud Mode directly in your browser with zero setup.
                 </p>
 
-                <div className="flex flex-col sm:flex-row items-start gap-4">
+                <div className="flex flex-wrap items-center gap-4">
                   <Button
                     asChild
                     size="lg"
@@ -72,6 +72,17 @@ export function CtaSection() {
                       Get started
                       <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
                     </Link>
+                  </Button>
+                  <Button
+                    asChild
+                    size="lg"
+                    variant="outline"
+                    className="h-14 px-8 text-base rounded-full border-foreground/20 hover:bg-foreground/5 group"
+                  >
+                    <a href={CLOUD_APP_URL} target="_blank" rel="noopener noreferrer">
+                      Open Web App
+                      <ArrowUpRight className="w-4 h-4 ml-1.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </a>
                   </Button>
                   <Button
                     asChild

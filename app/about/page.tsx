@@ -9,7 +9,7 @@ import { REPO_URL } from "@/lib/wizard"
 
 export const metadata: Metadata = {
   title: "About",
-  description: "Learn about Wizard: the local-first autonomous AI data analyst, its architecture, open-source BSD-3-Clause license, and creator.",
+  description: "Learn about Wizard: the autonomous AI data analyst for local-first machines, hybrid setups, and hosted Cloud Mode in the browser, released under BSD-3-Clause.",
   alternates: {
     canonical: "/about",
   },
@@ -44,7 +44,7 @@ export default function AboutPage() {
             Built in the open.
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            Wizard is a local-first, autonomous data analysis agent powered by a Tri-Model architecture — a manager model that plans, a worker model that writes code, and dedicated vector embeddings that retrieve context, investigating a real dataset in a sandboxed process until it has an answer it can independently verify. It's built as an open project: the code, the reasoning behind it, and the way it's governed are all public.
+            Wizard is an autonomous data analysis agent built local-first and powered by a Tri-Model architecture — a manager model that plans, a worker model that writes code, and dedicated vector embeddings that retrieve context, investigating a real dataset in a sandboxed process until it has an answer it can independently verify. Run everything strictly offline with Ollama or LM Studio, mix local and cloud models in Hybrid mode, or open hosted Cloud Mode directly in your browser with zero downloads. It's built as an open project: the code, the reasoning behind it, and the way it's governed are all public.
           </p>
         </Reveal>
 

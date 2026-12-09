@@ -2,6 +2,8 @@
 
 This guide walks you through executing your first end-to-end analytical turn, observing sandboxed code execution, validating hallucination-resistant numerical grounding, and exporting production-ready analysis pipelines.
 
+> **No install needed?** Try [Wizard Cloud App](https://wizardw2-cloud.vercel.app) directly in your browser with the preloaded 3-table SaaS dataset (`demo_orders.csv`, `demo_accounts.csv`, `demo_campaigns.csv`) or bring your own Gemini, OpenAI, or Anthropic key (BYOK).
+
 ---
 
 ## Step 1: Launch the Control Plane

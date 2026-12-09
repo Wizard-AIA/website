@@ -65,3 +65,14 @@ Every turn in `cloud-only` and `hybrid` mode logs structured usage telemetry:
 - Real-time cost computation mapped against official provider rate cards.
 - In `local-only` mode, the cost ledger displays an explicit `"0 egress / air-gapped"` status.
 
+---
+
+## 7. Hosted Cloud Mode (`HOSTED_MODE=true`)
+
+When accessing Wizard through the public browser deployment (`wizardw2-cloud.vercel.app`) instead of a local CLI install, multi-tenant boundaries are enforced automatically:
+
+- **Session Capability Tokens:** Each browser tab receives a per-session secret (`X-Session-Token` over REST and `wizard-session-token` WebSocket subprotocol). Global session listing, DLQ inspection, and config mutation endpoints return `403`.
+- **In-Memory BYOK Keys:** Visitors can bring their own Gemini, OpenAI, or Anthropic API key (`PUT /api/session/llm-keys`), which stays strictly in memory for that ephemeral session (never written to disk) and is wiped when the session expires (30-minute idle TTL).
+- **Isolated Docker Sandboxes:** Generated Python runs inside per-session containers with `SANDBOX_NETWORK_DISABLED=true`, `512m` memory cap, and database connector endpoints disabled.
+- **Locked Residency Mode:** Hosted mode forces `cloud-only` with `DATA_SCHEMA_ONLY=true` enabled by default. Install Wizard locally via `wizard init` for `local-only` or `hybrid` workflows.
+

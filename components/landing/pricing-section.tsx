@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { Check, Copy, Zap } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Zap } from "lucide-react";
+import { CLOUD_APP_URL } from "@/lib/cloud-url";
 
 const plans = [
   {
@@ -28,13 +29,14 @@ const plans = [
   },
   {
     name: "Cloud-only",
-    description: "Zero weight downloads needed — state-of-the-art reasoning, coding, and native batch embeddings.",
+    description: "Zero downloads needed — run in our hosted browser Web App or self-host with cloud reasoning and embeddings.",
     features: [
+      "Hosted Web App (preloaded demo + BYOK) or CLI install",
       "Gemini, Anthropic, OpenAI, or custom gateway",
-      "Native Google batchEmbedContents & cloud embeddings",
-      "Auto-discovery of active models with zero configuration",
+      "Schema-only prompt redaction & isolated Docker sandboxes",
     ],
     cta: "wizard init --provider gemini --gemini-key AIzaSy...",
+    webHref: CLOUD_APP_URL,
     highlight: false,
   },
 ];
@@ -124,7 +126,7 @@ export function PricingSection() {
                   </div>
 
                   {/* Features */}
-                  <ul className="space-y-3 mb-10">
+                  <ul className="space-y-3 mb-8">
                     {plan.features.map((feature) => (
                       <li key={feature} className="flex items-start gap-3">
                         <Check className="w-4 h-4 text-[#eca8d6] mt-0.5 shrink-0" />
@@ -132,6 +134,18 @@ export function PricingSection() {
                       </li>
                     ))}
                   </ul>
+
+                  {"webHref" in plan && plan.webHref && (
+                    <a
+                      href={plan.webHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mb-3 w-full py-3.5 px-4 flex items-center justify-center gap-2 text-xs font-mono bg-foreground text-background hover:bg-foreground/90 transition-colors"
+                    >
+                      <span>Open Web App (No Download)</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
 
                   {/* CTA — copy the setup command */}
                   <button
@@ -177,12 +191,23 @@ export function PricingSection() {
               Switch setups later from /models
             </span>
           </div>
-          <a
-            href="/cli"
-            className="text-sm underline underline-offset-4 hover:text-foreground transition-colors"
-          >
-            Full setup recipes
-          </a>
+          <div className="flex items-center gap-6">
+            <a
+              href={CLOUD_APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-sm underline underline-offset-4 hover:text-foreground transition-colors"
+            >
+              <span>Open Web App</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="/cli"
+              className="text-sm underline underline-offset-4 hover:text-foreground transition-colors"
+            >
+              Full setup recipes
+            </a>
+          </div>
         </div>
       </div>
 

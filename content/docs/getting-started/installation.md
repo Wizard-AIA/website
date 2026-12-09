@@ -1,6 +1,6 @@
 # Enterprise Installation Guide
 
-Wizard is engineered to deploy seamlessly across personal developer workstations, secure air-gapped corporate environments, and containerized cloud clusters.
+Wizard is engineered to deploy seamlessly across personal developer workstations, secure air-gapped corporate environments, and containerized cloud clusters. If you want to try Wizard without downloading anything first, open the hosted [Cloud Web App](https://wizardw2-cloud.vercel.app) in your browser.
 
 ---
 
