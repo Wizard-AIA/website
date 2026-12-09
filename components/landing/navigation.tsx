@@ -68,30 +68,22 @@ export function Navigation() {
           </div>
 
           {/* Desktop CTA */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-5">
             <Link
               href="/docs"
-              className="text-sm font-medium text-white/70 hover:text-white transition-colors px-1"
+              className="text-sm font-medium text-white/70 hover:text-white transition-colors"
             >
               Docs
             </Link>
-            <Button
-              asChild
-              size="sm"
-              variant="outline"
-              className="rounded-full border-white/15 bg-white/[0.06] hover:bg-white/[0.12] hover:border-white/30 text-white px-4 font-medium text-xs sm:text-sm h-9"
+            <a
+              href={CLOUD_APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-sm font-medium text-white/80 hover:text-[#eca8d6] transition-colors"
             >
-              <a
-                href={CLOUD_APP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#eca8d6]" />
-                <span>Cloud App</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-white/60" />
-              </a>
-            </Button>
+              <span>Web App</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-white/50" />
+            </a>
             <Button
               asChild
               size="sm"
@@ -176,6 +168,16 @@ export function Navigation() {
             >
               Changelog
             </Link>
+            <a
+              href={CLOUD_APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="inline-flex items-center gap-1.5 text-lg font-display text-white/85 hover:text-[#eca8d6] transition-colors py-0.5"
+            >
+              <span>Web App</span>
+              <ArrowUpRight className="w-4 h-4 text-white/50" />
+            </a>
           </div>
           
           {/* Bottom CTAs */}
@@ -186,23 +188,6 @@ export function Navigation() {
               onClick={() => setIsMobileMenuOpen(false)}
             >
               <Link href="/download">Download Wizard</Link>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              className="w-full rounded-xl h-12 text-sm border-white/20 bg-white/[0.06] text-white hover:bg-white/[0.12]"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              <a
-                href={CLOUD_APP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#eca8d6]" />
-                <span>Open Cloud App</span>
-                <ArrowUpRight className="w-4 h-4 text-white/70" />
-              </a>
             </Button>
             <Button
               asChild

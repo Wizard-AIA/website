@@ -246,25 +246,17 @@ export function HeroSection() {
                     },
                   ]}
                 />
-                <a
-                  href={CLOUD_APP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group w-full flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-black/70 backdrop-blur-md px-4 py-3 transition-all duration-300 hover:border-[#eca8d6]/45 hover:bg-black/85"
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#eca8d6] shrink-0" />
-                    <span className="text-xs sm:text-sm text-white/80">
-                      <span className="text-white font-medium">Skip the install</span>
-                      <span className="hidden sm:inline text-white/50"> · Try Cloud Mode in your browser</span>
-                    </span>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white text-black px-3.5 py-1.5 text-xs font-medium transition-colors group-hover:bg-white/90 shrink-0">
-                    <span>Open Cloud App</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                </a>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-white/50 pl-1">
+                  <a
+                    href={CLOUD_APP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-1 text-white/90 hover:text-[#eca8d6] font-medium transition-colors"
+                  >
+                    Try in browser
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#eca8d6] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </a>
+                  <span className="text-white/20">•</span>
                   <Link
                     href="/download"
                     className="group inline-flex items-center gap-1.5 hover:text-white transition-colors"
