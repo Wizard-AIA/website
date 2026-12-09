@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
-import { ArrowRight, Cloud } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { HeroTerminal } from "@/components/hero-terminal";
 import { CLOUD_APP_URL } from "@/lib/cloud-url";
 import { RELEASES } from "@/lib/changelog";
@@ -246,18 +246,24 @@ export function HeroSection() {
                     },
                   ]}
                 />
-                <div className="flex flex-wrap items-center gap-3 pl-1 pt-0.5">
-                  <a
-                    href={CLOUD_APP_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-4 py-2 text-xs sm:text-sm font-medium text-emerald-200 hover:bg-emerald-500/25 hover:border-emerald-400/60 transition-all"
-                  >
-                    <Cloud className="w-3.5 h-3.5 text-emerald-300" />
-                    Launch Cloud App (No Download)
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-                  </a>
-                </div>
+                <a
+                  href={CLOUD_APP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group w-full flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-black/70 backdrop-blur-md px-4 py-3 transition-all duration-300 hover:border-[#eca8d6]/45 hover:bg-black/85"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#eca8d6] shrink-0" />
+                    <span className="text-xs sm:text-sm text-white/80">
+                      <span className="text-white font-medium">Skip the install</span>
+                      <span className="hidden sm:inline text-white/50"> · Try Cloud Mode in your browser</span>
+                    </span>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white text-black px-3.5 py-1.5 text-xs font-medium transition-colors group-hover:bg-white/90 shrink-0">
+                    <span>Open Cloud App</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </a>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-white/50 pl-1">
                   <Link
                     href="/download"

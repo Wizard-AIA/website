@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Cloud } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { CLOUD_APP_URL } from "@/lib/cloud-url";
 
 const navLinks = [
@@ -79,16 +79,17 @@ export function Navigation() {
               asChild
               size="sm"
               variant="outline"
-              className="rounded-full border-white/20 bg-white/5 hover:bg-white/15 text-white px-4 font-medium text-xs sm:text-sm h-9"
+              className="rounded-full border-white/15 bg-white/[0.06] hover:bg-white/[0.12] hover:border-white/30 text-white px-4 font-medium text-xs sm:text-sm h-9"
             >
               <a
                 href={CLOUD_APP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5"
+                className="inline-flex items-center gap-2"
               >
-                <Cloud className="w-3.5 h-3.5 text-emerald-300" />
-                Launch Cloud App
+                <span className="w-1.5 h-1.5 rounded-full bg-[#eca8d6]" />
+                <span>Cloud App</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-white/60" />
               </a>
             </Button>
             <Button
@@ -181,7 +182,15 @@ export function Navigation() {
           <div className="flex flex-col gap-3 pt-6 border-t border-white/10">
             <Button
               asChild
-              className="w-full bg-emerald-400 text-black hover:bg-emerald-300 rounded-xl h-12 text-sm font-semibold shadow-lg"
+              className="w-full bg-white text-black hover:bg-white/90 rounded-xl h-12 text-sm font-semibold shadow-lg"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <Link href="/download">Download Wizard</Link>
+            </Button>
+            <Button
+              asChild
+              variant="outline"
+              className="w-full rounded-xl h-12 text-sm border-white/20 bg-white/[0.06] text-white hover:bg-white/[0.12]"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               <a
@@ -190,16 +199,10 @@ export function Navigation() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2"
               >
-                <Cloud className="w-4 h-4" />
-                Launch Cloud App
+                <span className="w-1.5 h-1.5 rounded-full bg-[#eca8d6]" />
+                <span>Open Cloud App</span>
+                <ArrowUpRight className="w-4 h-4 text-white/70" />
               </a>
-            </Button>
-            <Button
-              asChild
-              className="w-full bg-white text-black hover:bg-white/90 rounded-xl h-12 text-sm font-semibold shadow-lg"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              <Link href="/download">Download Wizard</Link>
             </Button>
             <Button
               asChild
