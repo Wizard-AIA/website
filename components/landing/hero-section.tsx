@@ -2,8 +2,9 @@
 
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Cloud } from "lucide-react";
 import { HeroTerminal } from "@/components/hero-terminal";
+import { CLOUD_APP_URL } from "@/lib/cloud-url";
 import { RELEASES } from "@/lib/changelog";
 
 const words = ["reason", "verify", "adapt", "explain"];
@@ -245,6 +246,18 @@ export function HeroSection() {
                     },
                   ]}
                 />
+                <div className="flex flex-wrap items-center gap-3 pl-1 pt-0.5">
+                  <a
+                    href={CLOUD_APP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-2 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-4 py-2 text-xs sm:text-sm font-medium text-emerald-200 hover:bg-emerald-500/25 hover:border-emerald-400/60 transition-all"
+                  >
+                    <Cloud className="w-3.5 h-3.5 text-emerald-300" />
+                    Launch Cloud App (No Download)
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </a>
+                </div>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-white/50 pl-1">
                   <Link
                     href="/download"

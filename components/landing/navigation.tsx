@@ -3,7 +3,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Cloud } from "lucide-react";
+import { CLOUD_APP_URL } from "@/lib/cloud-url";
 
 const navLinks = [
   { name: "Capabilities", href: "/#features" },
@@ -67,13 +68,29 @@ export function Navigation() {
           </div>
 
           {/* Desktop CTA */}
-          <div className="hidden md:flex items-center gap-4">
+          <div className="hidden md:flex items-center gap-3">
             <Link
               href="/docs"
-              className="text-sm font-medium text-white/70 hover:text-white transition-colors"
+              className="text-sm font-medium text-white/70 hover:text-white transition-colors px-1"
             >
               Docs
             </Link>
+            <Button
+              asChild
+              size="sm"
+              variant="outline"
+              className="rounded-full border-white/20 bg-white/5 hover:bg-white/15 text-white px-4 font-medium text-xs sm:text-sm h-9"
+            >
+              <a
+                href={CLOUD_APP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5"
+              >
+                <Cloud className="w-3.5 h-3.5 text-emerald-300" />
+                Launch Cloud App
+              </a>
+            </Button>
             <Button
               asChild
               size="sm"
@@ -162,6 +179,21 @@ export function Navigation() {
           
           {/* Bottom CTAs */}
           <div className="flex flex-col gap-3 pt-6 border-t border-white/10">
+            <Button
+              asChild
+              className="w-full bg-emerald-400 text-black hover:bg-emerald-300 rounded-xl h-12 text-sm font-semibold shadow-lg"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <a
+                href={CLOUD_APP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2"
+              >
+                <Cloud className="w-4 h-4" />
+                Launch Cloud App
+              </a>
+            </Button>
             <Button
               asChild
               className="w-full bg-white text-black hover:bg-white/90 rounded-xl h-12 text-sm font-semibold shadow-lg"
