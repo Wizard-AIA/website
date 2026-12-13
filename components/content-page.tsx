@@ -129,7 +129,7 @@ export function Card({
 export function DataTable({ headers, rows, caption }: { headers: string[]; rows: ReactNode[][]; caption?: string }) {
   return (
     <div className="overflow-x-auto border border-border">
-      <table className="w-full text-left text-sm">
+      <table className="w-full min-w-[560px] text-left text-sm">
         {caption ? <caption className="sr-only">{caption}</caption> : null}
         <thead className="bg-foreground/[0.03]">
           <tr>

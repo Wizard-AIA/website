@@ -46,7 +46,7 @@ export default function ChangelogPage() {
               Change<span className="text-stroke">log.</span>
             </h1>
             <p className="mt-6 sm:mt-8 max-w-lg text-white/50 text-base sm:text-lg">
-              What shipped, when, and why — kept here instead of buried in commit history.
+              What changed in each release, when it shipped and why.
             </p>
           </Reveal>
         </div>

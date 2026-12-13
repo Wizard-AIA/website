@@ -162,7 +162,7 @@ export default function DocsHomePage() {
         </h2>
       </Reveal>
       <Reveal delay={80} className="mb-8 overflow-x-auto rounded-xl border border-white/10 bg-black/40 shadow-sm">
-        <table className="w-full border-collapse text-sm">
+        <table className="w-full min-w-[560px] border-collapse text-sm">
           <thead className="border-b border-white/10 bg-white/[0.04] text-xs uppercase tracking-wider text-white/90">
             <tr>
               <th className="px-5 py-3 text-left font-semibold text-white">Capability</th>

@@ -49,7 +49,7 @@ export function Navigation() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8 lg:gap-10">
+          <div className="hidden lg:flex items-center gap-7 xl:gap-10">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
@@ -63,7 +63,7 @@ export function Navigation() {
           </div>
 
           {/* Desktop CTA */}
-          <div className="hidden md:flex items-center gap-5">
+          <div className="hidden lg:flex items-center gap-5 whitespace-nowrap">
             <Link
               href="/docs"
               className="text-sm font-medium text-white/70 hover:text-white transition-colors"
@@ -92,7 +92,7 @@ export function Navigation() {
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden flex items-center justify-center w-10 h-10 rounded-xl bg-white/10 border border-white/20 text-white backdrop-blur-md transition-all active:scale-95 hover:bg-white/20"
+            className="lg:hidden flex items-center justify-center w-10 h-10 rounded-xl bg-white/10 border border-white/20 text-white backdrop-blur-md transition-all active:scale-95 hover:bg-white/20"
             aria-label="Toggle navigation menu"
           >
             {isMobileMenuOpen ? (
@@ -106,7 +106,7 @@ export function Navigation() {
       
       {/* Mobile Menu - Full Screen Overlay */}
       <div
-        className={`md:hidden fixed inset-0 bg-black/98 backdrop-blur-2xl z-[100] transition-all duration-300 overflow-y-auto ${
+        className={`lg:hidden fixed inset-0 bg-black/98 backdrop-blur-2xl z-[100] transition-all duration-300 overflow-y-auto ${
           isMobileMenuOpen 
             ? "opacity-100 pointer-events-auto" 
             : "opacity-0 pointer-events-none"

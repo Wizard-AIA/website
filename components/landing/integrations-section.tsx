@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
-import { Waypoints } from "lucide-react";
+import { Waypoints, FileSpreadsheet, FileJson, Database, Cloud, Leaf } from "lucide-react";
 
 const logos: Record<string, React.ReactNode> = {
   OpenAI: (
@@ -63,19 +63,27 @@ const logos: Record<string, React.ReactNode> = {
 };
 
 const integrations = [
-  { name: "OpenAI", category: "Cloud" },
-  { name: "Anthropic", category: "Cloud" },
-  { name: "Gemini", category: "Cloud" },
-  { name: "GitHub", category: "Source" },
-  { name: "Ollama", category: "Local" },
-  { name: "LM Studio", category: "Local" },
-  { name: "Custom gateway", category: "OpenAI-compatible" },
-  { name: "Docker", category: "Execution" },
-  { name: "DuckDB", category: "SQL Engine" },
-  { name: "Polars", category: "DataFrames" },
-  { name: "sqlite-vec", category: "Vector Store" },
-  { name: "Plotly", category: "Charts" },
+  { name: "Ollama", category: "Free, on your computer" },
+  { name: "LM Studio", category: "Free, on your computer" },
+  { name: "OpenAI", category: "Your API key" },
+  { name: "Anthropic", category: "Your API key" },
+  { name: "Gemini", category: "Your API key" },
+  { name: "Custom gateway", category: "Any compatible model" },
+  { name: "Excel & CSV", category: "Files" },
+  { name: "Parquet & JSON", category: "Files" },
+  { name: "SQL databases", category: "PostgreSQL, MySQL and more" },
+  { name: "S3 storage", category: "S3, MinIO, R2" },
+  { name: "MongoDB", category: "Collections" },
+  { name: "GitHub", category: "Shared skills" },
 ];
+
+const fallbackIcons: Record<string, React.ReactNode> = {
+  "Excel & CSV": <FileSpreadsheet className="w-6 h-6" />,
+  "Parquet & JSON": <FileJson className="w-6 h-6" />,
+  "SQL databases": <Database className="w-6 h-6" />,
+  "S3 storage": <Cloud className="w-6 h-6" />,
+  MongoDB: <Leaf className="w-6 h-6" />,
+};
 
 export function IntegrationsSection() {
   const [isVisible, setIsVisible] = useState(false);
@@ -99,12 +107,12 @@ export function IntegrationsSection() {
     <section id="integrations" ref={sectionRef} className="relative overflow-hidden">
 
       {/* Header — centré verticalement sur l'image */}
-      <div className="relative z-10 pt-32 lg:pt-40 text-center">
+      <div className="relative z-10 pt-20 sm:pt-32 lg:pt-40 text-center px-4">
         <span className={`inline-flex items-center gap-4 text-sm font-mono text-muted-foreground mb-8 transition-all duration-700 justify-center ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}>
           <span className="w-12 h-px bg-foreground/20" />
-          Providers &amp; data
+          Works with what you have
           <span className="w-12 h-px bg-foreground/20" />
         </span>
 
@@ -116,15 +124,16 @@ export function IntegrationsSection() {
           <span className="text-muted-foreground">own model.</span>
         </h2>
 
-        <p className={`mt-8 text-xl text-muted-foreground leading-relaxed max-w-lg mx-auto transition-all duration-1000 delay-100 ${
+        <p className={`mt-6 sm:mt-8 text-base sm:text-xl text-muted-foreground leading-relaxed max-w-lg mx-auto transition-all duration-1000 delay-100 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}>
-          Nothing is hardcoded — the app uses whatever your provider actually has, and you can assign a different model, on a different backend, to each role.
+          Use free models on your own computer, or bring a key for OpenAI, Anthropic or Gemini. Point it at your files
+          or your database.
         </p>
       </div>
 
       {/* Full-width image */}
-      <div className={`relative w-full max-w-[1400px] mx-auto overflow-hidden -mt-8 sm:-mt-16 transition-all duration-1000 delay-200 px-4 sm:px-6 lg:px-12 ${
+      <div className={`relative w-full max-w-[1400px] mx-auto overflow-hidden mt-8 sm:-mt-16 transition-all duration-1000 delay-200 px-4 sm:px-6 lg:px-12 ${
         isVisible ? "opacity-100" : "opacity-0"
       }`}>
         <img
@@ -137,11 +146,11 @@ export function IntegrationsSection() {
 
       {/* Integration grid */}
       <div className="relative z-10 mt-6 sm:mt-10 lg:-mt-24 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-16">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 mb-12 sm:mb-16">
           {integrations.map((integration, index) => (
             <div
               key={integration.name}
-              className={`group relative overflow-hidden p-6 lg:p-8 border transition-all duration-500 cursor-default ${
+              className={`group relative overflow-hidden p-4 sm:p-6 lg:p-8 border transition-all duration-500 cursor-default ${
                 hoveredIndex === index
                   ? "border-foreground bg-foreground/[0.04] scale-[1.02]"
                   : "border-foreground/10 hover:border-foreground/30"
@@ -173,23 +182,15 @@ export function IntegrationsSection() {
                   }}
                 />
               )}
-              {/* Category tag */}
-              <span className={`absolute top-3 right-3 text-[10px] font-mono px-2 py-0.5 transition-colors ${
-                hoveredIndex === index
-                  ? "bg-foreground text-background"
-                  : "bg-foreground/10 text-muted-foreground"
-              }`}>
-                {integration.category}
-              </span>
-
               {/* Logo */}
-              <div className={`w-10 h-10 mb-6 flex items-center justify-center transition-colors ${
+              <div className={`w-8 h-8 sm:w-10 sm:h-10 mb-4 sm:mb-6 flex items-center justify-center transition-colors ${
                 hoveredIndex === index ? "text-white" : "text-foreground/60"
               }`}>
-                {logos[integration.name] ?? <Waypoints className="w-6 h-6" />}
+                {logos[integration.name] ?? fallbackIcons[integration.name] ?? <Waypoints className="w-6 h-6" />}
               </div>
 
-              <span className="font-medium block">{integration.name}</span>
+              <span className="font-medium block text-sm sm:text-base">{integration.name}</span>
+              <span className="mt-1 block text-[11px] sm:text-xs font-mono text-muted-foreground">{integration.category}</span>
 
               {/* Animated underline */}
               <div className="absolute bottom-0 left-0 right-0 h-px bg-foreground/20 overflow-hidden">
@@ -202,13 +203,13 @@ export function IntegrationsSection() {
         </div>
 
         {/* Bottom stats row */}
-        <div className={`flex flex-wrap items-center justify-between gap-8 pt-12 border-t border-foreground/10 transition-all duration-1000 delay-500 pb-32 lg:pb-40 ${
+        <div className={`flex flex-wrap items-center justify-between gap-8 pt-12 border-t border-foreground/10 transition-all duration-1000 delay-500 pb-20 sm:pb-32 lg:pb-40 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}>
-          <div className="flex flex-wrap gap-12">
+          <div className="flex flex-wrap gap-6 sm:gap-12">
             {[
               { value: "6", label: "Model providers" },
-              { value: "7", label: "File formats" },
+              { value: "7", label: "File types" },
               { value: "0", label: "Vendor lock-in" },
             ].map((stat) => (
               <div key={stat.label} className="flex items-baseline gap-3">

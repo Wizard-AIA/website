@@ -8,17 +8,17 @@ import { Reveal } from "@/components/reveal"
 const destinations = [
   {
     title: "Features",
-    body: "The investigation loop, the checks on its answers, and the two dials that control effort and interruptions.",
+    body: "Everything Wizard can do with your data, explained in plain terms.",
     href: "/features",
   },
   {
     title: "Security",
-    body: "How generated code is contained on each platform, what cannot be enforced, and a self-test you can run.",
+    body: "How Wizard keeps your computer and your data safe, and what to choose for sensitive data.",
     href: "/security",
   },
   {
     title: "Models & providers",
-    body: "Ollama, LM Studio, Anthropic, OpenAI, Gemini or your own gateway, chosen per role.",
+    body: "Use free models on your own computer, or bring a key for OpenAI, Anthropic or Gemini.",
     href: "/providers",
   },
   {
@@ -28,7 +28,7 @@ const destinations = [
   },
   {
     title: "Documentation",
-    body: "Installation, concepts, task guides and the full configuration reference.",
+    body: "Step-by-step guides, from installing Wizard to your first answer.",
     href: "/docs",
   },
   {

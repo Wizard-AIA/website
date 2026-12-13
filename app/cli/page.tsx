@@ -200,7 +200,7 @@ export default function CliPage() {
         <Reveal>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 text-xs font-mono text-[#eca8d6] mb-6">
             <Terminal className="w-3.5 h-3.5" />
-            CLI Reference Manual v4.0.0
+            CLI reference
           </div>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display tracking-tight mb-4 text-white">
             The wizard CLI.
