@@ -6,7 +6,7 @@ import { Reveal } from "@/components/reveal"
 export const metadata: Metadata = {
   title: "Documentation",
   description:
-    "Official documentation for Wizard: architecture, task routing, local Ollama/DeepSeek setup, sandboxing, data connectors, and troubleshooting.",
+    "Documentation for Wizard: installation, quickstart, Cloud Mode, the investigation loop, verification, data modes, sandboxing, connectors, configuration and troubleshooting.",
   alternates: {
     canonical: "/docs",
   },
@@ -16,13 +16,13 @@ const sections = [
   {
     title: "Getting Started",
     description:
-      "Step-by-step installation for macOS, Linux and Windows using standalone binaries, Docker Compose, or source.",
+      "Install on macOS, Linux or Windows, ask your first question, try Cloud Mode, and upgrade without losing your history.",
     href: "/docs/getting-started/installation",
   },
   {
     title: "Concepts",
     description:
-      "The ReAct agent loop, dual Manager/Worker model dispatch, data modes and privacy, execution and sandboxing.",
+      "The investigation loop, manager and worker models, verification, data modes, sandboxing, permissions and skills.",
     href: "/docs/concepts/architecture",
   },
   {
@@ -45,23 +45,23 @@ const sections = [
 const dataModes = [
   {
     capability: "Privacy guarantee",
-    local: "100% on-device — zero data egress",
-    cloud: "External LLM API calls permitted",
+    local: "No model call leaves the machine",
+    cloud: "Prompts go to the cloud roles you chose; summaries only by default",
   },
   {
     capability: "Model backends",
-    local: "Ollama, LM Studio, local vLLM",
-    cloud: "OpenAI, Anthropic, custom gateways",
+    local: "Ollama, LM Studio",
+    cloud: "Anthropic, OpenAI, Gemini, custom gateways",
   },
   {
     capability: "Embeddings",
-    local: "Local sentence embeddings (embeddinggemma)",
-    cloud: "Remote embedding APIs",
+    local: "Through your local model server (e.g. embeddinggemma)",
+    cloud: "Remote embedding APIs receive text as written",
   },
   {
-    capability: "Network egress",
-    local: "Denied by default at the sandbox layer",
-    cloud: "Outbound package install on demand",
+    capability: "Network tools",
+    local: "Web search is unavailable",
+    cloud: "Web search can be used",
   },
 ]
 
@@ -95,8 +95,8 @@ export default function DocsHomePage() {
           Wizard Docs
         </h1>
         <p className="mb-8 max-w-2xl text-[16px] leading-relaxed text-white/70">
-          A local-first autonomous data analysis agent. Investigates, executes real code in secure sandboxes,
-          self-corrects on errors, and independently verifies conclusions.
+          Everything you need to install Wizard, ask it a real question and understand how it reaches and
+          checks its answer.
         </p>
       </Reveal>
 
@@ -105,19 +105,19 @@ export default function DocsHomePage() {
           href="/docs/getting-started/installation"
           className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-medium text-black transition-all hover:bg-white/90 shadow-sm"
         >
-          Download &amp; Install
+          Install Wizard
           <ArrowRight className="h-4 w-4" />
         </Link>
         <Link
           href="/docs/getting-started/quickstart"
           className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-white transition-all hover:bg-white/[0.08] hover:border-white/30"
         >
-          2-Minute Quickstart
+          Quickstart
         </Link>
       </Reveal>
 
       <h2 className="mb-6 font-mono text-xs uppercase tracking-widest text-white/40">
-        Explore Documentation
+        Sections
       </h2>
       <div className="mb-20 grid gap-4 sm:grid-cols-2">
         {sections.map((section, i) => (
@@ -140,7 +140,7 @@ export default function DocsHomePage() {
 
       <Reveal>
         <h2 className="mb-6 font-display text-2xl lg:text-3xl font-semibold tracking-tight text-white border-b border-white/10 pb-3">
-          How Wizard Works
+          How Wizard works
         </h2>
       </Reveal>
       <ol className="mb-20 space-y-3.5">
@@ -158,7 +158,7 @@ export default function DocsHomePage() {
 
       <Reveal>
         <h2 className="mb-6 font-display text-2xl lg:text-3xl font-semibold tracking-tight text-white border-b border-white/10 pb-3">
-          Local vs Cloud Data Modes
+          Local and cloud data modes
         </h2>
       </Reveal>
       <Reveal delay={80} className="mb-8 overflow-x-auto rounded-xl border border-white/10 bg-black/40 shadow-sm">

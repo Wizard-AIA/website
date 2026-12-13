@@ -219,10 +219,10 @@ export function IntegrationsSection() {
           </div>
 
           <Link
-            href="/docs/concepts/connectors"
+            href="/providers"
             className="group inline-flex items-center gap-2 text-sm font-mono text-muted-foreground hover:text-foreground transition-colors"
           >
-            Connectors &amp; streaming docs
+            Models &amp; providers
             <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
           </Link>
         </div>

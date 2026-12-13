@@ -4,7 +4,7 @@ import { useEffect, useState, useRef } from "react";
 
 const metrics = [
   {
-    value: 1548,
+    value: 1900,
     suffix: "+",
     prefix: "",
     decimals: 0,
@@ -12,8 +12,8 @@ const metrics = [
     sublabel: "unit · integration · regression · negative",
   },
   {
-    value: 38,
-    suffix: "+",
+    value: 35,
+    suffix: "",
     prefix: "",
     decimals: 0,
     label: "CI workflows",

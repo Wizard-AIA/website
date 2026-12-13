@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useRef } from "react";
+import Link from "next/link";
 import { Shield, Lock, Eye, FileCheck } from "lucide-react";
 
 const securityFeatures = [
@@ -13,7 +14,7 @@ const securityFeatures = [
   {
     icon: Lock,
     title: "OS-native containment",
-    description: "Landlock + seccomp, sandbox-exec, or a Windows Job Object — writes confined, network denied.",
+    description: "Landlock and seccomp on Linux, sandbox-exec on macOS, a job object on Windows. Writes are confined everywhere; outbound network is denied on Linux and macOS.",
     image: "/images/encrypted.jpg",
   },
   {
@@ -161,6 +162,13 @@ export function SecuritySection() {
                 </div>
               </div>
             ))}
+            <Link
+              href="/security"
+              className="group mt-2 inline-flex items-center gap-2 text-sm font-mono text-muted-foreground hover:text-foreground transition-colors"
+            >
+              The full security model, platform by platform
+              <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
+            </Link>
           </div>
         </div>
       </div>

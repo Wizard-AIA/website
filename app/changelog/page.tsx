@@ -7,8 +7,8 @@ import { RELEASES, type Release } from "@/lib/changelog"
 import { REPO_URL } from "@/lib/wizard"
 
 export const metadata: Metadata = {
-  title: "Changelog & Releases",
-  description: "Explore the release history, new features, model integrations, and performance improvements in Wizard.",
+  title: "Changelog",
+  description: "Every Wizard release: what changed, what to do when upgrading, and security fixes.",
   alternates: {
     canonical: "/changelog",
   },

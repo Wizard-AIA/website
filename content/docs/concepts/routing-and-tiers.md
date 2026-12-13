@@ -1,4 +1,4 @@
-# Smart Task Routing & Execution Tiers
+# Task Routing & Tiers
 
 Not every turn needs the same amount of model compute. Wizard classifies each incoming turn and dispatches it across a **Tri-Model Architecture** (**Manager**, **Worker**, and **Embeddings**) sized specifically for that task, rather than routing everything through the same heavyweight pair — see [Architecture](architecture.md).
 

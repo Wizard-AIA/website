@@ -97,7 +97,7 @@ export function CtaSection() {
                 </div>
 
                 <p className="text-sm text-muted-foreground mt-8 font-mono">
-                  BSD 3-Clause · runs entirely on your machine
+                  BSD 3-Clause · local by default
                 </p>
               </div>
 

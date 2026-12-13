@@ -1,6 +1,6 @@
-# Enterprise Configuration Specification
+# Configuration
 
-Wizard derives its runtime behavior from environment variables, `backend/.env`, and local credential stores. This reference specifies all available configuration keys, data types, defaults, and architectural implications.
+Wizard reads its settings from environment variables, `backend/.env` and its local credential store. Everything has a working default; this page lists the keys, their defaults and what they change. Resource limits such as thread counts and sandbox memory are measured from your machine at boot, and setting one pins it.
 
 ---
 

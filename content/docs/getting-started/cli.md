@@ -1,6 +1,6 @@
-# Enterprise CLI Reference (`wizard`)
+# The wizard CLI
 
-The `wizard` command-line utility is a compiled, zero-dependency Go binary engineered to supervise, configure, and orchestrate the Wizard control plane, Python execution daemons, and Next.js analytics workbenches as background services across macOS, Linux, and Windows.
+`wizard` is a single Go binary that installs, configures, starts, stops, updates and diagnoses Wizard on macOS, Linux and Windows. It runs the backend and the workspace as background services. The same reference, with every flag, is on the [CLI page](/cli).
 
 ---
 
@@ -200,7 +200,7 @@ wizard skills discard financial-modeling
 # Remove an installed skill safely
 wizard skills remove financial-modeling
 
-# Configure GitHub Personal Access Token (PAT) for private enterprise skill repos
+# A GitHub token lets you install skills from private repositories
 wizard skills token ghp_yourPersonalAccessToken
 ```
 

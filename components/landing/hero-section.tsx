@@ -242,7 +242,7 @@ export function HeroSection() {
                     {
                       id: "docker",
                       label: "Docker",
-                      command: "git clone https://github.com/Wizard-AIA/Wizard-w2.git && cd Wizard-w2 && docker compose up -d",
+                      command: "git clone https://github.com/Wizard-AIA/Wizard-w2.git && cd Wizard-w2 && docker compose up --build -d",
                     },
                   ]}
                 />

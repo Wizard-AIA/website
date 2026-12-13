@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 const features = [
   {
@@ -18,14 +19,14 @@ const features = [
   {
     number: "03",
     title: "Hybrid Vector Search & Reranking",
-    description: "Combines sqlite-vec vector embeddings, FTS5 BM25 keyword search, Reciprocal Rank Fusion (RRF), and cross-encoder reranking to accurately ground reference documentation without hallucinations.",
+    description: "Reference documents are retrieved with semantic and BM25 keyword search combined by reciprocal rank fusion, with optional cross-encoder reranking. Without an embedding model it falls back to word overlap and says so.",
     stats: { value: "RRF", label: "hybrid vector retrieval" },
   },
   {
     number: "04",
     title: "Local by default, Cloud when needed",
-    description: "Runs 100% locally with zero bytes outbound using Ollama or LM Studio. Seamlessly escalates to Gemini, Claude, or OpenAI with dataset rows withheld by default (best effort).",
-    stats: { value: "0", label: "bytes sent by default" },
+    description: "In local-only mode every model runs on your machine through Ollama or LM Studio, and nothing is sent to a cloud model. Hybrid mode adds Gemini, Claude or OpenAI role by role, with raw rows withheld from prompts by default (best effort).",
+    stats: { value: "6", label: "supported model providers" },
   },
 ];
 
@@ -219,6 +220,13 @@ export function FeaturesSection() {
             </div>
           </div>
         </div>
+        <Link
+          href="/features"
+          className="group mt-12 inline-flex items-center gap-2 text-sm font-mono text-muted-foreground hover:text-foreground transition-colors"
+        >
+          Every feature, explained
+          <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
+        </Link>
       </div>
     </section>
   );
