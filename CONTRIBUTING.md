@@ -29,7 +29,7 @@ internal link fails CI rather than shipping a 404.
 | How something works internally | `docs/concepts/` |
 | A specific setting or API shape | `docs/reference/` |
 | A gotcha or degraded-mode behavior | `docs/troubleshooting/edge-cases.md` |
-| Code changes, architecture decisions | The core repo's `CLAUDE.md`/`docs/`, not here |
+| Code changes, architecture decisions | The core repo's `docs/`, not here |
 
 ## Reporting a docs bug
 
