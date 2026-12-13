@@ -28,7 +28,7 @@ stdout           → 1,204 unmatched rows`,
     number: "03",
     title: "Verify",
     subtitle: "the answer",
-    description: "The headline result is recomputed a different way. Dropped nulls, inner joins, top-N cuts — read back out of the code that actually ran, not its description of it.",
+    description: "Figures no code produced are flagged, and with a manager over 4B the headline result is recomputed a different way. Dropped nulls, inner joins, top-N cuts — read back out of the code that actually ran, not its description of it.",
     code: `GET /api/report
 
 # every analysis also exports as

@@ -79,7 +79,7 @@ const howItWorks = [
   },
   {
     title: "Trust verification",
-    body: "Re-derives headline numbers by an alternative route and flags any ungrounded figures.",
+    body: "Flags figures no execution produced and, with a manager larger than 4B parameters, re-derives the headline number by another route.",
   },
 ]
 

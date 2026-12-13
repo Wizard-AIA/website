@@ -25,7 +25,7 @@ If a message is probably conversation but could be a request, or is in a languag
 
 ### Depth is a preference
 
-**Auto**, **Fast** and **Deep** stay until you change them. They change how hard Wizard works on an analytic message and never what the message is: Fast skips the planner and verification, Deep runs the full verified investigation, and a greeting costs one call in every mode. An explicit request for a plan is honoured in all of them.
+**Auto**, **Fast** and **Deep** stay until you change them. They change how hard Wizard works on an analytic message and never what the message is: Fast skips the planner and verification, Deep runs the full investigation (with verification when the manager is larger than 4B parameters), and a greeting costs one call in every mode. An explicit request for a plan is honoured in all of them.
 
 ---
 
@@ -41,7 +41,7 @@ User Query ──► Turn Router       ──► [Manager Role]    (Planning & S
 
 1. **Manager Role (`MODEL_NAME`):**
    - Directs investigation strategy and formulates hypotheses.
-   - Sized to model tier: `compact` (4 steps), `balanced` (12 steps), or `full` (24 steps).
+   - Sized to model tier: `compact` (3 steps, 5 in Deep, no verification), `balanced` (8, 14 in Deep) or `full` (12, 24 in Deep).
 2. **Worker Role (`WORKER_MODEL_NAME`):**
    - Authors Python (Pandas, Polars, DuckDB) or SQL queries.
    - Receives execution feedback and self-corrects tracebacks.

@@ -78,7 +78,7 @@ export default function ProvidersPage() {
             <p>Writes the Python for each step and repairs it when it fails. Called once per step.</p>
           </Card>
           <Card title="Embeddings" meta="EMBEDDING_REMOTE_MODEL">
-            <p>Indexes reference documents for retrieval. Optional: without one, matching falls back to word overlap.</p>
+            <p>Indexes reference documents for retrieval. Optional: without one, matching falls back to keywords.</p>
           </Card>
         </CardGrid>
         <div className="mt-6">
@@ -104,7 +104,7 @@ export default function ProvidersPage() {
         </Prose>
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           <div>
-            <p className="mb-3 text-sm text-foreground">Full investigation with verification (about 16 GB of RAM)</p>
+            <p className="mb-3 text-sm text-foreground">Full investigation with verification (16 GB of RAM or more)</p>
             <CopyCommand
               lines={[
                 "ollama pull qwen2.5:7b            # manager: plain instruct model",
@@ -161,7 +161,9 @@ export default function ProvidersPage() {
           ]}
         />
         <p className="mt-6 text-sm text-muted-foreground max-w-2xl leading-relaxed">
-          Two 7B models want roughly 14 GB of RAM to stay loaded together. Using the same model for both roles keeps a
+          Wizard keeps both models loaded only when they fit in about 60% of your RAM. Two 7B models need roughly 15 GB,
+          so on a 16 GB machine Wizard releases each after it runs and reloads it next step; about 24 GB keeps both loaded.
+          Using the same model for both roles keeps a
           single copy resident and removes reloads entirely. The Settings page shows Wizard's memory estimate and what
           it decided.
         </p>

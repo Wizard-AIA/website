@@ -8,7 +8,7 @@ import { Reveal } from "@/components/reveal"
 const destinations = [
   {
     title: "Features",
-    body: "The investigation loop, the checks on every answer, and the two dials that control effort and interruptions.",
+    body: "The investigation loop, the checks on its answers, and the two dials that control effort and interruptions.",
     href: "/features",
   },
   {

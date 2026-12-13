@@ -23,23 +23,23 @@ const GROUPS: { title: string; items: Faq[] }[] = [
     items: [
       {
         q: "What is Wizard?",
-        text: "Wizard is an open-source data analysis agent. You give it a file or a database connection and ask a question in plain language. It writes and runs Python to investigate, checks the result a second way and explains it.",
+        text: "Wizard is an open-source data analysis agent. You give it a file or a database connection and ask a question in plain language. It writes and runs Python to investigate, checks the result and explains it.",
         a: (
           <p>
             An open-source data analysis agent. You give it a file or a database connection and ask a question in plain
-            language. It writes and runs Python to investigate, checks the result a second way and explains it, streaming
+            language. It writes and runs Python to investigate, checks the result and explains it, streaming
             every step to your browser. See <InlineLink href="/features">Features</InlineLink>.
           </p>
         ),
       },
       {
         q: "How is it different from asking a chatbot about my data?",
-        text: "A chatbot predicts an answer. Wizard runs code against your data, reads the real output, changes its plan when the data disagrees, recomputes the headline figure a different way and flags any number in its answer that no execution produced.",
+        text: "A chatbot predicts an answer. Wizard runs code against your data, reads the real output, changes its plan when the data disagrees, flags any number in its answer that no execution produced and, with a manager model larger than 4B parameters, recomputes the headline figure a different way.",
         a: (
           <p>
             A chatbot predicts an answer. Wizard runs code against your data, reads the real output, changes its plan
-            when the data disagrees, recomputes the headline figure a different way and flags any number in its answer
-            that no execution produced.
+            when the data disagrees and flags any number in its answer that no execution produced. With a manager model
+            larger than 4B parameters, it also recomputes the headline figure a different way.
           </p>
         ),
       },
@@ -85,12 +85,12 @@ const GROUPS: { title: string; items: Faq[] }[] = [
       },
       {
         q: "Is it safe to let an AI run code on my computer?",
-        text: "Wizard screens every program with a static code guard and runs it in a sandboxed subprocess by default. Writes are confined to the session workspace on every platform; on Linux and macOS, reads are limited and outbound network is denied. On Windows, sandboxed code can still read your files and reach the network. For data you did not write yourself, use the Docker backend with its network disabled.",
+        text: "Wizard screens every program with a static code guard and runs it in a sandboxed subprocess by default. Writes are confined to the session workspace (on Linux this needs a kernel with Landlock); on Linux and macOS, reads are limited and outbound network is denied as well. On Windows, sandboxed code can still read your files and reach the network. For data you did not write yourself, use the Docker backend with its network disabled.",
         a: (
           <p>
             Wizard screens every program with a static code guard and runs it in a sandboxed subprocess by default.
-            Writes are confined to the session workspace on every platform; on Linux and macOS, reads are limited and
-            outbound network is denied. On Windows, sandboxed code can still read your files and reach the network. For
+            Writes are confined to the session workspace (on Linux this needs a kernel with Landlock); on Linux and macOS,
+            reads are limited and outbound network is denied as well. On Windows, sandboxed code can still read your files and reach the network. For
             data you did not write yourself, use the Docker backend with its network disabled. The{" "}
             <InlineLink href="/security">security page</InlineLink> has the details and a self-test.
           </p>
@@ -139,24 +139,24 @@ const GROUPS: { title: string; items: Faq[] }[] = [
       },
       {
         q: "Do I need a GPU or a big model?",
-        text: "No GPU is required. Small Ollama models run on a laptop. With a manager of 4B parameters or fewer, Wizard runs a shorter loop without the verification pass; a 7B manager gets the full investigation and needs about 16 GB of RAM alongside a 7B worker.",
+        text: "No GPU is required. Small Ollama models run on a laptop. With a manager of 4B parameters or fewer, Wizard runs a shorter loop without the verification pass; a 7B manager gets the full investigation. With a 7B worker, 16 GB of RAM works with a model reload per step, and about 24 GB keeps both loaded.",
         a: (
           <p>
             No GPU is required, and small Ollama models run on a laptop. With a manager of 4B parameters or fewer, Wizard
-            runs a shorter loop without the verification pass. A 7B manager gets the full investigation and, with a 7B
-            worker, wants about 16 GB of RAM. See{" "}
+            runs a shorter loop without the verification pass. A 7B manager gets the full investigation. With a 7B
+            worker, 16 GB of RAM works with a model reload per step, and about 24 GB keeps both loaded. See{" "}
             <InlineLink href="/providers#sizing">model sizing</InlineLink>.
           </p>
         ),
       },
       {
         q: "Is Docker required?",
-        text: "No. By default code runs in a sandboxed subprocess of the backend. Docker is an opt-in backend that gives each session its own container. Its network is open unless you set SANDBOX_NETWORK_DISABLED=true.",
+        text: "No. By default code runs in a sandboxed subprocess of the backend. Docker is an opt-in backend that gives each session its own container. The Docker Compose setup disables its network; set SANDBOX_NETWORK_DISABLED=true to do the same elsewhere.",
         a: (
           <p>
             No. By default code runs in a sandboxed subprocess of the backend. Docker is an opt-in backend that gives each
-            session its own container. Its network is open unless you set{" "}
-            <code className="font-mono text-foreground">SANDBOX_NETWORK_DISABLED=true</code>.
+            session its own container. The Docker Compose setup disables its network; set{" "}
+            <code className="font-mono text-foreground">SANDBOX_NETWORK_DISABLED=true</code> to do the same elsewhere.
           </p>
         ),
       },

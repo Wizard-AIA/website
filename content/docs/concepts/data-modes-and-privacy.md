@@ -46,7 +46,7 @@ You can turn it on or off for one dataset or one connection, or leave it followi
 
 - **`local-only`:** cloud embedders are not used.
 - **`hybrid` and `cloud-only`:** a remote embedder, if you use one, receives the text **as written**, including whole reference documents and your questions. "Summaries only" does not filter embedding requests. Set `EMBEDDINGS_REMOTE_ENABLED=false` to embed on this machine only.
-- **When the embedder fails or is not allowed:** Wizard uses a local sentence-transformers model if one is installed, otherwise search ranks by keywords (BM25 for memories and schemas, word overlap for documents). A failure is shown with the model and the reason.
+- **When the embedder fails or is not allowed:** Wizard uses a local sentence-transformers model if one is installed, otherwise search ranks by keywords. A failure is shown with the model and the reason.
 
 ---
 

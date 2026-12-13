@@ -20,7 +20,7 @@ To see Wizard working before you install it, open the hosted [Cloud Mode web app
 
 These are minimums: anything newer works. `wizard init` finds tools installed by nvm, fnm, Volta, Homebrew or your system package manager.
 
-**Hardware.** No GPU is required. A 7B manager and a 7B worker want roughly 14 GB of RAM to stay loaded together, and get the full investigation with verification. A manager of 4B parameters or fewer fits smaller machines but runs a shorter loop without verification. See [Models & providers](/providers).
+**Hardware.** No GPU is required. A 7B manager and a 7B worker get the full investigation with verification. They run on 16 GB of RAM with a model reload per step; about 24 GB keeps both loaded. A manager of 4B parameters or fewer fits smaller machines but runs a shorter loop without verification. See [Models & providers](/providers).
 
 ---
 

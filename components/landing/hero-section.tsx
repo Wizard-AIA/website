@@ -211,7 +211,7 @@ export function HeroSection() {
           <p className={`text-sm sm:text-base md:text-lg text-white/60 leading-relaxed max-w-xl mb-8 sm:mb-10 transition-all duration-1000 delay-150 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           }`}>
-            An autonomous data analysis agent powered by a Tri-Model architecture (Manager, Worker, Embeddings). Runs sandboxed Python, self-corrects tracebacks, and verifies its own findings — locally on your machine or directly in your browser.
+            An autonomous data analysis agent powered by a Tri-Model architecture (Manager, Worker, Embeddings). Runs sandboxed Python, self-corrects tracebacks, and checks its own findings — locally on your machine or directly in your browser.
           </p>
 
             {/* Install command */}

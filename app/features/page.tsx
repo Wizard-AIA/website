@@ -16,7 +16,7 @@ import {
 export const metadata: Metadata = {
   title: "Features",
   description:
-    "What Wizard does: a manager and worker model investigate your data, run real Python, check the answer a second way, flag unsupported figures and list the assumptions the code made.",
+    "What Wizard does: a manager and worker model investigate your data, run real Python, flag unsupported figures, list the assumptions the code made and, with a large enough manager, check the answer a second way.",
   alternates: { canonical: "/features" },
 }
 
@@ -39,7 +39,7 @@ const loopSteps = [
   },
   {
     title: "Check the answer",
-    body: "The headline result is recomputed by a different route. Figures that appear in no execution output are flagged. The assumptions the code made are listed.",
+    body: "Figures that appear in no execution output are flagged and the assumptions the code made are listed. With a manager model larger than 4B parameters, the headline result is also recomputed by a different route.",
   },
 ]
 
@@ -54,7 +54,7 @@ export default function FeaturesPage() {
             <br className="hidden sm:block" /> <span className="text-muted-foreground">and checks its own work.</span>
           </>
         }
-        lead="Wizard answers questions about your data by investigating them: it looks, computes, revises its approach when the data disagrees, and then verifies the result before it explains it. Every step streams to your browser as it happens."
+        lead="Wizard answers questions about your data by investigating them: it looks, computes, revises its approach when the data disagrees, and then checks the result before it explains it. Every step streams to your browser as it happens."
       >
         <ButtonLink href="/download">Install Wizard</ButtonLink>
         <ButtonLink href="/docs/getting-started/quickstart" variant="secondary">
@@ -102,7 +102,7 @@ export default function FeaturesPage() {
             <p>Dropped nulls, inner joins, top-N cuts and similar choices are read back out of the code that actually ran, not from the model's description of it.</p>
           </Card>
           <Card title="Honest degradation" meta="Everywhere">
-            <p>No embedding model? Retrieval falls back to word overlap and says so. Model unreachable? You get a clear message instead of a hang.</p>
+            <p>No embedding model? Retrieval falls back to keyword matching and says so. Model unreachable? You get a clear message instead of a hang.</p>
           </Card>
         </CardGrid>
       </Section>
@@ -156,7 +156,7 @@ export default function FeaturesPage() {
           </Card>
         </CardGrid>
         <p className="mt-6 text-sm text-muted-foreground max-w-2xl leading-relaxed">
-          Document retrieval combines semantic search with word-overlap matching, and falls back to word overlap alone
+          Document retrieval combines semantic search with word-overlap matching, and falls back to keyword matching
           when no embedding model is installed. Details in <InlineLink href="/docs/concepts/connectors">Connectors &amp; data</InlineLink>.
         </p>
       </Section>

@@ -14,7 +14,7 @@ const securityFeatures = [
   {
     icon: Lock,
     title: "OS-native containment",
-    description: "Landlock and seccomp on Linux, sandbox-exec on macOS, a job object on Windows. Writes are confined everywhere; outbound network is denied on Linux and macOS.",
+    description: "Landlock and seccomp on Linux, sandbox-exec on macOS, a job object on Windows. Writes are confined to the workspace; on Linux and macOS outbound network is denied too.",
     image: "/images/encrypted.jpg",
   },
   {
@@ -26,7 +26,7 @@ const securityFeatures = [
   {
     icon: FileCheck,
     title: "Scoped filesystem",
-    description: "Each session reads and writes only its own workspace directory.",
+    description: "Each session writes only to its own workspace directory.",
     image: "/images/permissions.jpg",
   },
 ];

@@ -18,9 +18,9 @@ const features = [
   },
   {
     number: "03",
-    title: "Hybrid Vector Search & Reranking",
-    description: "Reference documents are retrieved by combining semantic search with word-overlap matching, so a question about what a column means finds the passage that defines it. Without an embedding model it falls back to word overlap and says so.",
-    stats: { value: "RRF", label: "hybrid vector retrieval" },
+    title: "Hybrid Document Search",
+    description: "Reference documents are retrieved by combining semantic search with word-overlap matching, so a question about what a column means finds the passage that defines it. Without an embedding model it falls back to keyword matching and says so.",
+    stats: { value: "RRF", label: "rank fusion of two searches" },
   },
   {
     number: "04",

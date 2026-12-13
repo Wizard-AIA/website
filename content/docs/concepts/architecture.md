@@ -64,7 +64,7 @@ Wizard decouples analytical intelligence into three first-class, independently c
 ### 1. Manager Role (`MODEL_NAME`)
 - **Core Responsibility:** Strategic planning, hypothesis formation, investigation depth control, subagent branching, and synthesizing verified analytical reports.
 - **Topologies:**
-  - **Local:** Runs locally on Ollama or LM Studio (for example `qwen2.5:3b` or `llama3.2:3b`; use a plain instruct model, not a reasoning model). Nothing is sent to a cloud model.
+  - **Local:** Runs locally on Ollama or LM Studio (for example `qwen2.5:7b`; use a plain instruct model, not a reasoning model. A manager of 4B or fewer runs the short loop without verification). Nothing is sent to a cloud model.
   - **Hybrid / Cloud:** Uses a cloud model from Anthropic, OpenAI, Gemini or a custom gateway. Cloud-bound prompts are filtered under "Summaries only" (on by default).
 
 ### 2. Worker Role (`WORKER_MODEL_NAME`)

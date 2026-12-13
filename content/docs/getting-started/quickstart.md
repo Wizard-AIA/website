@@ -2,30 +2,32 @@
 
 From a fresh install to your first verified answer. This takes about five minutes once Wizard is installed; see [Installation](installation.md) if it is not.
 
-> **No install yet?** Open the [Cloud Mode web app](https://wizardw2-cloud.vercel.app). It has a preloaded demo dataset and a few free questions, so you can follow steps 3 to 6 in the browser.
+> **No install yet?** Open the [Cloud Mode web app](https://wizardw2-cloud.vercel.app). It has a preloaded demo dataset and a few free questions, so you can follow steps 4 to 7 in the browser.
 
 ---
 
-## 1. Set up a provider and models
+## 1. Choose your models
 
-```bash
-wizard init
-```
-
-`wizard init` is a menu: pick a **provider** (Ollama, LM Studio, Anthropic, OpenAI, Gemini or a custom gateway), paste an API key if that provider needs one, then pick a **manager** and a **worker** model from the models the provider actually offers. You pick from lists; only a custom gateway asks you to type its URL.
-
-For a fully local setup with Ollama, a 7B instruct model as the manager gets you the full investigation, including verification (about 16 GB of RAM for both models):
+If you will use local models with Ollama, pull them first. A 7B instruct model as the manager gets you the full investigation, including verification:
 
 ```bash
 ollama pull qwen2.5:7b          # manager: a plain instruct model
 ollama pull qwen2.5-coder:7b    # worker: a code model
 ```
 
-On a smaller machine, `qwen2.5:3b` works as the manager, but with a manager of 4B parameters or fewer Wizard runs a shorter loop with no verification pass.
+This pair runs on 16 GB of RAM (Wizard reloads each model as it switches roles); about 24 GB keeps both loaded. On a smaller machine, `qwen2.5:3b` works as the manager, but with a manager of 4B parameters or fewer Wizard runs a shorter loop with no verification pass.
 
-Do not put a reasoning model (one that thinks out loud, such as `deepseek-r1`) in the manager role; it is slow there. See [Models & providers](/providers).
+Do not put a reasoning model (one that thinks out loud, such as `deepseek-r1`) in the manager role; it is slow there. See [Models & providers](/providers). Using a cloud provider instead? Skip this step and have your API key ready.
 
-## 2. Start Wizard
+## 2. Set up a provider
+
+```bash
+wizard init
+```
+
+If you already ran `wizard init` during installation, run it again only to change your choices. It is a menu: pick a **provider** (Ollama, LM Studio, Anthropic, OpenAI, Gemini or a custom gateway), paste an API key if that provider needs one, then pick a **manager** and a **worker** from the models the provider actually offers. If Ollama has no models yet, `wizard init` suggests its own starter pair; pick the models you pulled above instead.
+
+## 3. Start Wizard
 
 ```bash
 wizard start
@@ -35,7 +37,7 @@ Your browser opens **http://localhost:3000**. The API and its interactive docs a
 
 If anything looks wrong, run `wizard doctor` before anything else. It prints a fix for every check that fails.
 
-## 3. Add your data
+## 4. Add your data
 
 - **Upload a file**: CSV, TSV, Excel (`.xlsx`, `.xls`, `.xlsm`), JSON, NDJSON, Parquet or Feather. Encodings and delimiters are detected.
 - **Or connect a source**: a SQL database, S3-compatible storage or MongoDB. See [Connectors & data](../concepts/connectors.md).
@@ -43,7 +45,7 @@ If anything looks wrong, run `wizard doctor` before anything else. It prints a f
 
 Each table is available to the generated code by name, for example `tables["orders"]`.
 
-## 4. Ask a real question
+## 5. Ask a real question
 
 Ask the way you would ask a colleague:
 
@@ -59,7 +61,7 @@ Pick a **depth** in the composer:
 | **Fast** | One shot: no planning and no verification pass. |
 | **Deep** | Always investigates analysis questions, and verifies them when the manager is larger than 4B parameters. |
 
-## 5. Watch it work
+## 6. Watch it work
 
 Every step streams as it happens: the manager's reasoning, each move and what it found, the code the worker wrote, the program's output, and the answer token by token.
 
@@ -67,7 +69,7 @@ When a step fails, the traceback goes back to the worker and it repairs the code
 
 With a manager of 4B parameters or fewer, Wizard runs a shorter loop: write the code, repair it if needed, answer. Choosing **Deep** brings back the manager's step-by-step decisions, but not the verification pass.
 
-## 6. Check the answer
+## 7. Check the answer
 
 Before you rely on a result, look at three things beside it:
 
@@ -77,7 +79,7 @@ Before you rely on a result, look at three things beside it:
 
 See [Answers & verification](../concepts/verification.md) for what each check does and does not catch.
 
-## 7. Keep what worked
+## 8. Keep what worked
 
 - **Export** a finished turn as a runnable Python script or Jupyter notebook. See [Exporting an analysis](../guides/exporting-an-analysis.md).
 - **Save it as a skill** so the same approach is reused next time. See [Skills](../concepts/skills.md).

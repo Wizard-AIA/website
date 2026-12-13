@@ -74,7 +74,7 @@ export default function SecurityPage() {
             <p>
               Each session writes only to its own workspace directory. With the host or Docker backend, code never runs
               inside the Wizard API process, which holds your keys. The <code className="font-mono text-foreground">inprocess</code>{" "}
-              backend, used only when starting a process is forbidden, has no isolation.
+              backend, which you have to choose explicitly, has no isolation.
             </p>
           </Card>
         </CardGrid>
@@ -99,7 +99,7 @@ export default function SecurityPage() {
               <strong key="wr" className="text-foreground font-medium">Not limited</strong>,
               <strong key="wn" className="text-foreground font-medium">Not enforced</strong>,
             ],
-            ["Docker (any OS)", "Container per session, cap_drop=ALL", "Blocked", "Only the workspace is mounted", <span key="dn">Open unless <code className="font-mono text-foreground">SANDBOX_NETWORK_DISABLED=true</code></span>],
+            ["Docker (any OS)", "Container per session, cap_drop=ALL", "Blocked", "Only the workspace is mounted", <span key="dn">Off in Docker Compose; otherwise open unless <code className="font-mono text-foreground">SANDBOX_NETWORK_DISABLED=true</code></span>],
           ]}
         />
         <div className="mt-6 grid gap-6 md:grid-cols-2">

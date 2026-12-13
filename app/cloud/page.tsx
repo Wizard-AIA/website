@@ -76,7 +76,7 @@ export default function CloudPage() {
           rows={[
             ["Free demo questions", "5 per session, 20 per IP address per day"],
             ["Data mode", "cloud-only, with summaries only on by default"],
-            ["Code execution", "A sandbox per session, with outbound network disabled for Docker sandboxes"],
+            ["Code execution", "A sandbox per session, with outbound network disabled"],
             ["Sandbox memory", "512 MB"],
             ["Upload size", "25 MB per file"],
             ["Idle session lifetime", "30 minutes idle, then the session, its files and its stored records are deleted"],
