@@ -2,39 +2,15 @@
 
 import { ArrowUpRight } from "lucide-react";
 import { CLOUD_APP_URL } from "@/lib/cloud-url";
+import { FOOTER_COLUMNS, isExternal } from "@/lib/site";
+import { REPO_URL } from "@/lib/wizard";
 
-const footerLinks = {
-  Product: [
-    { name: "Web App (Cloud)", href: CLOUD_APP_URL },
-    { name: "Capabilities", href: "/#features" },
-    { name: "How it works", href: "/#how-it-works" },
-    { name: "Setups", href: "/#pricing" },
-    { name: "Providers", href: "/#integrations" },
-  ],
-  Docs: [
-    { name: "Under the hood", href: "/#developers" },
-    { name: "CLI reference", href: "/cli" },
-    { name: "Download", href: "/download" },
-    { name: "Full documentation", href: "/docs" },
-  ],
-  Project: [
-    { name: "GitHub", href: "https://github.com/Wizard-AIA/Wizard-w2" },
-    { name: "Changelog", href: "/changelog" },
-    { name: "About", href: "/about" },
-    { name: "Contributing", href: "/about#contributing" },
-  ],
-  Legal: [
-    { name: "License (BSD-3)", href: "/about#license" },
-    { name: "Code of Conduct", href: "/about#code-of-conduct" },
-    { name: "Security policy", href: "/about#security" },
-    { name: "Security", href: "/#security" },
-  ],
-};
+const footerLinks = FOOTER_COLUMNS;
 
 const socialLinks = [
-  { name: "GitHub", href: "https://github.com/Wizard-AIA/Wizard-w2" },
+  { name: "GitHub", href: REPO_URL },
   { name: "Docs", href: "/docs" },
-  { name: "Awesome Wizard", href: "https://github.com/Wizard-AIA/awesome-wizard" },
+  { name: "Web app", href: CLOUD_APP_URL },
 ];
 
 export function FooterSection() {
@@ -44,7 +20,7 @@ export function FooterSection() {
       <div className="relative w-full h-[340px] md:h-[420px] overflow-hidden">
         <img
           src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Upscaled%20Image%20%2810%29-UnDKstODkIENp5xqTYUEpt0Sm8tNOw.png"
-          alt="Bioluminescent landscape"
+          alt=""
           className="w-full h-full object-cover object-center"
         />
         {/* Gradient fade to black at bottom */}
@@ -65,7 +41,7 @@ export function FooterSection() {
               </a>
 
               <p className="text-white/50 leading-relaxed mb-8 max-w-xs text-sm">
-                A local-first autonomous data analysis agent. Run everything on your machine or launch Cloud Mode in your browser.
+                An open-source data analysis agent that runs real code, checks its own answers and keeps your data on your machine by default.
               </p>
 
               {/* Social Links */}
@@ -74,6 +50,7 @@ export function FooterSection() {
                   <a
                     key={link.name}
                     href={link.href}
+                    {...(isExternal(link.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     className="text-sm text-white/40 hover:text-white transition-colors flex items-center gap-1 group"
                   >
                     {link.name}
@@ -84,7 +61,7 @@ export function FooterSection() {
             </div>
 
             {/* Link Columns */}
-            {Object.entries(footerLinks).map(([title, links]) => (
+            {footerLinks.map(({ title, links }) => (
               <div key={title}>
                 <h3 className="text-sm font-medium text-white mb-6">{title}</h3>
                 <ul className="space-y-4">
@@ -92,7 +69,7 @@ export function FooterSection() {
                     <li key={link.name}>
                       <a
                         href={link.href}
-                        {...(link.href.startsWith("http")
+                        {...(isExternal(link.href)
                           ? { target: "_blank", rel: "noopener noreferrer" }
                           : {})}
                         className="text-sm text-white/40 hover:text-white transition-colors inline-flex items-center gap-1.5"
@@ -110,13 +87,13 @@ export function FooterSection() {
         {/* Bottom Bar */}
         <div className="py-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-white/30">
-            &copy; 2026 Wizard-AIA. BSD 3-Clause License.
+            &copy; 2026 Wizard-AIA. Released under the BSD 3-Clause license.
           </p>
 
           <div className="flex items-center gap-4 text-sm text-white/30">
             <span className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#eca8d6]" />
-              Local-first — no telemetry by default
+              Local-first. No usage analytics in the app.
             </span>
           </div>
         </div>

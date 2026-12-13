@@ -1,31 +1,32 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 
 const features = [
   {
     number: "01",
-    title: "Tri-Model Architecture",
-    description: "Dedicated roles for Manager (DAG orchestration & reasoning), Worker (executable Python authoring), and Embeddings (vector context retrieval). Mix and match Local (Ollama), Hybrid, or Cloud models per role.",
-    stats: { value: "3-way", label: "modular role separation" },
+    title: "Answers you can check",
+    description:
+      "Wizard does not guess a number. It writes code, runs it on your data and reads the real result. Any figure no code produced is flagged, and the assumptions it made, like skipped blanks or dropped rows, are listed beside the answer.",
   },
   {
     number: "02",
-    title: "Stateful DAG & Quality Rollbacks",
-    description: "Executes a self-healing directed acyclic graph. Rather than following a fixed sequence, the agent inspects execution output, branches dynamically, and rolls back via a checkpoint stack upon verification mismatch.",
-    stats: { value: "DAG", label: "execution & rollback engine" },
+    title: "Changes course when the data surprises it",
+    description:
+      "A messy column or a duplicate ID changes the plan instead of quietly skewing the answer.",
   },
   {
     number: "03",
-    title: "Hybrid Vector Search & Reranking",
-    description: "Combines sqlite-vec vector embeddings, FTS5 BM25 keyword search, Reciprocal Rank Fusion (RRF), and cross-encoder reranking to accurately ground reference documentation without hallucinations.",
-    stats: { value: "RRF", label: "hybrid vector retrieval" },
+    title: "Knows what your columns mean",
+    description:
+      "Attach a data dictionary or a metrics definition, and Wizard looks it up when a question depends on it.",
   },
   {
     number: "04",
-    title: "Local by default, Cloud when needed",
-    description: "Runs 100% locally with zero bytes outbound using Ollama or LM Studio. Seamlessly escalates to Gemini, Claude, or OpenAI with dataset rows withheld by default (best effort).",
-    stats: { value: "0", label: "bytes sent by default" },
+    title: "Private by default",
+    description:
+      "Run it on your own computer with free local models, so your data never goes to a cloud AI. Add an OpenAI, Anthropic or Gemini key only if you want to.",
   },
 ];
 
@@ -150,9 +151,9 @@ export function FeaturesSection() {
       ref={sectionRef}
       className="relative py-24 lg:py-32 overflow-hidden"
     >
-      <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12">
         {/* Header - Full width with diagonal layout */}
-        <div className="relative mb-24 lg:mb-32">
+        <div className="relative mb-12 sm:mb-16 lg:mb-24">
           <div className="grid lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7">
               <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
@@ -164,16 +165,16 @@ export function FeaturesSection() {
                   isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 }`}
               >
-                An agent that
+                An analyst,
                 <br />
-                <span className="text-muted-foreground">investigates.</span>
+                <span className="text-muted-foreground">not a chatbot.</span>
               </h2>
             </div>
             <div className="lg:col-span-5 lg:pb-4">
               <p className={`text-xl text-muted-foreground leading-relaxed transition-all duration-1000 delay-200 ${
                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               }`}>
-                Real analytical questions are rarely one step — a dirty join key or a column that means three things only shows up once you look.
+                Most real questions about data take more than one step. Wizard keeps looking until it has an answer it can back up.
               </p>
             </div>
           </div>
@@ -183,25 +184,21 @@ export function FeaturesSection() {
         <div className="grid lg:grid-cols-12 gap-4 lg:gap-6">
           {/* Large feature card */}
           <div 
-            className={`lg:col-span-12 relative bg-black border border-foreground/10 min-h-[500px] overflow-hidden group transition-all duration-700 flex ${
+            className={`lg:col-span-12 relative bg-black border border-foreground/10 min-h-[320px] lg:min-h-[460px] overflow-hidden group transition-all duration-700 flex ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
             }`}
           >
             {/* Left: text content */}
-            <div className="relative flex-1 p-8 lg:p-12 bg-black">
+            <div className="relative flex-1 p-6 sm:p-8 lg:p-12 bg-black">
               <ParticleVisualization />
               <div className="relative z-10">
                 <span className="font-mono text-sm text-muted-foreground">{features[0].number}</span>
-                <h3 className="text-3xl lg:text-4xl font-display mt-4 mb-6 group-hover:translate-x-2 transition-transform duration-500">
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-display mt-4 mb-6 group-hover:translate-x-2 transition-transform duration-500">
                   {features[0].title}
                 </h3>
-                <p className="text-lg text-muted-foreground leading-relaxed max-w-md mb-8">
+                <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-md">
                   {features[0].description}
                 </p>
-                <div>
-                  <span className="text-5xl lg:text-6xl font-display">{features[0].stats.value}</span>
-                  <span className="block text-sm text-muted-foreground font-mono mt-2">{features[0].stats.label}</span>
-                </div>
               </div>
             </div>
 
@@ -219,6 +216,29 @@ export function FeaturesSection() {
             </div>
           </div>
         </div>
+        <div className="mt-4 lg:mt-6 grid gap-4 lg:gap-6 md:grid-cols-3">
+          {features.slice(1).map((feature, index) => (
+            <div
+              key={feature.number}
+              className={`border border-foreground/10 bg-black p-6 sm:p-8 transition-all duration-700 ${
+                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+              }`}
+              style={{ transitionDelay: `${(index + 1) * 100}ms` }}
+            >
+              <span className="font-mono text-sm text-muted-foreground">{feature.number}</span>
+              <h3 className="mt-4 mb-3 text-xl sm:text-2xl font-display">{feature.title}</h3>
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">{feature.description}</p>
+            </div>
+          ))}
+        </div>
+
+        <Link
+          href="/features"
+          className="group mt-12 inline-flex items-center gap-2 text-sm font-mono text-muted-foreground hover:text-foreground transition-colors"
+        >
+          See everything Wizard does
+          <span className="group-hover:translate-x-1 transition-transform">&rarr;</span>
+        </Link>
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
-# Enterprise Configuration Specification
+# Configuration
 
-Wizard derives its runtime behavior from environment variables, `backend/.env`, and local credential stores. This reference specifies all available configuration keys, data types, defaults, and architectural implications.
+Wizard reads its settings from environment variables, `backend/.env` and its local credential store. Everything has a working default; this page lists the keys, their defaults and what they change. Resource limits such as thread counts and sandbox memory are measured from your machine at boot, and setting one pins it.
 
 ---
 
@@ -66,7 +66,8 @@ Settings resolve with deterministic precedence (highest to lowest):
 |---|---|---|---|
 | `EXECUTION_BACKEND` | `string` | `host` | Where Python code executes: `host` (subprocess), `docker` (container), or `inprocess` (CI only). |
 | `HOST_SANDBOX` | `string` | `best-effort` | OS kernel containment policy: `off`, `best-effort`, or `require` (refuses to start uncontained). |
-| `HOST_SANDBOX_NETWORK`| `string` | `deny` | Outbound network egress for generated code: `deny` or `allow`. Loopback always permitted. |
+| `HOST_SANDBOX_NETWORK`| `string` | `deny` | Outbound network for generated code on the host backend: `deny` (loopback included) or `allow`. Not enforced on Windows. |
+| `SANDBOX_NETWORK_DISABLED` | `bool` | `false` | Cuts the network for Docker sandboxes. The Docker Compose file and hosted mode set it to `true`. |
 | `SANDBOX_TIER` | `string` | `standard` | Pre-installed data science image toolkit: `core` (pandas/duckdb), `standard` (+scikit-learn/scipy), `full` (+geopandas/lifelines). |
 | `SANDBOX_MEM_LIMIT` | `string` | `2g` | Cgroup memory ceiling for sandbox containers. |
 | `SANDBOX_CPU_QUOTA` | `int` | `0` | CPU quota in microseconds (`100000` = 1 core, `0` = unrestricted). |
@@ -79,7 +80,7 @@ Settings resolve with deterministic precedence (highest to lowest):
 
 | Variable | Type | Default | Description |
 |---|---|---|---|
-| `AGENT_TIER` | `string` | `auto` | Reasoning budget depth: `auto` (derived from model size), `compact` (4 steps), `balanced` (12 steps), `full` (24 steps). |
+| `AGENT_TIER` | `string` | `auto` | Reasoning budget depth: `auto` (derived from the manager model's size), `compact` (3 steps, 5 in Deep, no verification), `balanced` (8, 14 in Deep), `full` (12, 24 in Deep). |
 | `AGENT_MAX_ITERATIONS`| `int` | `24` | Hard ceiling for agent turn iterations to prevent runaway gateway billing. |
 | `AGENT_REQUIRE_APPROVAL`| `bool` | `false` | When true, pauses execution after the planning stage for explicit user plan sign-off. |
 | `AGENT_PERMISSION_PROFILE`| `string`| `ask-always`| Policy for external actions: `auto-approve`, `ask-always`, or `custom`. |
@@ -93,11 +94,10 @@ Settings resolve with deterministic precedence (highest to lowest):
 
 | Variable | Type | Default | Description |
 |---|---|---|---|
-| `REDIS_URL` | `string` | `redis://localhost:6379/0` | Connection string for distributed job queue, trajectory caching, and pub/sub event bus. |
-| `QUEUE_BACKEND` | `string` | `inprocess` | Job queue engine: `inprocess` or `redis`. |
-| `CACHE_BACKEND` | `string` | `inprocess` | Semantic trajectory cache engine: `inprocess` or `redis`. |
-| `BACKUP_INTERVAL_HOURS` | `int` | `6` | Automated background SQLite online WAL checkpoint and snapshot backup interval. |
-| `BACKUP_KEEP_COUNT` | `int` | `5` | Maximum number of rotating database backups retained in `backups/`. |
+| `REDIS_URL` | `string` | `""` | Empty means the queue and cache run in-process. Set a Redis URL to share them. |
+| `BACKUP_INTERVAL_HOURS` | `float` | `24` | How often the SQLite database is backed up. |
+| `BACKUP_CHECKPOINT_INTERVAL_HOURS` | `float` | `6` | How often the write-ahead log is checkpointed. |
+| `BACKUP_RETAINED_COUNT` | `int` | `7` | How many backups are kept. |
 | `IDEMPOTENCY_TTL_SECONDS`| `int` | `300` | Time window for caching completed turn results by client request hash. |
 | `OTEL_EXPORTER_OTLP_ENDPOINT`| `string` | `""` | Target OTLP gRPC/HTTP endpoint for OpenTelemetry distributed traces. |
 | `OTEL_SERVICE_NAME` | `string` | `wizard` | Service identifier reported in distributed trace spans. |

@@ -1,6 +1,6 @@
-# Skills Engine & Domain Playbooks Specification
+# Skills
 
-The Wizard Skills Engine provides a declarative, auditable mechanism to equip the autonomous agent with specialized enterprise analytical playbooks, statistical routines, and corporate data definitions without modifying the core codebase.
+A skill is reusable know-how the agent can cite: a plain `SKILL.md` file with frontmatter and instructions. Skills teach Wizard an analysis pattern, a statistical routine or your organisation's metric definitions without changing its code, and every answer names the skill that informed it.
 
 ---
 
@@ -33,7 +33,7 @@ author: "Corporate Analytics Team"
 
 ## 2. Hard Security Boundary: No Unchecked Executables
 
-Enterprise security mandates that external skills cannot introduce arbitrary code execution vectors:
+A skill is instructions, not code. Installing one from GitHub cannot add an executable to your machine:
 
 ```diagram
                           ┌──────────────────────────┐

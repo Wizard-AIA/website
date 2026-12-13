@@ -1,10 +1,10 @@
-# Data Modes, Privacy & Air-Gap Governance
+# Data Modes & Privacy
 
-In enterprise analytics, data residency and confidentiality are non-negotiable. Wizard replaces implicit network trust with an explicit, cryptographically verifiable **Data Mode Governance Engine**.
+A data mode is your explicit answer to one question: what may leave this machine? Wizard enforces it at the single point every model call passes through, so a role cannot quietly end up on a cloud model you did not choose.
 
 ---
 
-## 1. The Three Governance Modes
+## 1. The three modes
 
 Set `DATA_MODE` in `backend/.env`, or switch it in the app. It is one setting for the whole install: a switch is saved and applies to every session. Left empty, it is `cloud-only` when `API_PROVIDER` is a cloud provider and `local-only` otherwise.
 
@@ -16,7 +16,7 @@ Set `DATA_MODE` in `backend/.env`, or switch it in the app. It is one setting fo
 
 ---
 
-## 2. Hard Security Boundaries vs "Silent Fallbacks"
+## 2. Refusals, not silent fallbacks
 
 The mode is checked at the one place every model call passes through. A call the mode forbids is refused with the mode, the role and the provider named.
 
@@ -46,28 +46,28 @@ You can turn it on or off for one dataset or one connection, or leave it followi
 
 - **`local-only`:** cloud embedders are not used.
 - **`hybrid` and `cloud-only`:** a remote embedder, if you use one, receives the text **as written**, including whole reference documents and your questions. "Summaries only" does not filter embedding requests. Set `EMBEDDINGS_REMOTE_ENABLED=false` to embed on this machine only.
-- **When the embedder fails or is not allowed:** Wizard uses a local sentence-transformers model if one is installed, otherwise search ranks by keywords (BM25). A failure is shown with the model and the reason.
+- **When the embedder fails or is not allowed:** Wizard uses a local sentence-transformers model if one is installed, otherwise search ranks by keywords. A failure is shown with the model and the reason.
 
 ---
 
-## 5. Credential Security & Token Protection
+## 5. API keys
 
-1. **Storage Isolation**: API keys are saved in `credentials.json` within the OS-specific configuration path (`~/Library/Application Support/Wizard` or `~/.config/wizard`) with restricted file permissions (`0600`).
-2. **Zero Plaintext API Exposure**: Control plane API endpoints never return plaintext API keys. The frontend displays only masked indicators (e.g. `...e8b4`).
-3. **Log Sanitization**: API keys, bearer tokens, and user credentials are scrubbed by the structured logger before records are committed to disk.
+- A key passed to `wizard init` (for example `--gemini-key`) is written to `backend/.env` inside the installed version's folder.
+- A key added in the app is saved in `credentials.json` in Wizard's settings directory (`~/Library/Application Support/Wizard` on macOS, `~/.config/wizard` on Linux, `%APPDATA%\Wizard` on Windows). That file is restricted to your user account, including its ACL on Windows.
+- The API never returns a stored key. The workspace shows only its last four characters so you can tell two keys apart.
+- `wizard init` shows each pasted character as `•` and checks the key with the provider straight away.
 
 ---
 
-## 6. Financial & Token Auditing
+## 6. Cost of cloud models
 
-Every turn in `cloud-only` and `hybrid` mode logs structured usage telemetry:
-- Prompt tokens, completion tokens, and cache-hit ratios.
-- Real-time cost computation mapped against official provider rate cards.
-- In `local-only` mode, the cost ledger displays an explicit `"0 egress / air-gapped"` status.
+When a cloud model runs, each turn reports its token usage and an estimated cost. Nothing is reported under `local-only`, because no cloud model ran. There is no hard spending limit yet, so set a budget with your provider.
 
 ---
 
 ## 7. Hosted Cloud Mode (`HOSTED_MODE=true`)
+
+See also the [Cloud Mode guide](../getting-started/cloud-mode.md).
 
 When accessing Wizard through the public browser deployment (`wizardw2-cloud.vercel.app`) instead of a local CLI install, multi-tenant boundaries are enforced automatically:
 

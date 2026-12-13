@@ -186,7 +186,7 @@ export function HeroSection() {
             </Link>
             <span className="hidden sm:inline text-white/30">•</span>
             <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-white/80">
-              Local-first autonomous data analysis
+              Open-source AI data analyst
             </span>
           </div>
           
@@ -211,7 +211,9 @@ export function HeroSection() {
           <p className={`text-sm sm:text-base md:text-lg text-white/60 leading-relaxed max-w-xl mb-8 sm:mb-10 transition-all duration-1000 delay-150 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
           }`}>
-            An autonomous data analysis agent powered by a Tri-Model architecture (Manager, Worker, Embeddings). Runs sandboxed Python, self-corrects tracebacks, and verifies its own findings — locally on your machine or directly in your browser.
+            Ask a question about your data in plain English. Wizard works it out like an analyst would: it runs real
+            calculations on your data, checks the result and shows you how it got there. Free and open source, and it
+            can run entirely on your own computer, so your data stays with you.
           </p>
 
             {/* Install command */}
@@ -226,23 +228,23 @@ export function HeroSection() {
                   tabs={[
                     {
                       id: "brew",
-                      label: "macOS (Brew)",
+                      label: "macOS",
                       command: "brew install Wizard-AIA/wizard/wizard",
                     },
                     {
                       id: "linux",
-                      label: "Linux (Curl)",
+                      label: "Linux",
                       command: "curl -fsSL https://wizardw2.vercel.app/install.sh | sh",
                     },
                     {
                       id: "windows",
-                      label: "Windows (PowerShell)",
+                      label: "Windows",
                       command: "irm https://wizardw2.vercel.app/install.ps1 | iex",
                     },
                     {
                       id: "docker",
                       label: "Docker",
-                      command: "git clone https://github.com/Wizard-AIA/Wizard-w2.git && cd Wizard-w2 && docker compose up -d",
+                      command: "git clone https://github.com/Wizard-AIA/Wizard-w2.git && cd Wizard-w2 && docker compose up --build -d",
                     },
                   ]}
                 />
@@ -261,29 +263,15 @@ export function HeroSection() {
                     href="/download"
                     className="group inline-flex items-center gap-1.5 hover:text-white transition-colors"
                   >
-                    All binaries (Linux/Win/macOS)
+                    Other ways to install
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                  </Link>
-                  <span className="text-white/20">•</span>
-                  <Link
-                    href="/docs/concepts/architecture"
-                    className="hover:text-white transition-colors"
-                  >
-                    Tri-Model Specs
-                  </Link>
-                  <span className="text-white/20">•</span>
-                  <Link
-                    href="/cli"
-                    className="hover:text-white transition-colors"
-                  >
-                    CLI Reference
                   </Link>
                   <span className="text-white/20">•</span>
                   <Link
                     href="/docs/getting-started/quickstart"
                     className="hover:text-white transition-colors"
                   >
-                    2-Min Quickstart
+                    Getting started guide
                   </Link>
                 </div>
               </div>

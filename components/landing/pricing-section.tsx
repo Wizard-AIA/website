@@ -7,35 +7,35 @@ import { CLOUD_APP_URL } from "@/lib/cloud-url";
 const plans = [
   {
     name: "Local-only",
-    description: "Zero outbound bytes. All reasoning, code generation, and embeddings stay on your machine.",
+    description: "Everything runs on your own computer. The most private option.",
     features: [
-      "Ollama or LM Studio for Manager, Worker & Embeddings",
-      "Local vector embeddings (nomic-embed-text / all-minilm)",
-      "Zero bytes egress, zero API keys required",
+      "Free models through Ollama or LM Studio",
+      "No API key and no account needed",
+      "Nothing about your data is sent to a cloud AI",
     ],
     cta: "wizard init",
     highlight: true,
   },
   {
     name: "Hybrid",
-    description: "Keep local models for privacy & speed, escalate to cloud reasoning or embeddings when needed.",
+    description: "Keep most of the work on your computer and use a cloud model where you want more power.",
     features: [
-      "Local models for execution with cloud escalation",
-      "One cloud API key (Gemini, Claude, OpenAI)",
-      "Automatic schema redaction & granular role assignment",
+      "You choose which parts use a cloud model",
+      "One API key from Gemini, Anthropic or OpenAI",
+      "Raw rows are held back from cloud prompts by default (best effort)",
     ],
-    cta: "wizard init --data-mode hybrid --gemini-key AIzaSy...",
+    cta: "wizard init --data-mode hybrid --gemini-key YOUR_KEY",
     highlight: false,
   },
   {
     name: "Cloud-only",
-    description: "Zero downloads needed — run in our hosted browser Web App or self-host with cloud reasoning and embeddings.",
+    description: "Use cloud models for everything. Try it in your browser first, no download needed.",
     features: [
-      "Hosted Web App (preloaded demo + BYOK) or CLI install",
-      "Gemini, Anthropic, OpenAI, or custom gateway",
-      "Schema-only prompt redaction & isolated Docker sandboxes",
+      "A free demo in the browser, then your own key",
+      "Gemini, Anthropic, OpenAI or your own gateway",
+      "Raw rows are held back from cloud prompts by default (best effort)",
     ],
-    cta: "wizard init --provider gemini --gemini-key AIzaSy...",
+    cta: "wizard init --data-mode cloud-only --provider gemini --gemini-key YOUR_KEY",
     webHref: CLOUD_APP_URL,
     highlight: false,
   },
@@ -77,7 +77,7 @@ export function PricingSection() {
             </h2>
           </div>
           
-          <div className="lg:col-span-5 relative p-0 h-96 lg:h-auto">
+          <div className="lg:col-span-5 relative p-0 h-56 sm:h-80 lg:h-auto">
             {/* Whale image */}
             <div className={`absolute inset-0 pointer-events-none transition-all duration-1000 delay-100 ${
               isVisible ? "opacity-100" : "opacity-0"
@@ -94,11 +94,11 @@ export function PricingSection() {
 
         {/* Pricing cards - Horizontal layout with overlap */}
         <div className="relative">
-          <div className="grid lg:grid-cols-3 gap-4 lg:gap-0">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-0">
             {plans.map((plan, index) => (
               <div
                 key={plan.name}
-                className={`relative bg-background border transition-all duration-700 ${
+                className={`relative min-w-0 bg-background border transition-all duration-700 ${
                   plan.highlight 
                     ? "border-foreground lg:-mx-2 lg:z-10 lg:scale-105" 
                     : "border-foreground/10 lg:first:-mr-2 lg:last:-ml-2"
@@ -115,7 +115,7 @@ export function PricingSection() {
                   </div>
                 )}
 
-                <div className="p-8 lg:p-10">
+                <div className="p-6 sm:p-8 lg:p-10">
                   {/* Plan header */}
                   <div className="mb-8 pb-8 border-b border-foreground/10">
                     <span className="font-mono text-xs text-muted-foreground">
@@ -142,7 +142,7 @@ export function PricingSection() {
                       rel="noopener noreferrer"
                       className="mb-3 w-full py-3.5 px-4 flex items-center justify-center gap-2 text-xs font-mono bg-foreground text-background hover:bg-foreground/90 transition-colors"
                     >
-                      <span>Open Web App (No Download)</span>
+                      <span>Try it in your browser</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   )}
@@ -180,15 +180,11 @@ export function PricingSection() {
           <div className="flex flex-wrap gap-6 text-sm text-muted-foreground">
             <span className="flex items-center gap-2">
               <Check className="w-4 h-4 text-[#eca8d6]" />
-              Safe to run again against an existing install
+              Run setup again any time; your settings are kept
             </span>
             <span className="flex items-center gap-2">
               <Check className="w-4 h-4 text-[#eca8d6]" />
-              An existing key is never blanked
-            </span>
-            <span className="flex items-center gap-2">
-              <Check className="w-4 h-4 text-[#eca8d6]" />
-              Switch setups later from /models
+              Switch setups later from the Models page
             </span>
           </div>
           <div className="flex items-center gap-6">
@@ -198,14 +194,14 @@ export function PricingSection() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-sm underline underline-offset-4 hover:text-foreground transition-colors"
             >
-              <span>Open Web App</span>
+              <span>Try it in your browser</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
             <a
               href="/cli"
               className="text-sm underline underline-offset-4 hover:text-foreground transition-colors"
             >
-              Full setup recipes
+              Setup commands
             </a>
           </div>
         </div>

@@ -12,7 +12,7 @@ import { getLatestRelease, assetForSuffix, formatBytes, PLATFORMS, CODESPACES_UR
 
 export const metadata: Metadata = {
   title: "Download",
-  description: "Run Wizard in your browser via Cloud Mode, or download for macOS, Linux, and Windows — 1-line Homebrew installation, standalone zip bundles, Docker compose, or GitHub Codespaces.",
+  description: "Install Wizard on macOS, Linux or Windows with Homebrew, the installer script, PowerShell, Scoop, a manual download or Docker Compose, or try it in the browser with Cloud Mode.",
   alternates: {
     canonical: "/download",
   },
@@ -119,7 +119,7 @@ export default async function DownloadPage() {
               {
                 id: "docker",
                 label: "Docker",
-                command: "git clone https://github.com/Wizard-AIA/Wizard-w2.git && cd Wizard-w2 && docker compose up -d",
+                command: "git clone https://github.com/Wizard-AIA/Wizard-w2.git && cd Wizard-w2 && docker compose up --build -d",
               },
             ]}
           />
@@ -128,6 +128,16 @@ export default async function DownloadPage() {
         <Reveal delay={125} className="mt-4">
           <p className="text-sm text-muted-foreground">
             Homebrew, Linux, Windows, and Scoop installations are global. After opening a new terminal when prompted, run <span className="font-mono text-foreground">wizard init</span> and <span className="font-mono text-foreground">wizard start</span> from any directory — no checkout or <span className="font-mono text-foreground">cd</span> is required.
+          </p>
+        </Reveal>
+
+        <Reveal delay={140} className="mt-4">
+          <p className="text-sm text-muted-foreground">
+            Upgrading from v1.0.16 or earlier? Back up your history first: upgrades do not yet carry over chat history,
+            memory or uploads.{" "}
+            <Link href="/docs/getting-started/upgrading" className="underline underline-offset-4 text-foreground">
+              Upgrading &amp; uninstalling
+            </Link>
           </p>
         </Reveal>
 

@@ -7,7 +7,7 @@ import { Reveal } from "@/components/reveal"
 import { Terminal, Shield, Cpu, RefreshCw, Zap, Layers, AlertCircle, CheckCircle2 } from "lucide-react"
 
 export const metadata: Metadata = {
-  title: "Enterprise CLI Reference — wizard",
+  title: "CLI reference",
   description: "Complete command-line interface specification for Wizard: init, start, stop, doctor, status, attach, logs, update, uninstall, delete, skills and version.",
   alternates: {
     canonical: "/cli",
@@ -153,31 +153,31 @@ const CLI_COMMANDS = [
 
 const SETUP_RECIPES = [
   {
-    name: "100% Air-Gapped / Local-Only",
+    name: "Fully local",
     icon: Shield,
-    tagline: "Zero data egress. Hard barrier against cloud endpoints.",
+    tagline: "No model call leaves the machine. Cloud providers are refused.",
     command: "wizard init --data-mode local-only --provider ollama --pull-models",
-    notes: "Requires local Ollama or LM Studio instance. Automatically pulls reasoning & coding models.",
+    notes: "Needs Ollama running. --pull-models also pulls a default manager, worker and embedding model.",
   },
   {
-    name: "Cloud-Native (Gemini / Claude / OpenAI)",
+    name: "Cloud only (Gemini, Anthropic or OpenAI)",
     icon: Zap,
-    tagline: "Frontier cloud intelligence with telemetry tracking.",
+    tagline: "Every role on a cloud model. Token usage and estimated cost are shown per turn.",
     command: "wizard init --provider gemini --gemini-key <your-gemini-key> --data-mode cloud-only",
-    notes: "Dispatches planning and code generation directly to Gemini 2.5 Flash with sub-second latency.",
+    notes: "wizard init then lists the models your Gemini key can use, for the manager and the worker.",
   },
   {
-    name: "Enterprise Hybrid Mode",
+    name: "Hybrid mode",
     icon: Layers,
     tagline: "Cloud reasoning with data rows withheld (best effort).",
-    command: "wizard init --data-mode hybrid --anthropic-key sk-ant-... --provider anthropic",
-    notes: "Raw datasets remain strictly on host; only masked schemas and metadata reach the cloud manager.",
+    command: "wizard init --data-mode hybrid --provider anthropic --anthropic-key <your-anthropic-key>",
+    notes: "With Summaries only on (the default), cloud-bound prompts carry computed summaries rather than raw rows. Best effort, not anonymisation.",
   },
   {
     name: "Custom OpenAI-Compatible Gateway",
     icon: Cpu,
-    tagline: "Connect Groq, Together AI, OpenRouter, vLLM, or internal corporate LLM gateways.",
-    command: "wizard init --provider custom_gateway --gateway-url https://api.groq.com/openai/v1 --gateway-key gsk_...",
+    tagline: "Any OpenAI-compatible endpoint: a hosted gateway, vLLM, llama.cpp or an internal one.",
+    command: "wizard init --provider custom_gateway --gateway-url https://api.groq.com/openai/v1 --gateway-key <your-gateway-key>",
     notes: "Supports any endpoint implementing the standard OpenAI chat completions wire protocol.",
   },
 ]
@@ -200,7 +200,7 @@ export default function CliPage() {
         <Reveal>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 text-xs font-mono text-[#eca8d6] mb-6">
             <Terminal className="w-3.5 h-3.5" />
-            CLI Reference Manual v4.0.0
+            CLI reference
           </div>
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-display tracking-tight mb-4 text-white">
             The wizard CLI.
@@ -269,10 +269,10 @@ export default function CliPage() {
           <Reveal>
             <div className="flex items-center gap-2 mb-2">
               <RefreshCw className="w-5 h-5 text-[#eca8d6]" />
-              <h2 className="text-2xl font-display text-white">Production Deployment Recipes</h2>
+              <h2 className="text-2xl font-display text-white">Setup recipes</h2>
             </div>
             <p className="text-sm text-white/60 mb-8 max-w-xl">
-              One-line configuration recipes to initialize Wizard for strict air-gapped security, enterprise cloud providers, or custom internal model gateways.
+              One-line setups for a fully local install, a cloud provider, hybrid mode or your own OpenAI-compatible gateway.
             </p>
           </Reveal>
 

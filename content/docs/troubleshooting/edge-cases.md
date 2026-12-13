@@ -1,6 +1,6 @@
-# Enterprise Diagnostics, Edge Cases & Troubleshooting
+# Troubleshooting & Edge Cases
 
-Wizard is engineered around deterministic containment, graceful degradation, and transparent operational reporting. When runtime constraints or infrastructure faults occur, Wizard reports exact root causes rather than failing silently.
+Start with `wizard doctor`: it checks the install, the prerequisites, your configuration and the running service, and prints a fix for anything that fails. This page collects the problems people run into most often, what causes them and how to fix them.
 
 ---
 

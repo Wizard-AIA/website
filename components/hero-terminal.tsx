@@ -51,7 +51,7 @@ export function HeroTerminal({
       />
 
       {/* Title bar / Tabs */}
-      <div className="relative flex items-center justify-between border-b border-white/10 px-3.5 sm:px-4 py-2 sm:py-2.5">
+      <div className="relative flex flex-wrap items-center justify-between gap-2 border-b border-white/10 px-3.5 sm:px-4 py-2 sm:py-2.5">
         <div className="flex items-center gap-2 sm:gap-3">
           <div className="flex gap-1.5">
             <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
@@ -65,7 +65,7 @@ export function HeroTerminal({
         </div>
 
         {tabs && tabs.length > 0 && (
-          <div className="flex items-center gap-1 bg-white/5 rounded-lg p-0.5 border border-white/10">
+          <div className="flex flex-wrap items-center gap-1 bg-white/5 rounded-lg p-0.5 border border-white/10">
             {tabs.map((tab) => {
               const isActive = tab.id === activeTabId
               return (
@@ -92,7 +92,7 @@ export function HeroTerminal({
         <span className="select-none font-mono text-[#eca8d6] text-xs sm:text-sm shrink-0" aria-hidden="true">
           $
         </span>
-        <code className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap font-mono text-[12px] sm:text-sm md:text-base text-white/90 scrollbar-none">
+        <code className="min-w-0 flex-1 whitespace-pre-wrap break-words sm:overflow-x-auto sm:whitespace-nowrap font-mono text-[12px] sm:text-sm md:text-base text-white/90 scrollbar-none">
           {activeCommand}
           <span className="ml-0.5 inline-block h-[1.1em] w-[2px] translate-y-[0.15em] animate-[blink_1.1s_steps(1)_infinite] bg-[#eca8d6] align-middle" />
         </code>

@@ -1,5 +1,6 @@
-// Mirrors Wizard-AIA/docs' mkdocs.yml nav tree exactly (verified via `gh api`).
-// Single source of truth for the sidebar, prev/next links, and the search index.
+// Single source of truth for the docs sidebar, prev/next links, the search
+// index and the sitemap. scripts/site-pages.test.mjs checks that every slug
+// here has a file under content/docs/ and that every file is listed.
 
 export interface DocPage {
   title: string;
@@ -18,18 +19,21 @@ export const DOCS_NAV: DocSection[] = [
       { title: "Installation", slug: "getting-started/installation" },
       { title: "Quickstart", slug: "getting-started/quickstart" },
       { title: "The wizard CLI", slug: "getting-started/cli" },
+      { title: "Cloud Mode", slug: "getting-started/cloud-mode" },
+      { title: "Upgrading & Uninstalling", slug: "getting-started/upgrading" },
     ],
   },
   {
     title: "Concepts",
     pages: [
-      { title: "Architecture & Control Plane", slug: "concepts/architecture" },
+      { title: "Architecture", slug: "concepts/architecture" },
       { title: "Task Routing & Tiers", slug: "concepts/routing-and-tiers" },
+      { title: "Answers & Verification", slug: "concepts/verification" },
       { title: "Data Modes & Privacy", slug: "concepts/data-modes-and-privacy" },
       { title: "Execution & Sandboxing", slug: "concepts/execution-and-sandboxing" },
       { title: "Permissions & Consent", slug: "concepts/permissions-and-consent" },
       { title: "Skills", slug: "concepts/skills" },
-      { title: "Connectors & Streaming", slug: "concepts/connectors" },
+      { title: "Connectors & Data", slug: "concepts/connectors" },
     ],
   },
   {

@@ -1,6 +1,6 @@
-# REST API & WebSocket Event Protocol Specification
+# API & Event Protocol
 
-Wizard exposes a high-performance control plane over HTTP/REST and bidirectional WebSockets. This reference documents the transport models, authentication headers, session management, and the streaming event protocol.
+Wizard's backend is a FastAPI service with REST routes and a WebSocket stream. This reference documents the transport models, authentication headers, session management, and the streaming event protocol.
 
 Interactive OpenAPI 3.1 documentation is served live on your instance at **`http://localhost:8000/docs`**.
 

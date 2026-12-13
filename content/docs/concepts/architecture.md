@@ -1,4 +1,4 @@
-# Architecture & Control Plane
+# Architecture
 
 Wizard operates on an **autonomous, self-correcting iterative feedback loop** rather than a one-shot generation pipeline. Real data analysis requires observing real intermediary data, discovering dirty keys, pivoting strategies when assumptions fail, and independently verifying numerical and table findings.
 
@@ -64,8 +64,8 @@ Wizard decouples analytical intelligence into three first-class, independently c
 ### 1. Manager Role (`MODEL_NAME`)
 - **Core Responsibility:** Strategic planning, hypothesis formation, investigation depth control, subagent branching, and synthesizing verified analytical reports.
 - **Topologies:**
-  - **Local:** Runs locally on Ollama or LM Studio (`qwen3:8b`, `llama3.1:8b`). 100% private.
-  - **Hybrid / Cloud:** Uses frontier cloud models (Claude 3.5 Sonnet, GPT-4o, Gemini 2.5 Flash/Pro) Cloud-bound prompts are filtered under "Summaries only" (on by default).
+  - **Local:** Runs locally on Ollama or LM Studio (for example `qwen2.5:7b`; use a plain instruct model, not a reasoning model. A manager of 4B or fewer runs the short loop without verification). Nothing is sent to a cloud model.
+  - **Hybrid / Cloud:** Uses a cloud model from Anthropic, OpenAI, Gemini or a custom gateway. Cloud-bound prompts are filtered under "Summaries only" (on by default).
 
 ### 2. Worker Role (`WORKER_MODEL_NAME`)
 - **Core Responsibility:** Authoring precision Python, DuckDB, and Polars code, executing queries, parsing execution tracebacks, and iterating on errors until intermediate data is valid.
@@ -84,7 +84,7 @@ Wizard decouples analytical intelligence into three first-class, independently c
 
 ## Dynamic Hybrid Vector & BM25 Search Engine
 
-Wizard incorporates a dual-retriever search pipeline combining exact lexical keyword search with dense vector embeddings:
+Memory and schema retrieval combine exact lexical keyword search with dense vector embeddings. Reference documents use the same fusion and optional reranking, with word-overlap matching in place of BM25:
 
 1. **Dense Vector KNN (`sqlite-vec`):** Cosine distance vector indexing powered by native C/SQLite vector extensions.
 2. **Lexical Keyword Search (FTS5 BM25):** Full-text search matching precise column names, table identifiers, and analytical terms.

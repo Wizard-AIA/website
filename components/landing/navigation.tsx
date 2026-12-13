@@ -5,15 +5,10 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { CLOUD_APP_URL } from "@/lib/cloud-url";
+import { MOBILE_SECONDARY_NAV, PRIMARY_NAV } from "@/lib/site";
+import { REPO_URL } from "@/lib/wizard";
 
-const navLinks = [
-  { name: "Capabilities", href: "/#features" },
-  { name: "How it works", href: "/#how-it-works" },
-  { name: "Runtime", href: "/#infra" },
-  { name: "About", href: "/about" },
-  { name: "Providers", href: "/#integrations" },
-  { name: "Security", href: "/#security" },
-];
+const navLinks = PRIMARY_NAV;
 
 export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -54,7 +49,7 @@ export function Navigation() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8 lg:gap-10">
+          <div className="hidden lg:flex items-center gap-7 xl:gap-10">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
@@ -68,7 +63,7 @@ export function Navigation() {
           </div>
 
           {/* Desktop CTA */}
-          <div className="hidden md:flex items-center gap-5">
+          <div className="hidden lg:flex items-center gap-5 whitespace-nowrap">
             <Link
               href="/docs"
               className="text-sm font-medium text-white/70 hover:text-white transition-colors"
@@ -97,7 +92,7 @@ export function Navigation() {
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden flex items-center justify-center w-10 h-10 rounded-xl bg-white/10 border border-white/20 text-white backdrop-blur-md transition-all active:scale-95 hover:bg-white/20"
+            className="lg:hidden flex items-center justify-center w-10 h-10 rounded-xl bg-white/10 border border-white/20 text-white backdrop-blur-md transition-all active:scale-95 hover:bg-white/20"
             aria-label="Toggle navigation menu"
           >
             {isMobileMenuOpen ? (
@@ -111,7 +106,7 @@ export function Navigation() {
       
       {/* Mobile Menu - Full Screen Overlay */}
       <div
-        className={`md:hidden fixed inset-0 bg-black/98 backdrop-blur-2xl z-[100] transition-all duration-300 overflow-y-auto ${
+        className={`lg:hidden fixed inset-0 bg-black/98 backdrop-blur-2xl z-[100] transition-all duration-300 overflow-y-auto ${
           isMobileMenuOpen 
             ? "opacity-100 pointer-events-auto" 
             : "opacity-0 pointer-events-none"
@@ -147,27 +142,16 @@ export function Navigation() {
               </Link>
             ))}
             <div className="h-px bg-white/10 my-2" />
-            <Link
-              href="/docs"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="text-lg font-display text-white/70 hover:text-white transition-colors py-0.5"
-            >
-              Documentation
-            </Link>
-            <Link
-              href="/cli"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="text-lg font-display text-white/70 hover:text-white transition-colors py-0.5"
-            >
-              CLI Reference
-            </Link>
-            <Link
-              href="/changelog"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="text-lg font-display text-white/70 hover:text-white transition-colors py-0.5"
-            >
-              Changelog
-            </Link>
+            {MOBILE_SECONDARY_NAV.map((link) => (
+              <Link
+                key={link.name}
+                href={link.href}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="text-lg font-display text-white/70 hover:text-white transition-colors py-0.5"
+              >
+                {link.name}
+              </Link>
+            ))}
             <a
               href={CLOUD_APP_URL}
               target="_blank"
@@ -175,7 +159,7 @@ export function Navigation() {
               onClick={() => setIsMobileMenuOpen(false)}
               className="inline-flex items-center gap-1.5 text-lg font-display text-white/85 hover:text-[#eca8d6] transition-colors py-0.5"
             >
-              <span>Web App</span>
+              <span>Open the web app</span>
               <ArrowUpRight className="w-4 h-4 text-white/50" />
             </a>
           </div>
@@ -195,7 +179,7 @@ export function Navigation() {
               className="w-full rounded-xl h-12 text-sm border-white/20 bg-white/5 text-white hover:bg-white/10"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              <a href="https://github.com/Wizard-AIA/Wizard-w2" target="_blank" rel="noreferrer">
+              <a href={REPO_URL} target="_blank" rel="noreferrer">
                 GitHub Repository
               </a>
             </Button>

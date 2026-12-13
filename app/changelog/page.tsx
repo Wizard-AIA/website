@@ -7,8 +7,8 @@ import { RELEASES, type Release } from "@/lib/changelog"
 import { REPO_URL } from "@/lib/wizard"
 
 export const metadata: Metadata = {
-  title: "Changelog & Releases",
-  description: "Explore the release history, new features, model integrations, and performance improvements in Wizard.",
+  title: "Changelog",
+  description: "Every Wizard release: what changed, what to do when upgrading, and security fixes.",
   alternates: {
     canonical: "/changelog",
   },
@@ -46,7 +46,7 @@ export default function ChangelogPage() {
               Change<span className="text-stroke">log.</span>
             </h1>
             <p className="mt-6 sm:mt-8 max-w-lg text-white/50 text-base sm:text-lg">
-              What shipped, when, and why — kept here instead of buried in commit history.
+              What changed in each release, when it shipped and why.
             </p>
           </Reveal>
         </div>

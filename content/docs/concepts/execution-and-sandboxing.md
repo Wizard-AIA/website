@@ -1,6 +1,6 @@
-# Execution Sandboxing & CodeGuard Security Architecture
+# Execution & Sandboxing
 
-Running AI-generated code against proprietary enterprise data requires absolute containment. Wizard enforces a multi-layered **Defense-in-Depth** model combining compile-time AST security filtering, kernel-level OS containment, strict network isolation, and ephemeral container sandboxing.
+Wizard runs code that a model wrote, so it treats that code as untrusted. Every run passes a static code guard, then runs either in an OS-contained subprocess (the default) or in a per-session container, inside a workspace scoped to its session. What each platform can enforce differs, and Wizard reports it rather than assuming it. For a summary, see the [Security page](/security).
 
 ---
 
@@ -67,7 +67,7 @@ If the runtime cannot start, in any of these modes, the code is refused with the
 #### Platform-Specific Isolation Mechanisms:
 - **macOS (Apple Seatbelt)**: Applies an SBPL sandbox profile denying unauthorized file writes, network sockets, and Mach service lookups.
 - **Linux (Landlock & Seccomp-BPF)**: Landlock seals the filesystem to the workspace directory only; Seccomp-BPF intercepts `socket()` syscalls, immediately denying `AF_INET`, `AF_INET6`, and `AF_PACKET` socket creation.
-- **Windows (Job Objects & Integrity Levels)**: Encloses the process in a Windows Job Object with strict RAM and process count quotas, setting the child process to Low Integrity Level.
+- **Windows (Job Objects & Integrity Levels)**: Encloses the process in a Windows Job Object with strict RAM and process count quotas, setting the child process to Low Integrity Level. **Outbound network is not enforced on Windows**, and the Settings page says so. Use the Docker backend with `SANDBOX_NETWORK_DISABLED=true` if you need it cut.
 
 ---
 

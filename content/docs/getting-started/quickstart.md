@@ -1,99 +1,93 @@
-# 2-Minute Enterprise Quickstart
+# Quickstart
 
-This guide walks you through executing your first end-to-end analytical turn, observing sandboxed code execution, validating hallucination-resistant numerical grounding, and exporting production-ready analysis pipelines.
+From a fresh install to your first verified answer. This takes about five minutes once Wizard is installed; see [Installation](installation.md) if it is not.
 
-> **No install needed?** Try [Wizard Cloud App](https://wizardw2-cloud.vercel.app) directly in your browser with the preloaded 3-table SaaS dataset (`demo_orders.csv`, `demo_accounts.csv`, `demo_campaigns.csv`) or bring your own Gemini, OpenAI, or Anthropic key (BYOK).
+> **No install yet?** Open the [Cloud Mode web app](https://wizardw2-cloud.vercel.app). It has a preloaded demo dataset and a few free questions, so you can follow steps 4 to 7 in the browser.
 
 ---
 
-## Step 1: Launch the Control Plane
+## 1. Choose your models
 
-Ensure Wizard is running via your preferred deployment channel:
+If you will use local models with Ollama, pull them first. A 7B instruct model as the manager gets you the full investigation, including verification:
 
 ```bash
-# If installed via Homebrew:
-wizard start
-
-# If running standalone release:
-./cli/wizard start
-
-# If running containerized stack:
-docker compose up -d
+ollama pull qwen2.5:7b          # manager: a plain instruct model
+ollama pull qwen2.5-coder:7b    # worker: a code model
 ```
 
-Navigate to **http://localhost:3000** in your browser. The web workspace will automatically connect over WebSockets to the backend control plane (`http://127.0.0.1:8000`).
+This pair runs on 16 GB of RAM (Wizard reloads each model as it switches roles); about 24 GB keeps both loaded. On a smaller machine, `qwen2.5:3b` works as the manager, but with a manager of 4B parameters or fewer Wizard runs a shorter loop with no verification pass.
 
----
+Do not put a reasoning model (one that thinks out loud, such as `deepseek-r1`) in the manager role; it is slow there. See [Models & providers](/providers). Using a cloud provider instead? Skip this step and have your API key ready.
 
-## Step 2: Ingest Datasets & Discover Schemas
+## 2. Set up a provider
 
-Wizard supports streaming ingestion for structured and semi-structured formats without loading entire multi-gigabyte files into web browser memory:
+```bash
+wizard init
+```
 
-1. **Drag-and-Drop Ingestion**: Drop CSV, Parquet, JSON/NDJSON, Excel (`.xlsx`), Feather, or TSV files directly into the workspace canvas.
-2. **Relational Database Connectors**: Alternatively, click **Add Connection** to mount PostgreSQL, MySQL, SQLite, DuckDB, ClickHouse, or Snowflake data warehouses.
-3. **Multi-Table Namespace**: Every ingested dataset is automatically indexed into the session catalog and exposed to generated Python scripts as:
-   ```python
-   # Addressable table dictionary
-   df = tables["sales_2026"]
-   customers = tables["dim_customers"]
-   ```
+If you already ran `wizard init` during installation, run it again only to change your choices. It is a menu: pick a **provider** (Ollama, LM Studio, Anthropic, OpenAI, Gemini or a custom gateway), paste an API key if that provider needs one, then pick a **manager** and a **worker** from the models the provider actually offers. If Ollama has no models yet, `wizard init` suggests its own starter pair; pick the models you pulled above instead.
 
----
+## 3. Start Wizard
 
-## Step 3: Issue Natural-Language Analytical Inquiries
+```bash
+wizard start
+```
 
-Unlike basic SQL-generation wrappers, Wizard uses an iterative **Observe -> Decide -> Act** loop designed for open-ended, multi-step business inquiries:
+Your browser opens **http://localhost:3000**. The API and its interactive docs are at **http://localhost:8000/docs**. `wizard status` shows what is running; `wizard stop` stops it.
+
+If anything looks wrong, run `wizard doctor` before anything else. It prints a fix for every check that fails.
+
+## 4. Add your data
+
+- **Upload a file**: CSV, TSV, Excel (`.xlsx`, `.xls`, `.xlsm`), JSON, NDJSON, Parquet or Feather. Encodings and delimiters are detected.
+- **Or connect a source**: a SQL database, S3-compatible storage or MongoDB. See [Connectors & data](../concepts/connectors.md).
+- **Optionally attach reference documents**: a data dictionary or a metrics definition as PDF, Word, Markdown, text or HTML. Wizard consults them when a question depends on what a column means.
+
+Each table is available to the generated code by name, for example `tables["orders"]`.
+
+## 5. Ask a real question
+
+Ask the way you would ask a colleague:
 
 ```text
-"Analyze our Q3 enterprise churn. Which customer segments experienced the highest contract downgrades, what are the primary statistical drivers, and how does discounting correlate with churn probability?"
+Which customer segments had the largest drop in order value last quarter, and is discounting part of the reason?
 ```
 
-### Selecting Execution Tier / Depth
-Select your desired analytical depth from the composer toolbar:
-- **Fast Tier**: 1 iteration pass, immediate exploratory statistics.
-- **Balanced Tier (Default)**: Multi-step investigation with schema probing, dynamic chart generation, and hypothesis validation.
-- **Deep Research Tier**: Full multi-turn investigation with automated competitive hypothesis testing, The Council adversarial review, and independent dual-route verification.
+Pick a **depth** in the composer:
+
+| Depth | What it does |
+|---|---|
+| **Auto** | Wizard decides how deep to go. Greetings and quick questions are answered directly. |
+| **Fast** | One shot: no planning and no verification pass. |
+| **Deep** | Always investigates analysis questions, and verifies them when the manager is larger than 4B parameters. |
+
+## 6. Watch it work
+
+Every step streams as it happens: the manager's reasoning, each move and what it found, the code the worker wrote, the program's output, and the answer token by token.
+
+When a step fails, the traceback goes back to the worker and it repairs the code. When the output contradicts the plan, the manager changes the plan. You can press **Stop** at any time.
+
+With a manager of 4B parameters or fewer, Wizard runs a shorter loop: write the code, repair it if needed, answer. Choosing **Deep** brings back the manager's step-by-step decisions, but not the verification pass.
+
+## 7. Check the answer
+
+Before you rely on a result, look at three things beside it:
+
+1. **Verification**: the headline figure was recomputed a different way. It is marked verified, or flagged as a mismatch. (Skipped in Fast depth and with a manager of 4B parameters or fewer.)
+2. **Grounding**: any figure in the written answer that appears in no execution output is flagged.
+3. **Assumptions**: dropped nulls, inner joins, top-N cuts and similar choices, read from the code that actually ran.
+
+See [Answers & verification](../concepts/verification.md) for what each check does and does not catch.
+
+## 8. Keep what worked
+
+- **Export** a finished turn as a runnable Python script or Jupyter notebook. See [Exporting an analysis](../guides/exporting-an-analysis.md).
+- **Save it as a skill** so the same approach is reused next time. See [Skills](../concepts/skills.md).
 
 ---
 
-## Step 4: Inspect the Streaming Execution Cycle
+## Next steps
 
-As the agent deliberates, the live UI streams each discrete step in real time:
-
-```log
-[PLAN]      Manager forms 3-stage hypothesis on contract discounts vs churn.
-[CODE]      Worker writes vectorized pandas & scikit-learn logistic regression.
-[GUARD]     CodeGuard AST scan: 0 policy violations detected (safe).
-[SANDBOX]   Host Subprocess executed (124ms) — stdout captured.
-[SYNTHESIS] Manager synthesizes statistical findings with numerical citations.
-```
-
-If generated code triggers an unexpected exception (e.g. key mismatch or timestamp parsing error), Wizard's **Self-Correction Engine** catches the traceback, isolates the failure reason, and generates a corrected AST script without crashing the session.
-
----
-
-## Step 5: Validate Trust & Numerical Provenance
-
-Enterprise compliance requires verifiable truth. Wizard implements three distinct trust gates on every analytical response:
-
-1. **Strict Provenance Pinning**: Every integer, float, and percentage cited in the final synthesis is traced to raw stdout / DataFrame outputs. Unreferenced numbers trigger a red warning badge.
-2. **Dual-Calculation Verification**: The core metric (e.g. `Churn Rate = 14.2%`) is independently recalculated through an alternate mathematical route to eliminate arithmetic artifacts.
-3. **Implicit Assumption Auditing**: The side panel surfaces all implicit data transformations (dropped NaN rows, coerced date formats, filtered outliers, or join cardinality choices).
-
----
-
-## Step 6: Export & Automate
-
-Once satisfied with the findings:
-- **Export Reproducible Python Script**: Download a fully self-contained `.py` script that can be scheduled via Airflow, Prefect, or cron.
-- **Export Executive PDF / Markdown Report**: Generate a formatted evidence-backed report with embedded interactive charts.
-- **Promote to Skill**: Save the analytical pattern as a reusable corporate skill via `wizard skills` for your team.
-
----
-
-## Next Steps
-
-- Explore the complete [CLI Reference Guide](cli.md) for automated scripting.
-- Review [Data Modes & Air-Gap Privacy](../concepts/data-modes-and-privacy.md) before connecting production databases.
-- Read [Execution Sandboxing & CodeGuard](../concepts/execution-and-sandboxing.md) to understand kernel isolation boundaries.
-
+- [Data modes & privacy](../concepts/data-modes-and-privacy.md) before you connect sensitive data or add a cloud model.
+- [Execution & sandboxing](../concepts/execution-and-sandboxing.md) to understand what contains the generated code.
+- [The wizard CLI](cli.md) for every command and flag.

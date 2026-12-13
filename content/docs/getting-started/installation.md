@@ -1,26 +1,32 @@
-# Enterprise Installation Guide
+# Installation
 
-Wizard is engineered to deploy seamlessly across personal developer workstations, secure air-gapped corporate environments, and containerized cloud clusters. If you want to try Wizard without downloading anything first, open the hosted [Cloud Web App](https://wizardw2-cloud.vercel.app) in your browser.
+Wizard runs on **macOS** (Apple Silicon and Intel), **Linux** (x86-64 and ARM64) and **Windows 10/11** (x86-64). Windows on ARM is not supported yet. The installers do not need administrator rights.
+
+To see Wizard working before you install it, open the hosted [Cloud Mode web app](https://wizardw2-cloud.vercel.app) in your browser.
+
+> **Upgrading an existing install?** In v1.0.16 and earlier, upgrading does not carry over chat history, memory or uploaded files. Read [Upgrading & uninstalling](upgrading.md) first.
 
 ---
 
-## 1. Prerequisites Matrix
+## 1. Requirements
 
-Before installing Wizard, verify your system matches the runtime requirements for your chosen deployment topology:
+| Requirement | Needed for | Notes |
+|---|---|---|
+| **Python 3.12+** | Always | `wizard init` finds what you already have and offers to install it if it is missing (on Linux, through your package manager with `sudo`). |
+| **Node.js 20+** and **pnpm** | Always | Same: found or installed by `wizard init`. |
+| **uv** | Always | Same: found or installed by `wizard init`. |
+| **Ollama** or **LM Studio** | Local models only | Not needed if you only use a cloud provider. |
+| **Docker** | Optional | Needed only for `EXECUTION_BACKEND=docker` or the Docker Compose install. |
 
-| Requirement | Minimum | Recommended | Notes |
-|---|---|---|---|
-| **Operating System** | macOS 12+ (Apple Silicon / Intel), Linux (Ubuntu 20.04+, Debian 11+, RHEL 8+, Alpine 3.18+), Windows 10/11 (x64) | macOS Sonoma (M2/M3/M4) or Linux x86_64 | Native OS sandboxing is enforced on macOS (`sandbox-exec`) and Linux (`landlock`/`seccomp`). |
-| **Python Runtime** | Python 3.12+ | Python 3.12 with `uv` package manager | Required for Host Execution Backend. Container mode requires no host Python. |
-| **Node.js** | Node.js v20.0.0+ | Node.js v22 LTS with `pnpm` v10+ | Required only when building frontend from source or modifying UI workbenches. |
-| **Hardware Resources** | 4 CPU Cores, 8 GB RAM | 8+ Cores, 16 GB+ Unified Memory | Local LLM inference (`3B`–`7B`) benefits significantly from Apple Silicon Unified Memory or NVIDIA CUDA GPUs. |
-| **Container Engine** *(Optional)* | Docker Engine 24.0+ & Docker Compose v2+ | Docker Engine 27+ with Colima / OrbStack (macOS) | Required only when running `EXECUTION_BACKEND=docker`. |
+These are minimums: anything newer works. `wizard init` finds tools installed by nvm, fnm, Volta, Homebrew or your system package manager.
+
+**Hardware.** No GPU is required. A 7B manager and a 7B worker get the full investigation with verification. They run on 16 GB of RAM with a model reload per step; about 24 GB keeps both loaded. A manager of 4B parameters or fewer fits smaller machines but runs a shorter loop without verification. See [Models & providers](/providers).
 
 ---
 
 ## 2. Installation Channels
 
-Nothing below needs administrator rights. Every channel installs the same release archive, and the installers check its SHA-256 against the release's `SHA256SUMS` before unpacking anything.
+The installers do not need administrator rights; on Linux, `wizard init` may ask for `sudo` if it installs a missing prerequisite through your package manager. Every channel installs the same release archive, and the installers check its SHA-256 against the release's `SHA256SUMS` before unpacking anything.
 
 The requirements above are minimums. `wizard init` uses whatever Python, Node.js, `uv` and `pnpm` your machine already has (nvm, fnm, Volta, Homebrew and system installs are all found), and only offers to install what is missing, at the current release.
 
@@ -116,9 +122,9 @@ Then open **http://localhost:3000** in your browser. A manual install is not on 
 
 ---
 
-### Channel E: Production Containerization (Docker Compose)
+### Channel E: Docker Compose
 
-For fully containerized, air-gapped deployments where Python and Node run inside isolated microservices:
+Runs the backend, the frontend and the sandbox as containers, with no Python or Node.js needed on the host:
 
 ```bash
 # 1. Clone the repository
@@ -129,13 +135,15 @@ cd Wizard-w2
 docker compose up --build -d
 ```
 
-The containerized stack exposes:
-- **Web UI & Analytics Workbenches**: `http://localhost:3000`
-- **FastAPI Control Plane & REST API**: `http://localhost:8000`
-- **Interactive OpenAPI Specification**: `http://localhost:8000/docs`
+The stack publishes its ports on `127.0.0.1` only:
+- **Workspace**: `http://localhost:3000`
+- **API**: `http://localhost:8000`
+- **Interactive API docs**: `http://localhost:8000/docs`
 
-#### Sandbox Image Tier Allocation
-Wizard provides three pre-configured sandbox container tiers tailored to analytical compute footprints:
+To serve it to other machines, set `API_KEY`, a narrow `CORS_ALLOW_ORIGINS` and use the `production` profile; see the [Security page](/security#deployment). The backend mounts the Docker socket, which is equivalent to root on the host.
+
+#### Sandbox image tiers
+Pick a smaller tier if disk space is tight; the agent is told which toolkit it has rather than writing code that fails to import:
 
 ```bash
 # Core: Lightweight data manipulation (pandas, numpy, pyarrow, duckdb, polars, openpyxl)
@@ -150,24 +158,22 @@ SANDBOX_TIER=full docker compose up --build -d
 
 ---
 
-### Channel F: Building from Source
+### Channel F: Building from source
 
-For contributors and enterprise teams maintaining internal forks:
+For contributors. End users should use one of the installers above:
 
 ```bash
 # 1. Clone the repository
 git clone https://github.com/Wizard-AIA/Wizard-w2.git
 cd Wizard-w2
 
-# 2. Build the Go CLI supervisor
-cd cli
-go build -ldflags "-X wizard/internal/compat.CompatAPIVersion=4.0.0" -o wizard ./cmd/wizard
-cd ..
+# 2. Build the Go CLI (wizard.exe on Windows)
+cd cli && go build -o wizard ./cmd/wizard && cd ..
 
-# 3. Initialize dependencies and build frontend
+# 3. Set up a provider and install dependencies
 ./cli/wizard init
 
-# 4. Start the supervised cluster
+# 4. Start the backend and the workspace
 ./cli/wizard start
 ```
 
@@ -209,6 +215,8 @@ Diagnostics
 
 ## Updating and uninstalling
 
+Back up your history before upgrading from v1.0.16 or earlier. The full steps for each install method are in [Upgrading & uninstalling](upgrading.md).
+
 ```bash
 wizard update --check    # is a newer release available?
 wizard update            # installer installs; keeps your settings and the previous package
@@ -220,26 +228,27 @@ wizard uninstall --purge # removes everything: settings, API keys, logs, the Pyt
 
 ---
 
-## 4. Enterprise Air-Gap & Platform Guidelines
+## 4. Platform notes
 
-### macOS OpenMP Dynamic Linking
-If running in host execution mode (`EXECUTION_BACKEND=host`) on macOS and training tree-based models (`xgboost`, `lightgbm`), install Apple's OpenMP library:
+### macOS: OpenMP for tree models
+On the host backend (`EXECUTION_BACKEND=host`), training tree-based models such as `xgboost` or `lightgbm` needs Apple's OpenMP library:
 
 ```bash
 brew install libomp
 ```
 
-### Linux Seccomp & Landlock Sandboxing
-Linux host sandboxing requires unprivileged user namespaces and a kernel with Landlock enabled (Linux 5.13+). To ensure non-root execution boundaries:
+### Linux: Landlock
+The Linux host sandbox uses Landlock, which needs Linux 5.13 or newer with Landlock enabled, plus a seccomp filter. Check whether Landlock is active:
 
 ```bash
-# Verify Landlock support
-cat /sys/kernel/security/lsm | grep -o landlock || echo "Landlock inactive, falling back to process isolation"
+cat /sys/kernel/security/lsm | grep -o landlock || echo "Landlock is not active on this kernel"
 ```
 
-### Complete Offline / Air-Gapped Setup
-For classified or strict zero-egress networks:
-1. Download wheel caches using `uv pip download -r requirements.txt -r requirements-local.txt -d /opt/wizard-wheels`.
-2. Configure `DATA_MODE=local-only` in `backend/.env`.
-3. Pre-load local GGUF models into Ollama or LM Studio (`ollama pull qwen2.5:3b && ollama pull qwen2.5-coder:7b`).
-4. Wizard will enforce a strict zero-outbound network policy across all agent nodes and tools.
+Wizard reports what it can enforce on your machine on the **Settings** page, where **Run Security Self-Test** tests each boundary. With `HOST_SANDBOX=require`, it refuses to run code when files or network cannot be contained.
+
+### Keeping everything on the machine
+1. Set `DATA_MODE=local-only` in `backend/.env`, or run `wizard init --data-mode local-only`.
+2. Pull local models into Ollama or LM Studio, for example `ollama pull qwen2.5:7b` and `ollama pull qwen2.5-coder:7b`.
+3. In `local-only` mode no model call leaves the machine, cloud providers (including a custom gateway) are refused, and tools that reach the network, such as web search, are unavailable. Downloads you start yourself, such as models, packages and skills, still use the network.
+
+Installing on a machine with no internet access at all is not covered by these instructions yet.
