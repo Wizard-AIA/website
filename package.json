@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "test": "node --test scripts/*.test.mjs",
-    "eval:install-flow": "node scripts/install-flow.eval.mjs"
+    "eval:install-flow": "node scripts/install-flow.eval.mjs",
+    "eval": "node evals/site-experience.eval.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

@@ -1,189 +1,212 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { ArrowUpRight, Github, Menu, X } from "lucide-react";
 import { CLOUD_APP_URL } from "@/lib/cloud-url";
 import { MOBILE_SECONDARY_NAV, PRIMARY_NAV } from "@/lib/site";
 import { REPO_URL } from "@/lib/wizard";
 
-const navLinks = PRIMARY_NAV;
+// A link counts as the current page for its own path and anything under it.
+function isCurrent(pathname: string | null, href: string) {
+  if (!pathname) return false;
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export function Navigation() {
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setIsScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Close the menu when the page changes.
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [pathname]);
+
+  // While the menu is open: no page scrolling behind it, and Escape closes it.
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [isMenuOpen]);
+
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 w-full ${
-        isScrolled ? "py-2 sm:py-3" : "py-3 sm:py-4"
-      }`}
-    >
-      <nav 
-        className={`mx-auto transition-all duration-300 px-4 sm:px-6 lg:px-8 ${
-          isScrolled
-            ? "max-w-[1200px]"
-            : "max-w-[1400px]"
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+      {/* Dims the page behind the open menu; a tap on it closes the menu. */}
+      <div
+        aria-hidden="true"
+        onClick={() => setIsMenuOpen(false)}
+        className={`fixed inset-0 -z-10 bg-black/60 backdrop-blur-[2px] transition-opacity duration-200 lg:hidden ${
+          isMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
+      <nav
+        aria-label="Main"
+        className={`relative mx-auto flex h-14 max-w-[1200px] items-center justify-between gap-4 rounded-2xl border pl-4 pr-2 transition-[background-color,border-color,box-shadow] duration-300 sm:pl-5 ${
+          isScrolled || isMenuOpen
+            ? "border-white/[0.12] bg-black/80 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.8)] backdrop-blur-xl"
+            : "border-white/[0.07] bg-black/30 backdrop-blur-md"
         }`}
       >
-        <div 
-          className={`flex items-center justify-between transition-all duration-300 px-4 sm:px-6 rounded-2xl ${
-            isScrolled
-              ? "h-14 bg-black/85 backdrop-blur-xl border border-white/15 shadow-xl"
-              : "h-16 bg-black/40 backdrop-blur-md border border-white/10"
-          }`}
-        >
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <span className="font-display text-xl sm:text-2xl text-white tracking-tight">Wizard</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#eca8d6]" />
+        {/* Brand */}
+        <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Wizard home">
+          <span className="font-display text-xl tracking-tight text-white sm:text-[22px]">Wizard</span>
+          <span className="h-1.5 w-1.5 rounded-full bg-[#eca8d6]" />
+        </Link>
+
+        {/* Page links, laptop and up */}
+        <ul className="hidden items-center gap-0.5 lg:flex">
+          {PRIMARY_NAV.map((link) => {
+            const current = isCurrent(pathname, link.href);
+            return (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  aria-current={current ? "page" : undefined}
+                  className={`rounded-full px-3.5 py-1.5 text-sm transition-colors ${
+                    current ? "bg-white/10 text-white" : "text-white/65 hover:bg-white/[0.06] hover:text-white"
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* Actions */}
+        <div className="flex shrink-0 items-center gap-1.5">
+          <a
+            href={REPO_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Wizard on GitHub"
+            className="hidden h-9 w-9 items-center justify-center rounded-full text-white/60 transition-colors hover:bg-white/[0.06] hover:text-white lg:inline-flex"
+          >
+            <Github className="h-[18px] w-[18px]" />
+          </a>
+          <a
+            href={CLOUD_APP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden h-9 items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-sm text-white/80 transition-colors hover:bg-white/[0.06] hover:text-white lg:inline-flex"
+          >
+            Try online
+            <ArrowUpRight className="h-3.5 w-3.5 text-white/45" />
+          </a>
+          <Link
+            href="/download"
+            className="hidden h-9 items-center whitespace-nowrap rounded-full bg-white px-4 text-sm font-medium text-black transition-colors hover:bg-white/90 sm:inline-flex"
+          >
+            Download
           </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-7 xl:gap-10">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className="text-sm font-medium text-white/70 hover:text-white transition-colors duration-200 relative group"
-              >
-                {link.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-px bg-white transition-all duration-200 group-hover:w-full" />
-              </Link>
-            ))}
-          </div>
-
-          {/* Desktop CTA */}
-          <div className="hidden lg:flex items-center gap-5 whitespace-nowrap">
-            <Link
-              href="/docs"
-              className="text-sm font-medium text-white/70 hover:text-white transition-colors"
-            >
-              Docs
-            </Link>
-            <a
-              href={CLOUD_APP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-sm font-medium text-white/80 hover:text-[#eca8d6] transition-colors"
-            >
-              <span>Web App</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-white/50" />
-            </a>
-            <Button
-              asChild
-              size="sm"
-              className="rounded-full bg-white hover:bg-white/90 text-black px-5 font-medium text-xs sm:text-sm h-9"
-            >
-              <Link href="/download">Download</Link>
-            </Button>
-          </div>
-
-          {/* Mobile Menu Button */}
           <button
             type="button"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden flex items-center justify-center w-10 h-10 rounded-xl bg-white/10 border border-white/20 text-white backdrop-blur-md transition-all active:scale-95 hover:bg-white/20"
-            aria-label="Toggle navigation menu"
+            onClick={() => setIsMenuOpen((open) => !open)}
+            aria-expanded={isMenuOpen}
+            aria-controls="site-menu"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 lg:hidden"
           >
-            {isMobileMenuOpen ? (
-              <X className="w-5 h-5 text-white" />
-            ) : (
-              <Menu className="w-5 h-5 text-white" />
-            )}
+            {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </nav>
-      
-      {/* Mobile Menu - Full Screen Overlay */}
+
+      {/* Menu panel below laptop width. It drops down under the bar, so the bar and its close button stay where they are. */}
       <div
-        className={`lg:hidden fixed inset-0 bg-black/98 backdrop-blur-2xl z-[100] transition-all duration-300 overflow-y-auto ${
-          isMobileMenuOpen 
-            ? "opacity-100 pointer-events-auto" 
-            : "opacity-0 pointer-events-none"
+        id="site-menu"
+        className={`relative mx-auto mt-2 max-h-[calc(100dvh-5.5rem)] max-w-[1200px] overflow-y-auto rounded-2xl border border-white/[0.12] bg-black/90 backdrop-blur-xl transition-[opacity,transform] duration-200 lg:hidden ${
+          isMenuOpen ? "translate-y-0 opacity-100" : "pointer-events-none invisible -translate-y-2 opacity-0"
         }`}
       >
-        <div className="min-h-screen flex flex-col justify-between p-6 pt-6 pb-10 max-w-lg mx-auto">
-          {/* Top Bar inside drawer with brand and close button */}
-          <div className="flex items-center justify-between pb-6 border-b border-white/10">
-            <div className="flex items-center gap-2">
-              <span className="font-display text-2xl text-white tracking-tight">Wizard</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#eca8d6]" />
-            </div>
-            <button
-              type="button"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="flex items-center justify-center w-10 h-10 rounded-xl bg-white/10 border border-white/20 text-white transition-colors hover:bg-white/20 active:scale-95"
-              aria-label="Close menu"
-            >
-              <X className="w-5 h-5" />
-            </button>
+        <div className="grid gap-6 p-5 sm:grid-cols-2 sm:p-6">
+          <div>
+            <p className="mb-2 font-mono text-[11px] uppercase tracking-wider text-white/35">Product</p>
+            <ul className="flex flex-col">
+              {PRIMARY_NAV.map((link) => {
+                const current = isCurrent(pathname, link.href);
+                return (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      aria-current={current ? "page" : undefined}
+                      onClick={() => setIsMenuOpen(false)}
+                      className={`flex items-center justify-between rounded-lg px-2 py-2.5 font-display text-xl transition-colors ${
+                        current ? "text-white" : "text-white/75 hover:text-white"
+                      }`}
+                    >
+                      {link.name}
+                      {current ? <span className="h-1.5 w-1.5 rounded-full bg-[#eca8d6]" /> : null}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-
-          {/* Navigation Links */}
-          <div className="flex flex-col gap-3.5 my-auto py-6">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="text-2xl font-display font-medium text-white/90 hover:text-[#eca8d6] transition-colors py-1"
-              >
-                {link.name}
-              </Link>
-            ))}
-            <div className="h-px bg-white/10 my-2" />
-            {MOBILE_SECONDARY_NAV.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="text-lg font-display text-white/70 hover:text-white transition-colors py-0.5"
-              >
-                {link.name}
-              </Link>
-            ))}
-            <a
-              href={CLOUD_APP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="inline-flex items-center gap-1.5 text-lg font-display text-white/85 hover:text-[#eca8d6] transition-colors py-0.5"
-            >
-              <span>Open the web app</span>
-              <ArrowUpRight className="w-4 h-4 text-white/50" />
-            </a>
+          <div>
+            <p className="mb-2 font-mono text-[11px] uppercase tracking-wider text-white/35">Resources</p>
+            <ul className="flex flex-col">
+              {MOBILE_SECONDARY_NAV.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    aria-current={isCurrent(pathname, link.href) ? "page" : undefined}
+                    onClick={() => setIsMenuOpen(false)}
+                    className="block rounded-lg px-2 py-2 text-base text-white/65 transition-colors hover:text-white"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <a
+                  href={REPO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 rounded-lg px-2 py-2 text-base text-white/65 transition-colors hover:text-white"
+                >
+                  <Github className="h-4 w-4" />
+                  GitHub
+                </a>
+              </li>
+            </ul>
           </div>
-          
-          {/* Bottom CTAs */}
-          <div className="flex flex-col gap-3 pt-6 border-t border-white/10">
-            <Button
-              asChild
-              className="w-full bg-white text-black hover:bg-white/90 rounded-xl h-12 text-sm font-semibold shadow-lg"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              <Link href="/download">Download Wizard</Link>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              className="w-full rounded-xl h-12 text-sm border-white/20 bg-white/5 text-white hover:bg-white/10"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              <a href={REPO_URL} target="_blank" rel="noreferrer">
-                GitHub Repository
-              </a>
-            </Button>
-          </div>
+        </div>
+        <div className="flex flex-col gap-2 border-t border-white/10 p-5 sm:flex-row sm:p-6">
+          <Link
+            href="/download"
+            onClick={() => setIsMenuOpen(false)}
+            className="inline-flex h-11 shrink-0 items-center justify-center rounded-xl bg-white sm:flex-1 text-sm font-semibold text-black transition-colors hover:bg-white/90"
+          >
+            Download Wizard
+          </Link>
+          <a
+            href={CLOUD_APP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border sm:flex-1 border-white/15 bg-white/[0.04] text-sm text-white transition-colors hover:bg-white/10"
+          >
+            Try online
+            <ArrowUpRight className="h-4 w-4 text-white/50" />
+          </a>
         </div>
       </div>
     </header>

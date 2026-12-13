@@ -8,11 +8,13 @@ import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { Navigation } from "@/components/landing/navigation"
 import { FooterSection } from "@/components/landing/footer-section"
 import { Reveal } from "@/components/reveal"
+import { PageGlow } from "@/components/page-glow"
 import { isExternal } from "@/lib/site"
 
 export function PageShell({ children }: { children: ReactNode }) {
   return (
-    <main className="relative min-h-screen overflow-x-hidden">
+    <main className="relative isolate min-h-screen overflow-x-hidden">
+      <PageGlow />
       <Navigation />
       {children}
       <FooterSection />
@@ -129,7 +131,7 @@ export function Card({
 export function DataTable({ headers, rows, caption }: { headers: string[]; rows: ReactNode[][]; caption?: string }) {
   return (
     <div className="overflow-x-auto border border-border">
-      <table className="w-full min-w-[560px] text-left text-sm">
+      <table className={`w-full text-left text-sm ${headers.length > 2 ? "min-w-[560px]" : ""}`}>
         {caption ? <caption className="sr-only">{caption}</caption> : null}
         <thead className="bg-foreground/[0.03]">
           <tr>

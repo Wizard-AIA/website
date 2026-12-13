@@ -6,6 +6,7 @@ import { Navigation } from "@/components/landing/navigation"
 import { FooterSection } from "@/components/landing/footer-section"
 import { CopyCommand } from "@/components/copy-command"
 import { HeroTerminal } from "@/components/hero-terminal"
+import { PageGlow } from "@/components/page-glow"
 import { Reveal } from "@/components/reveal"
 import { CLOUD_APP_URL } from "@/lib/cloud-url"
 import { getLatestRelease, assetForSuffix, formatBytes, PLATFORMS, CODESPACES_URL, DOCS_URL, ALL_INSTALL_TABS } from "@/lib/wizard"
@@ -49,7 +50,8 @@ export default async function DownloadPage() {
   const sbom = release.assets.find((a) => a.name.endsWith(".spdx.json"))
 
   return (
-    <main className="relative min-h-screen overflow-x-hidden">
+    <main className="relative isolate min-h-screen overflow-x-hidden">
+      <PageGlow />
       <Navigation />
 
       <section className="max-w-[900px] mx-auto px-6 lg:px-12 pt-40 pb-24">

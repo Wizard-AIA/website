@@ -4,6 +4,7 @@ import { Navigation } from "@/components/landing/navigation"
 import { FooterSection } from "@/components/landing/footer-section"
 import { CopyCommand } from "@/components/copy-command"
 import { HeroTerminal } from "@/components/hero-terminal"
+import { PageGlow } from "@/components/page-glow"
 import { INSTALL_TABS } from "@/lib/wizard"
 import { Reveal } from "@/components/reveal"
 import { Terminal, Shield, Cpu, RefreshCw, Zap, Layers, AlertCircle, CheckCircle2 } from "lucide-react"
@@ -194,7 +195,8 @@ const EXIT_CODES = [
 
 export default function CliPage() {
   return (
-    <main className="relative min-h-screen overflow-x-hidden">
+    <main className="relative isolate min-h-screen overflow-x-hidden">
+      <PageGlow />
       <Navigation />
 
       <section className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-12 pt-32 sm:pt-40 pb-24">
