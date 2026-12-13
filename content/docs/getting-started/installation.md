@@ -2,6 +2,17 @@
 
 Wizard runs on **macOS** (Apple Silicon and Intel), **Linux** (x86-64 and ARM64) and **Windows 10/11** (x86-64). Windows on ARM is not supported yet. The installers do not need administrator rights.
 
+## Pick your platform
+
+Each of these is one command. The first three put `wizard` on your PATH: open a new terminal (on Windows, a new PowerShell window), then run `wizard init` and `wizard start`.
+
+- **macOS:** `brew install Wizard-AIA/wizard/wizard`
+- **Windows** (PowerShell): `irm https://wizardw2.vercel.app/install.ps1 | iex`
+- **Linux:** `curl -fsSL https://wizardw2.vercel.app/install.sh | sh`
+- **Docker** (any system with Docker): `git clone https://github.com/Wizard-AIA/Wizard-w2.git && cd Wizard-w2 && docker compose up --build -d`, then open http://localhost:3000. No `wizard init` is needed.
+
+Homebrew also works on Linux, the script also works on macOS, and Windows can use Scoop. Every channel is described below.
+
 To see Wizard working before you install it, open the hosted [Cloud Mode web app](https://wizardw2-cloud.vercel.app) in your browser.
 
 > **Upgrading an existing install?** In v1.0.16 and earlier, upgrading does not carry over chat history, memory or uploaded files. Read [Upgrading & uninstalling](upgrading.md) first.

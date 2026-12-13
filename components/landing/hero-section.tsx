@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { HeroTerminal } from "@/components/hero-terminal";
+import { INSTALL_TABS } from "@/lib/wizard";
 import { CLOUD_APP_URL } from "@/lib/cloud-url";
 import { RELEASES } from "@/lib/changelog";
 
@@ -225,28 +226,7 @@ export function HeroSection() {
               <div className="flex flex-col items-start gap-3.5">
                 <HeroTerminal
                   label="install"
-                  tabs={[
-                    {
-                      id: "brew",
-                      label: "macOS",
-                      command: "brew install Wizard-AIA/wizard/wizard",
-                    },
-                    {
-                      id: "linux",
-                      label: "Linux",
-                      command: "curl -fsSL https://wizardw2.vercel.app/install.sh | sh",
-                    },
-                    {
-                      id: "windows",
-                      label: "Windows",
-                      command: "irm https://wizardw2.vercel.app/install.ps1 | iex",
-                    },
-                    {
-                      id: "docker",
-                      label: "Docker",
-                      command: "git clone https://github.com/Wizard-AIA/Wizard-w2.git && cd Wizard-w2 && docker compose up --build -d",
-                    },
-                  ]}
+                  tabs={INSTALL_TABS}
                 />
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm text-white/50 pl-1">
                   <a

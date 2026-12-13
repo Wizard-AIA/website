@@ -126,7 +126,7 @@ export default function CloudPage() {
 
       <NextSteps
         links={[
-          { title: "Install locally", body: "macOS, Linux and Windows, in a few minutes.", href: "/download" },
+          { title: "Install locally", body: "macOS, Windows, Linux or Docker, in a few minutes.", href: "/download" },
           { title: "Data modes & privacy", body: "Exactly what may leave your machine.", href: "/docs/concepts/data-modes-and-privacy" },
           { title: "FAQ", body: "Short answers to common questions.", href: "/faq" },
         ]}

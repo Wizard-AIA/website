@@ -8,7 +8,7 @@ import { CopyCommand } from "@/components/copy-command"
 import { HeroTerminal } from "@/components/hero-terminal"
 import { Reveal } from "@/components/reveal"
 import { CLOUD_APP_URL } from "@/lib/cloud-url"
-import { getLatestRelease, assetForSuffix, formatBytes, PLATFORMS, CODESPACES_URL, DOCS_URL } from "@/lib/wizard"
+import { getLatestRelease, assetForSuffix, formatBytes, PLATFORMS, CODESPACES_URL, DOCS_URL, ALL_INSTALL_TABS } from "@/lib/wizard"
 
 export const metadata: Metadata = {
   title: "Download",
@@ -91,43 +91,17 @@ export default async function DownloadPage() {
           </a>
         </Reveal>
 
-        {/* Primary CTA — 1-click commands for macOS, Linux, and Windows */}
+        {/* One command for each platform; the tab for the visitor's own system opens first */}
         <Reveal delay={100} className="mt-8">
           <HeroTerminal
             label="1-line install"
-            tabs={[
-              {
-                id: "mac",
-                label: "macOS (Homebrew)",
-                command: "brew install Wizard-AIA/wizard/wizard && wizard init && wizard start",
-              },
-              {
-                id: "linux",
-                label: "Linux (Curl)",
-                command: "curl -fsSL https://wizardw2.vercel.app/install.sh | sh",
-              },
-              {
-                id: "windows-ps",
-                label: "Windows (PowerShell)",
-                command: "irm https://wizardw2.vercel.app/install.ps1 | iex",
-              },
-              {
-                id: "scoop",
-                label: "Windows (Scoop)",
-                command: "scoop install https://github.com/Wizard-AIA/Wizard-w2/releases/latest/download/wizard.json",
-              },
-              {
-                id: "docker",
-                label: "Docker",
-                command: "git clone https://github.com/Wizard-AIA/Wizard-w2.git && cd Wizard-w2 && docker compose up --build -d",
-              },
-            ]}
+            tabs={ALL_INSTALL_TABS}
           />
         </Reveal>
 
         <Reveal delay={125} className="mt-4">
           <p className="text-sm text-muted-foreground">
-            Homebrew, Linux, Windows, and Scoop installations are global. After opening a new terminal when prompted, run <span className="font-mono text-foreground">wizard init</span> and <span className="font-mono text-foreground">wizard start</span> from any directory — no checkout or <span className="font-mono text-foreground">cd</span> is required.
+            There is a one-line install for each of macOS, Windows, Linux and Docker, and the tab for your system opens first. The Homebrew, Scoop and script installs put <span className="font-mono text-foreground">wizard</span> on your PATH, so after opening a new terminal you can run <span className="font-mono text-foreground">wizard init</span> and <span className="font-mono text-foreground">wizard start</span> from any folder. Docker needs neither: it starts everything itself.
           </p>
         </Reveal>
 

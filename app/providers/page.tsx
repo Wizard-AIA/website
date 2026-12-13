@@ -171,7 +171,7 @@ export default function ProvidersPage() {
 
       <NextSteps
         links={[
-          { title: "Install Wizard", body: "macOS, Linux and Windows installers.", href: "/download" },
+          { title: "Install Wizard", body: "Installs for macOS, Windows, Linux and Docker.", href: "/download" },
           { title: "Try it in the browser", body: "Cloud Mode runs a demo with no install.", href: "/cloud" },
           { title: "Configuration", body: "Every setting, with its default.", href: "/docs/reference/configuration" },
         ]}

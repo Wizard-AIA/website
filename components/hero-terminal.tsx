@@ -1,12 +1,26 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Check, Copy, Terminal } from "lucide-react"
+import { osFromHint } from "@/lib/visitor-os.mjs"
+
+export type VisitorOs = "mac" | "windows" | "linux"
 
 export interface TerminalTab {
   id: string
   label: string
   command: string
+  /** What to run or open after the command, shown under it. */
+  next?: string
+  /** The visitor operating system this tab is the default for. */
+  os?: VisitorOs
+}
+
+/** Best guess at the visitor's operating system, or null when it cannot tell (or on a phone). */
+export function detectVisitorOs(): VisitorOs | null {
+  if (typeof navigator === "undefined") return null
+  const nav = navigator as Navigator & { userAgentData?: { platform?: string } }
+  return osFromHint(`${nav.userAgentData?.platform ?? ""} ${nav.platform ?? ""} ${nav.userAgent ?? ""}`)
 }
 
 export function HeroTerminal({
@@ -16,16 +30,24 @@ export function HeroTerminal({
   size = "md",
 }: {
   command?: string
-  tabs?: TerminalTab[]
+  tabs?: readonly TerminalTab[]
   label?: string
   size?: "sm" | "md"
 }) {
   const [activeTabId, setActiveTabId] = useState<string>(tabs && tabs.length > 0 ? tabs[0].id : "")
   const [copied, setCopied] = useState(false)
 
-  const activeCommand = tabs && tabs.length > 0
-    ? (tabs.find((t) => t.id === activeTabId)?.command ?? tabs[0].command)
-    : (command ?? "")
+  // Open on the visitor's own platform. Runs after hydration so the static HTML stays the same for everyone.
+  useEffect(() => {
+    if (!tabs || tabs.length === 0) return
+    const os = detectVisitorOs()
+    const match = os ? tabs.find((t) => t.os === os) : undefined
+    if (match) setActiveTabId(match.id)
+  }, [])
+
+  const activeTab = tabs && tabs.length > 0 ? (tabs.find((t) => t.id === activeTabId) ?? tabs[0]) : undefined
+
+  const activeCommand = activeTab ? activeTab.command : (command ?? "")
 
   const handleCopy = async () => {
     try {
@@ -72,6 +94,7 @@ export function HeroTerminal({
                 <button
                   key={tab.id}
                   type="button"
+                  aria-pressed={isActive}
                   onClick={() => setActiveTabId(tab.id)}
                   className={`px-2 py-0.5 text-[10px] sm:text-[11px] font-mono rounded transition-colors ${
                     isActive
@@ -105,6 +128,12 @@ export function HeroTerminal({
           {copied ? <Check className="h-4 w-4 text-[#eca8d6]" /> : <Copy className="h-4 w-4" />}
         </button>
       </div>
+
+      {activeTab?.next ? (
+        <div className={`relative border-t border-white/5 font-mono text-[11px] sm:text-xs text-white/45 ${size === "sm" ? "px-3.5 py-2 sm:px-4" : "px-3.5 py-2.5 sm:px-5"}`}>
+          {activeTab.next}
+        </div>
+      ) : null}
 
       <style jsx>{`
         @keyframes blink {

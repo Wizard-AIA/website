@@ -3,6 +3,8 @@ import Link from "next/link"
 import { Navigation } from "@/components/landing/navigation"
 import { FooterSection } from "@/components/landing/footer-section"
 import { CopyCommand } from "@/components/copy-command"
+import { HeroTerminal } from "@/components/hero-terminal"
+import { INSTALL_TABS } from "@/lib/wizard"
 import { Reveal } from "@/components/reveal"
 import { Terminal, Shield, Cpu, RefreshCw, Zap, Layers, AlertCircle, CheckCircle2 } from "lucide-react"
 
@@ -210,17 +212,10 @@ export default function CliPage() {
           </p>
         </Reveal>
 
-        {/* Installation banner */}
-        <Reveal className="mt-10 p-5 rounded-xl border border-white/10 bg-black/60 backdrop-blur-md">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div>
-              <div className="text-xs font-mono uppercase tracking-wider text-white/40 mb-1">Global Installation via Homebrew (macOS, Linux)</div>
-              <div className="text-sm text-white/80 font-medium">Install Wizard globally with a single command</div>
-            </div>
-            <div className="w-full sm:w-auto">
-              <CopyCommand command="brew install Wizard-AIA/wizard/wizard" />
-            </div>
-          </div>
+        {/* Install, one tab per platform; the visitor's own system opens first */}
+        <Reveal className="mt-10">
+          <div className="mb-3 text-xs font-mono uppercase tracking-wider text-white/40">Install Wizard on macOS, Windows, Linux or Docker</div>
+          <HeroTerminal label="install" tabs={INSTALL_TABS} />
         </Reveal>
 
         {/* Subcommands list */}

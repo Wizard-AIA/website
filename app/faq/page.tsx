@@ -299,7 +299,7 @@ export default function FaqPage() {
       <NextSteps
         links={[
           { title: "Documentation", body: "Install, concepts, guides and reference.", href: "/docs" },
-          { title: "Download", body: "Installers for macOS, Linux and Windows.", href: "/download" },
+          { title: "Download", body: "Installs for macOS, Windows, Linux and Docker.", href: "/download" },
           { title: "GitHub", body: "Issues, discussions and source code.", href: REPO_URL },
         ]}
       />
