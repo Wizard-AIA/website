@@ -89,11 +89,11 @@ export default function FeaturesPage() {
         id="trust"
         eyebrow="02 · Trust"
         title="Answers you can check"
-        intro="A model claiming a number is not the same as a program computing it. These checks are on by default."
+        intro="A model claiming a number is not the same as a program computing it. The grounding check and the assumptions list run on every answer. Second-route verification runs when the manager model is larger than 4B parameters."
       >
         <CardGrid>
           <Card title="Second-route verification" meta="AGENT_VERIFY">
-            <p>The headline figure is recomputed a different way. The result is shown as verified or as a mismatch, so a plausible but wrong number does not pass unnoticed.</p>
+            <p>The headline figure is recomputed a different way. The result is shown as verified or as a mismatch, so a plausible but wrong number does not pass unnoticed. It needs a manager model larger than 4B parameters and is skipped in Fast depth.</p>
           </Card>
           <Card title="Grounding check" meta="AGENT_GROUNDING_CHECK">
             <p>Any figure in the written answer that appears in no execution output is flagged, not quietly presented as fact.</p>
@@ -120,7 +120,7 @@ export default function FeaturesPage() {
             rows={[
               ["Auto", "Wizard decides how deep to go. Greetings and quick questions are answered directly."],
               ["Fast", "One shot: no planning and no verification pass."],
-              ["Deep", "Always investigates and verifies analysis questions."],
+              ["Deep", "Always investigates analysis questions, and verifies them when the manager is larger than 4B parameters."],
             ]}
           />
           <DataTable
@@ -156,8 +156,8 @@ export default function FeaturesPage() {
           </Card>
         </CardGrid>
         <p className="mt-6 text-sm text-muted-foreground max-w-2xl leading-relaxed">
-          Document retrieval combines semantic and keyword search with reciprocal rank fusion, and can rerank with a
-          cross-encoder when one is installed. Details in <InlineLink href="/docs/concepts/connectors">Connectors &amp; data</InlineLink>.
+          Document retrieval combines semantic search with word-overlap matching, and falls back to word overlap alone
+          when no embedding model is installed. Details in <InlineLink href="/docs/concepts/connectors">Connectors &amp; data</InlineLink>.
         </p>
       </Section>
 
@@ -173,10 +173,11 @@ export default function FeaturesPage() {
             itself, or you can pin <code>compact</code>, <code>balanced</code> or <code>full</code>.
           </p>
           <p>
-            Under 4B parameters, Wizard runs a shorter, deterministic loop: write the code, repair it if it fails, answer.
-            That is about three model calls per question instead of nine, which on a laptop is the difference between a
-            minute and twenty. From around 7B the full investigation earns its extra round trips. Choosing <strong>Deep</strong>{" "}
-            restores it at any size.
+            With a manager of 4B parameters or fewer, Wizard runs a shorter, deterministic loop: write the code, repair
+            it if it fails, answer, with no verification pass. That is about three model calls per question instead of
+            nine, which on a laptop is the difference between a minute and twenty. From around 7B the full investigation,
+            including verification, earns its extra round trips. Choosing <strong>Deep</strong> with a small manager
+            brings back its step-by-step decisions, but not verification.
           </p>
           <p>
             Wizard also checks whether the manager and worker models fit in memory together. If they do, both stay

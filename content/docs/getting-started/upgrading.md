@@ -6,7 +6,7 @@ How to move to a new release without losing your work, how to try pre-releases, 
 
 ## Before you upgrade: back up your history
 
-> **In v1.0.16 and earlier, upgrading does not carry over your chat history, memory or uploaded files.** They are stored inside the installed version's own folder. Saved connections are kept. A fix is planned for 1.0.17. Copying the folders as shown below brings the records and files back.
+> **In v1.0.16 and earlier, upgrading does not carry over your chat history, memory or uploaded files.** They are stored inside the installed version's own folder. Saved connections are kept. A fix is planned for 1.0.17. Copying the folders as shown below brings the records and files back, although sessions opened in the older version are not listed again.
 
 The backup holds your API keys (in `backend/.env`). Delete it once your history is back.
 
@@ -69,7 +69,7 @@ After any upgrade, **reload open browser tabs** so the workspace matches the new
 
 ## Stable and pre-release channels
 
-Releases are **stable** or **pre-release** (a beta or release candidate, tagged like `v1.0.14-beta.1`). You are on the stable channel unless you opt in, and a pre-release is never offered to anyone who has not.
+Releases are **stable** or **pre-release** (an alpha, beta or release candidate, tagged like `v1.0.14-beta.1`). You are on the stable channel unless you opt in, and a pre-release is never offered to anyone who has not.
 
 | I want to | Do this |
 |---|---|

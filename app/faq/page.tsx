@@ -85,13 +85,14 @@ const GROUPS: { title: string; items: Faq[] }[] = [
       },
       {
         q: "Is it safe to let an AI run code on my computer?",
-        text: "Wizard screens every program with a static code guard and runs it in a sandboxed subprocess by default, with writes confined to the session workspace and outbound network denied where the operating system can enforce it. On Windows, outbound network is not enforced. For data you did not write yourself, use the Docker backend.",
+        text: "Wizard screens every program with a static code guard and runs it in a sandboxed subprocess by default. Writes are confined to the session workspace on every platform; on Linux and macOS, reads are limited and outbound network is denied. On Windows, sandboxed code can still read your files and reach the network. For data you did not write yourself, use the Docker backend with its network disabled.",
         a: (
           <p>
-            Wizard screens every program with a static code guard and runs it in a sandboxed subprocess by default, with
-            writes confined to the session workspace and outbound network denied where the operating system can enforce
-            it. On Windows, outbound network is not enforced. For data you did not write yourself, use the Docker
-            backend. The <InlineLink href="/security">security page</InlineLink> has the details and a self-test.
+            Wizard screens every program with a static code guard and runs it in a sandboxed subprocess by default.
+            Writes are confined to the session workspace on every platform; on Linux and macOS, reads are limited and
+            outbound network is denied. On Windows, sandboxed code can still read your files and reach the network. For
+            data you did not write yourself, use the Docker backend with its network disabled. The{" "}
+            <InlineLink href="/security">security page</InlineLink> has the details and a self-test.
           </p>
         ),
       },
@@ -113,13 +114,14 @@ const GROUPS: { title: string; items: Faq[] }[] = [
     items: [
       {
         q: "What do I need to run it?",
-        text: "macOS (Apple Silicon or Intel), Linux (x86-64 or ARM64) or Windows 10/11 (x86-64). Wizard needs Python 3.12+, Node.js 20+, uv and pnpm; wizard init installs whichever are missing. Ollama or LM Studio is needed only for local models. Docker is optional.",
+        text: "macOS (Apple Silicon or Intel), Linux (x86-64 or ARM64) or Windows 10/11 (x86-64). Wizard needs Python 3.12+, Node.js 20+, uv and pnpm; wizard init offers to install whichever are missing. Ollama or LM Studio is needed only for local models. Docker is optional.",
         a: (
           <p>
             macOS (Apple Silicon or Intel), Linux (x86-64 or ARM64) or Windows 10/11 (x86-64). Wizard needs Python 3.12+,
             Node.js 20+, uv and pnpm; <code className="font-mono text-foreground">wizard init</code> uses what you have and
             offers to install whatever is missing. Ollama or LM Studio is needed only for local models. Docker is
-            optional. Nothing needs administrator rights.
+            optional. The installers themselves do not need administrator rights; on Linux, installing a missing
+            prerequisite may ask for sudo.
           </p>
         ),
       },
@@ -137,22 +139,24 @@ const GROUPS: { title: string; items: Faq[] }[] = [
       },
       {
         q: "Do I need a GPU or a big model?",
-        text: "No. Two small Ollama models on a laptop are enough to be useful. Under 4B parameters Wizard runs a shorter loop; from about 7B it runs the full investigation.",
+        text: "No GPU is required. Small Ollama models run on a laptop. With a manager of 4B parameters or fewer, Wizard runs a shorter loop without the verification pass; a 7B manager gets the full investigation and needs about 16 GB of RAM alongside a 7B worker.",
         a: (
           <p>
-            No. Two small Ollama models on a laptop are enough to be useful. Under 4B parameters Wizard runs a shorter,
-            deterministic loop; from about 7B it runs the full investigation. See{" "}
+            No GPU is required, and small Ollama models run on a laptop. With a manager of 4B parameters or fewer, Wizard
+            runs a shorter loop without the verification pass. A 7B manager gets the full investigation and, with a 7B
+            worker, wants about 16 GB of RAM. See{" "}
             <InlineLink href="/providers#sizing">model sizing</InlineLink>.
           </p>
         ),
       },
       {
         q: "Is Docker required?",
-        text: "No. By default code runs in a sandboxed subprocess of the backend. Docker is an opt-in backend that gives each session its own container, and it is the stronger choice for untrusted data.",
+        text: "No. By default code runs in a sandboxed subprocess of the backend. Docker is an opt-in backend that gives each session its own container. Its network is open unless you set SANDBOX_NETWORK_DISABLED=true.",
         a: (
           <p>
             No. By default code runs in a sandboxed subprocess of the backend. Docker is an opt-in backend that gives each
-            session its own container, and it is the stronger choice for untrusted data.
+            session its own container. Its network is open unless you set{" "}
+            <code className="font-mono text-foreground">SANDBOX_NETWORK_DISABLED=true</code>.
           </p>
         ),
       },

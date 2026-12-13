@@ -51,7 +51,7 @@ export default function CloudPage() {
           </Card>
           <Card title="2. Add your own key" meta="Bring your own key">
             <p>
-              To keep going, or to upload your own data, add an OpenAI, Anthropic or Gemini API key. It is held in that
+              To keep going, or to analyse your own data, add an OpenAI, Anthropic or Gemini API key. It is held in that
               session's memory only and is not written to disk.
             </p>
           </Card>
@@ -76,7 +76,7 @@ export default function CloudPage() {
           rows={[
             ["Free demo questions", "5 per session, 20 per IP address per day"],
             ["Data mode", "cloud-only, with summaries only on by default"],
-            ["Code execution", "An isolated sandbox per session, with outbound network disabled"],
+            ["Code execution", "A sandbox per session, with outbound network disabled for Docker sandboxes"],
             ["Sandbox memory", "512 MB"],
             ["Upload size", "25 MB per file"],
             ["Idle session lifetime", "30 minutes idle, then the session, its files and its stored records are deleted"],

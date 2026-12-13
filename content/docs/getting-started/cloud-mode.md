@@ -7,7 +7,7 @@ Cloud Mode is Wizard's browser workspace served from a shared server, so you can
 ## Using the hosted demo
 
 1. **Ask about the demo data.** A three-table SaaS revenue dataset (`demo_orders.csv`, `demo_accounts.csv`, `demo_campaigns.csv`) is preloaded with a business glossary. Each browser session gets a few free questions on it.
-2. **Add your own key to continue.** To keep going, or to upload your own data, add an OpenAI, Anthropic or Gemini API key. It is held in your session's memory only and is never written to disk.
+2. **Add your own key to continue.** To keep going, or to analyse your own data, add an OpenAI, Anthropic or Gemini API key. It is held in your session's memory only and is never written to disk.
 3. **Install locally for real work.** Private data, local models, database connections and long sessions need a local install. See [Installation](installation.md).
 
 ## What is different from a local install
@@ -18,7 +18,7 @@ Hosted mode is a multi-visitor server, so it applies stricter defaults:
 |---|---|
 | Free demo questions | 5 per session, 20 per IP address per day |
 | Data mode | `cloud-only`, with "Summaries only" on by default |
-| Code execution | An isolated sandbox per session with outbound network disabled |
+| Code execution | A sandbox per session, with outbound network disabled for Docker sandboxes |
 | Sandbox memory | 512 MB |
 | Upload size | 25 MB |
 | Idle session lifetime | 30 minutes, then the session, its files and its records are deleted |

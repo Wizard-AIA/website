@@ -1,6 +1,6 @@
 # Installation
 
-Wizard runs on **macOS** (Apple Silicon and Intel), **Linux** (x86-64 and ARM64) and **Windows 10/11** (x86-64). Windows on ARM is not supported yet. Nothing on this page needs administrator rights.
+Wizard runs on **macOS** (Apple Silicon and Intel), **Linux** (x86-64 and ARM64) and **Windows 10/11** (x86-64). Windows on ARM is not supported yet. The installers do not need administrator rights.
 
 To see Wizard working before you install it, open the hosted [Cloud Mode web app](https://wizardw2-cloud.vercel.app) in your browser.
 
@@ -12,7 +12,7 @@ To see Wizard working before you install it, open the hosted [Cloud Mode web app
 
 | Requirement | Needed for | Notes |
 |---|---|---|
-| **Python 3.12+** | Always | `wizard init` finds what you already have and offers to install it if it is missing. |
+| **Python 3.12+** | Always | `wizard init` finds what you already have and offers to install it if it is missing (on Linux, through your package manager with `sudo`). |
 | **Node.js 20+** and **pnpm** | Always | Same: found or installed by `wizard init`. |
 | **uv** | Always | Same: found or installed by `wizard init`. |
 | **Ollama** or **LM Studio** | Local models only | Not needed if you only use a cloud provider. |
@@ -20,13 +20,13 @@ To see Wizard working before you install it, open the hosted [Cloud Mode web app
 
 These are minimums: anything newer works. `wizard init` finds tools installed by nvm, fnm, Volta, Homebrew or your system package manager.
 
-**Hardware.** Two small local models (for example a 3B instruct model and a 7B code model) run on a laptop. Two 7B models want roughly 14 GB of RAM to stay loaded together; see [Models & providers](/providers) for sizing.
+**Hardware.** No GPU is required. A 7B manager and a 7B worker want roughly 14 GB of RAM to stay loaded together, and get the full investigation with verification. A manager of 4B parameters or fewer fits smaller machines but runs a shorter loop without verification. See [Models & providers](/providers).
 
 ---
 
 ## 2. Installation Channels
 
-Nothing below needs administrator rights. Every channel installs the same release archive, and the installers check its SHA-256 against the release's `SHA256SUMS` before unpacking anything.
+The installers do not need administrator rights; on Linux, `wizard init` may ask for `sudo` if it installs a missing prerequisite through your package manager. Every channel installs the same release archive, and the installers check its SHA-256 against the release's `SHA256SUMS` before unpacking anything.
 
 The requirements above are minimums. `wizard init` uses whatever Python, Node.js, `uv` and `pnpm` your machine already has (nvm, fnm, Volta, Homebrew and system installs are all found), and only offers to install what is missing, at the current release.
 
@@ -244,10 +244,11 @@ The Linux host sandbox uses Landlock, which needs Linux 5.13 or newer with Landl
 cat /sys/kernel/security/lsm | grep -o landlock || echo "Landlock is not active on this kernel"
 ```
 
-Wizard reports what it can enforce on your machine on the **Settings** page, with a **Verify** button that tests each boundary. With `HOST_SANDBOX=require`, it refuses to run code when files or network cannot be contained.
+Wizard reports what it can enforce on your machine on the **Settings** page, where **Run Security Self-Test** tests each boundary. With `HOST_SANDBOX=require`, it refuses to run code when files or network cannot be contained.
 
-### Offline machines
-1. On a connected machine, download the wheels: `uv pip download -r requirements.txt -r requirements-local.txt -d /opt/wizard-wheels`.
-2. Set `DATA_MODE=local-only` in `backend/.env`.
-3. Pull local models into Ollama or LM Studio, for example `ollama pull qwen2.5:3b` and `ollama pull qwen2.5-coder:7b`.
-4. In `local-only` mode no model call leaves the machine and tools that reach the network, such as web search, are unavailable.
+### Keeping everything on the machine
+1. Set `DATA_MODE=local-only` in `backend/.env`, or run `wizard init --data-mode local-only`.
+2. Pull local models into Ollama or LM Studio, for example `ollama pull qwen2.5:7b` and `ollama pull qwen2.5-coder:7b`.
+3. In `local-only` mode no model call leaves the machine, cloud providers (including a custom gateway) are refused, and tools that reach the network, such as web search, are unavailable. Downloads you start yourself, such as models, packages and skills, still use the network.
+
+Installing on a machine with no internet access at all is not covered by these instructions yet.

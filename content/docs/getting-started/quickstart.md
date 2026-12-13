@@ -12,14 +12,16 @@ From a fresh install to your first verified answer. This takes about five minute
 wizard init
 ```
 
-`wizard init` is a menu: pick a **provider** (Ollama, LM Studio, Anthropic, OpenAI, Gemini or a custom gateway), paste an API key if that provider needs one, then pick a **manager** and a **worker** model from the models the provider actually offers. You never type a model name or a URL.
+`wizard init` is a menu: pick a **provider** (Ollama, LM Studio, Anthropic, OpenAI, Gemini or a custom gateway), paste an API key if that provider needs one, then pick a **manager** and a **worker** model from the models the provider actually offers. You pick from lists; only a custom gateway asks you to type its URL.
 
-For a fully local setup with Ollama, two small models are enough to start:
+For a fully local setup with Ollama, a 7B instruct model as the manager gets you the full investigation, including verification (about 16 GB of RAM for both models):
 
 ```bash
-ollama pull qwen2.5:3b          # manager: a plain instruct model
+ollama pull qwen2.5:7b          # manager: a plain instruct model
 ollama pull qwen2.5-coder:7b    # worker: a code model
 ```
+
+On a smaller machine, `qwen2.5:3b` works as the manager, but with a manager of 4B parameters or fewer Wizard runs a shorter loop with no verification pass.
 
 Do not put a reasoning model (one that thinks out loud, such as `deepseek-r1`) in the manager role; it is slow there. See [Models & providers](/providers).
 
@@ -55,7 +57,7 @@ Pick a **depth** in the composer:
 |---|---|
 | **Auto** | Wizard decides how deep to go. Greetings and quick questions are answered directly. |
 | **Fast** | One shot: no planning and no verification pass. |
-| **Deep** | Always investigates and verifies analysis questions, at any model size. |
+| **Deep** | Always investigates analysis questions, and verifies them when the manager is larger than 4B parameters. |
 
 ## 5. Watch it work
 
@@ -63,13 +65,13 @@ Every step streams as it happens: the manager's reasoning, each move and what it
 
 When a step fails, the traceback goes back to the worker and it repairs the code. When the output contradicts the plan, the manager changes the plan. You can press **Stop** at any time.
 
-Under 4B parameters Wizard runs a shorter loop: write the code, repair it if needed, answer. Choose **Deep** to get the full investigation with a small model.
+With a manager of 4B parameters or fewer, Wizard runs a shorter loop: write the code, repair it if needed, answer. Choosing **Deep** brings back the manager's step-by-step decisions, but not the verification pass.
 
 ## 6. Check the answer
 
 Before you rely on a result, look at three things beside it:
 
-1. **Verification**: the headline figure was recomputed a different way. It is marked verified, or flagged as a mismatch.
+1. **Verification**: the headline figure was recomputed a different way. It is marked verified, or flagged as a mismatch. (Skipped in Fast depth and with a manager of 4B parameters or fewer.)
 2. **Grounding**: any figure in the written answer that appears in no execution output is flagged.
 3. **Assumptions**: dropped nulls, inner joins, top-N cuts and similar choices, read from the code that actually ran.
 

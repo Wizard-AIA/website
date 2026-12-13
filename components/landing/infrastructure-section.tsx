@@ -176,8 +176,8 @@ export function InfrastructureSection() {
             <div className={`p-6 sm:p-8 border border-foreground/10 bg-foreground/[0.02] transition-all duration-700 delay-100 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}>
-              <span className="text-4xl sm:text-5xl lg:text-6xl font-display">4</span>
-              <span className="block text-sm text-muted-foreground mt-2">Layers of containment</span>
+              <span className="text-4xl sm:text-5xl lg:text-6xl font-display">3</span>
+              <span className="block text-sm text-muted-foreground mt-2">Layers on every run</span>
             </div>
 
             <div className={`p-6 sm:p-8 border border-foreground/10 bg-foreground/[0.02] transition-all duration-700 delay-200 ${

@@ -46,13 +46,14 @@ You can turn it on or off for one dataset or one connection, or leave it followi
 
 - **`local-only`:** cloud embedders are not used.
 - **`hybrid` and `cloud-only`:** a remote embedder, if you use one, receives the text **as written**, including whole reference documents and your questions. "Summaries only" does not filter embedding requests. Set `EMBEDDINGS_REMOTE_ENABLED=false` to embed on this machine only.
-- **When the embedder fails or is not allowed:** Wizard uses a local sentence-transformers model if one is installed, otherwise search ranks by keywords (BM25). A failure is shown with the model and the reason.
+- **When the embedder fails or is not allowed:** Wizard uses a local sentence-transformers model if one is installed, otherwise search ranks by keywords (BM25 for memories and schemas, word overlap for documents). A failure is shown with the model and the reason.
 
 ---
 
 ## 5. API keys
 
-- Keys are saved in `credentials.json` in Wizard's settings directory (`~/Library/Application Support/Wizard` on macOS, `~/.config/wizard` on Linux, `%APPDATA%\Wizard` on Windows). The file is restricted to your user account, including its ACL on Windows.
+- A key passed to `wizard init` (for example `--gemini-key`) is written to `backend/.env` inside the installed version's folder.
+- A key added in the app is saved in `credentials.json` in Wizard's settings directory (`~/Library/Application Support/Wizard` on macOS, `~/.config/wizard` on Linux, `%APPDATA%\Wizard` on Windows). That file is restricted to your user account, including its ACL on Windows.
 - The API never returns a stored key. The workspace shows only its last four characters so you can tell two keys apart.
 - `wizard init` shows each pasted character as `•` and checks the key with the provider straight away.
 

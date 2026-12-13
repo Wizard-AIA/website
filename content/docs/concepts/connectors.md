@@ -52,7 +52,7 @@ Attach the documents that explain your data, such as a data dictionary, a metric
 
 - **Formats:** PDF, Word (`.docx`), Markdown, plain text, reStructuredText and HTML.
 - **How they are used:** when a question depends on what a column, an acronym or a business rule means, the manager consults the documents mid-investigation, and each retrieved passage is shown as a source with its location in the document.
-- **Retrieval:** semantic search and BM25 keyword search, combined with reciprocal rank fusion, with optional cross-encoder reranking. Without an embedding model, ranking falls back to keywords and the workspace says so.
+- **Retrieval:** semantic search and word-overlap matching, combined with reciprocal rank fusion, with optional cross-encoder reranking (`RAG_RERANK_ENABLED`). Without an embedding model, ranking falls back to word overlap and the workspace says so.
 - **Privacy:** documents are sent to a cloud model as text when one is in use. "Summaries only" covers datasets, not documents. See [Data modes & privacy](data-modes-and-privacy.md).
 
 ---

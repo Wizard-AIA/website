@@ -45,8 +45,8 @@ export default function SecurityPage() {
       <Section
         id="layers"
         eyebrow="Defence in depth"
-        title="Four layers before code touches anything"
-        intro="Each layer assumes the one before it can fail."
+        title="Layers before code touches anything"
+        intro="Every run passes the code guard, then runs in either the OS sandbox or a container, inside a workspace scoped to its session. Each layer assumes the one before it can fail."
       >
         <CardGrid>
           <Card title="1. Static code guard" meta="Before execution">
@@ -56,22 +56,26 @@ export default function SecurityPage() {
               workspace. Malformed code is treated as a typo for the model to fix, not as an attack.
             </p>
           </Card>
-          <Card title="2. OS-native sandbox" meta="EXECUTION_BACKEND=host (default)">
+          <Card title="2a. OS-native sandbox" meta="EXECUTION_BACKEND=host (default)">
             <p>
               Each session gets its own subprocess, restricted by the operating system. Writes are confined to the
-              session workspace, outbound network is denied, and memory and process counts are capped where the OS
-              allows it.
+              session workspace and memory and process counts are capped. On Linux and macOS, outbound network is
+              denied and reads are limited to the paths Wizard grants.
             </p>
           </Card>
-          <Card title="3. Container isolation" meta="EXECUTION_BACKEND=docker (opt-in)">
+          <Card title="2b. Container isolation" meta="EXECUTION_BACKEND=docker (opt-in)">
             <p>
-              One container per session with all capabilities dropped, no-new-privileges, memory and PID limits and a
-              per-execution timeout. Set <code className="font-mono text-foreground">SANDBOX_DOCKER_RUNTIME=runsc</code>{" "}
-              to run it under gVisor.
+              Instead of the OS sandbox: one container per session with all capabilities dropped, no-new-privileges,
+              memory and PID limits and a per-execution timeout. Only the session workspace is mounted. Set{" "}
+              <code className="font-mono text-foreground">SANDBOX_DOCKER_RUNTIME=runsc</code> to run it under gVisor.
             </p>
           </Card>
-          <Card title="4. Scoped workspace" meta="Every backend">
-            <p>Each session reads and writes only its own workspace directory. Code is never run inside the Wizard API process, which holds your keys.</p>
+          <Card title="3. Scoped workspace" meta="Host and Docker backends">
+            <p>
+              Each session writes only to its own workspace directory. With the host or Docker backend, code never runs
+              inside the Wizard API process, which holds your keys. The <code className="font-mono text-foreground">inprocess</code>{" "}
+              backend, used only when starting a process is forbidden, has no isolation.
+            </p>
           </Card>
         </CardGrid>
       </Section>
@@ -84,27 +88,35 @@ export default function SecurityPage() {
       >
         <DataTable
           caption="Host sandbox by platform"
-          headers={["Platform", "Mechanism", "Writes outside workspace", "Outbound network"]}
+          headers={["Platform", "Mechanism", "Writes outside workspace", "Reads outside workspace", "Outbound network"]}
           rows={[
-            ["Linux", "Landlock and a seccomp filter", "Blocked", "Denied (loopback allowed)"],
-            ["macOS", "Deny-by-default sandbox-exec profile", "Blocked", "Denied"],
-            ["Windows 10/11", "Job object and Low integrity level", "Blocked", <strong key="w" className="text-foreground font-medium">Not enforced</strong>],
-            ["Docker (any OS)", "Container per session, cap_drop=ALL", "Blocked", "Configurable"],
+            ["Linux", "Landlock and a seccomp filter", "Blocked (needs Landlock, Linux 5.13+)", "Limited", "Denied, loopback included"],
+            ["macOS", "Deny-by-default sandbox-exec profile", "Blocked", "Limited", "Denied, loopback included"],
+            [
+              "Windows 10/11",
+              "Job object and Low integrity level",
+              "Blocked",
+              <strong key="wr" className="text-foreground font-medium">Not limited</strong>,
+              <strong key="wn" className="text-foreground font-medium">Not enforced</strong>,
+            ],
+            ["Docker (any OS)", "Container per session, cap_drop=ALL", "Blocked", "Only the workspace is mounted", <span key="dn">Open unless <code className="font-mono text-foreground">SANDBOX_NETWORK_DISABLED=true</code></span>],
           ]}
         />
         <div className="mt-6 grid gap-6 md:grid-cols-2">
           <Prose>
             <p>
               <strong>HOST_SANDBOX</strong> controls how strict the host backend is. <code>best-effort</code> (the
-              default) applies whatever the OS supports. <code>require</code> refuses to run code at all when files or
-              network cannot be contained. Since v1.0.16 code is refused, not run somewhere weaker, when its sandbox
-              cannot start.
+              default) applies whatever the OS supports, so on a Linux kernel without Landlock, writes are not confined.{" "}
+              <code>require</code> refuses to run code at all when files or network cannot be contained. Since v1.0.16
+              code is refused, not run somewhere weaker, when its sandbox cannot start.
             </p>
           </Prose>
           <Prose>
             <p>
-              <strong>For data or questions you did not write yourself</strong>, use the Docker backend. A dataset can
-              carry text that tries to steer the model, and the container is the strongest boundary Wizard offers.
+              <strong>For data or questions you did not write yourself</strong>, use the Docker backend with{" "}
+              <code>SANDBOX_NETWORK_DISABLED=true</code>, or the host backend with <code>HOST_SANDBOX=require</code> on
+              Linux or macOS. A dataset can carry text that tries to steer the model. On Windows, generated code can read
+              your files and reach the network, so use Docker there.
             </p>
           </Prose>
         </div>
@@ -117,9 +129,10 @@ export default function SecurityPage() {
       >
         <Prose>
           <p>
-            Open <strong>Settings</strong> and press <strong>Verify</strong>. Wizard spawns a probe inside the sandbox
-            that tries to write outside the workspace, open an outbound connection and allocate past the memory ceiling,
-            and reports what stopped each attempt. The same check is available from the command line:
+            On the host backend, open <strong>Settings</strong> and press <strong>Run Security Self-Test</strong>. Wizard
+            spawns a probe inside the sandbox that tries to write outside the workspace, open an outbound connection and
+            allocate past the memory ceiling, and reports what stopped each attempt. The same check is available from the
+            command line (add an <code>X-API-Key</code> header if you set <code>API_KEY</code>):
           </p>
         </Prose>
         <pre className="mt-4 overflow-x-auto border border-border bg-black px-4 py-3 font-mono text-sm text-white/90">
@@ -137,9 +150,9 @@ export default function SecurityPage() {
           caption="Data modes"
           headers={["Mode", "Models allowed", "What can leave the machine"]}
           rows={[
-            ["local-only", "Ollama, LM Studio and other local servers", "Nothing goes to a cloud model, and tools that reach the network themselves, such as web search, are unavailable."],
+            ["local-only", "Ollama and LM Studio only", "Nothing goes to a cloud model, and tools that reach the network themselves, such as web search, are unavailable."],
             ["hybrid", "Local and cloud, chosen per role", "Prompts for the roles you put on a cloud model."],
-            ["cloud-only", "Anthropic, OpenAI, Gemini or a custom gateway", "Prompts for every role."],
+            ["cloud-only", "Anthropic, OpenAI, Gemini or a custom gateway (even one on your own machine)", "Prompts for every role."],
           ]}
         />
         <div className="mt-6">
@@ -164,7 +177,7 @@ export default function SecurityPage() {
           </Card>
           <Card title="Exposing it to a network">
             <p>
-              Set <code className="font-mono text-foreground">API_KEY</code> (mutating routes then require{" "}
+              Set <code className="font-mono text-foreground">API_KEY</code> (API routes then require{" "}
               <code className="font-mono text-foreground">X-API-Key</code>), a narrow{" "}
               <code className="font-mono text-foreground">CORS_ALLOW_ORIGINS</code>, and put it behind the{" "}
               <code className="font-mono text-foreground">production</code> nginx profile.

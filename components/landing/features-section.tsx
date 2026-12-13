@@ -19,7 +19,7 @@ const features = [
   {
     number: "03",
     title: "Hybrid Vector Search & Reranking",
-    description: "Reference documents are retrieved with semantic and BM25 keyword search combined by reciprocal rank fusion, with optional cross-encoder reranking. Without an embedding model it falls back to word overlap and says so.",
+    description: "Reference documents are retrieved by combining semantic search with word-overlap matching, so a question about what a column means finds the passage that defines it. Without an embedding model it falls back to word overlap and says so.",
     stats: { value: "RRF", label: "hybrid vector retrieval" },
   },
   {

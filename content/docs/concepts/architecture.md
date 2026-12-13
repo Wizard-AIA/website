@@ -84,7 +84,7 @@ Wizard decouples analytical intelligence into three first-class, independently c
 
 ## Dynamic Hybrid Vector & BM25 Search Engine
 
-Wizard incorporates a dual-retriever search pipeline combining exact lexical keyword search with dense vector embeddings:
+Memory and schema retrieval combine exact lexical keyword search with dense vector embeddings. Reference documents use the same fusion and optional reranking, with word-overlap matching in place of BM25:
 
 1. **Dense Vector KNN (`sqlite-vec`):** Cosine distance vector indexing powered by native C/SQLite vector extensions.
 2. **Lexical Keyword Search (FTS5 BM25):** Full-text search matching precise column names, table identifiers, and analytical terms.

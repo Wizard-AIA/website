@@ -1,6 +1,6 @@
 # Answers & Verification
 
-A model can write a confident, plausible and wrong number. Wizard's answers come with three checks, so you can tell which numbers to trust and which to look at again. All three are on by default.
+A model can write a confident, plausible and wrong number. Wizard's answers come with three checks, so you can tell which numbers to trust and which to look at again. The grounding check and the assumptions list run on every answer. Second-route verification runs when the conditions below are met.
 
 ---
 
@@ -12,7 +12,13 @@ After the investigation, the manager asks for the headline result to be re-deriv
 
 **What it does not catch:** a question that was misunderstood in the first place. If both routes answer the wrong question, they agree.
 
-Verification is skipped in **Fast** depth, and it is the first thing Wizard gives up when a turn is about to hit its time limit.
+**When it does not run:**
+
+- With a manager model of **4B parameters or fewer** (the compact tier), even in **Deep** depth. Use a larger manager, or pin `AGENT_TIER=balanced`, to get it.
+- In **Fast** depth.
+- On simple single-figure questions that Auto answers directly.
+- When the result came from the cache, because re-deriving an identical result would add nothing.
+- When a turn is about to hit its time limit: verification is the first thing Wizard gives up.
 
 ## 2. Grounding check (`AGENT_GROUNDING_CHECK`)
 

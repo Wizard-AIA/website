@@ -51,6 +51,8 @@ export default function PrivacyPage() {
               ["You connect a database or object store", "That database or store, with the credentials you saved."],
               ["You run wizard update or an installer", "GitHub, to download the release and its checksums."],
               ["You install a skill or a model", "GitHub for skills; your model server for models."],
+              ["The agent searches the web (hybrid or cloud-only mode only)", "DuckDuckGo, with the search query."],
+              ["Code in a Docker sandbox with network enabled installs a package", "The Python package index."],
               ["You set OTLP_ENDPOINT", "Your tracing collector. In local-only mode, spans bound for another machine are dropped."],
             ]}
           />

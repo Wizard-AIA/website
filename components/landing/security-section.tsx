@@ -85,7 +85,7 @@ export function SecuritySection() {
             isVisible ? "opacity-100" : "opacity-0"
           }`}>
             <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl">
-              Generated code is untrusted by default. Four layers apply before it ever touches your filesystem or the network.
+              Generated code is untrusted by default. Every run passes a code guard, then runs in an OS sandbox or a container, inside a workspace scoped to its session.
             </p>
           </div>
         </div>
@@ -112,8 +112,8 @@ export function SecuritySection() {
             <div className="relative z-10">
               <span className="font-mono text-sm text-muted-foreground">Verify it, don&apos;t trust it</span>
               <div className="mt-8">
-                <span className="text-7xl lg:text-8xl font-display">4</span>
-                <span className="block text-muted-foreground mt-2">layers before code touches your files</span>
+                <span className="text-7xl lg:text-8xl font-display">3</span>
+                <span className="block text-muted-foreground mt-2">layers on every run</span>
               </div>
             </div>
             

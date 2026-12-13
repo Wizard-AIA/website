@@ -1,6 +1,6 @@
 # Execution & Sandboxing
 
-Wizard runs code that a model wrote, so it treats that code as untrusted. Four layers apply: a static code guard before execution, OS-native containment of the subprocess, optional per-session containers, and a workspace scoped to each session. What each platform can enforce differs, and Wizard reports it rather than assuming it. For a summary, see the [Security page](/security).
+Wizard runs code that a model wrote, so it treats that code as untrusted. Every run passes a static code guard, then runs either in an OS-contained subprocess (the default) or in a per-session container, inside a workspace scoped to its session. What each platform can enforce differs, and Wizard reports it rather than assuming it. For a summary, see the [Security page](/security).
 
 ---
 

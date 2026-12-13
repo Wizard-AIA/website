@@ -59,8 +59,8 @@ export default function ProvidersPage() {
         />
         <p className="mt-6 text-sm text-muted-foreground max-w-2xl leading-relaxed">
           <code className="font-mono text-foreground">wizard init</code> lists the providers, asks for a key only when one is
-          needed, checks it with the provider straight away and then offers the models that provider actually has. You
-          never type a model name or a URL.
+          needed, checks it with the provider straight away and then offers the models that provider actually has, so
+          you pick models from a list. A custom gateway is the one case where you type its URL.
         </p>
       </Section>
 
@@ -72,7 +72,7 @@ export default function ProvidersPage() {
       >
         <CardGrid columns={3}>
           <Card title="Manager" meta="MODEL_NAME">
-            <p>Plans, decides the next step, reads results and writes the answer. Three to five calls per question.</p>
+            <p>Plans, decides the next step, reads results and writes the answer. Its size also sets how much investigation Wizard does.</p>
           </Card>
           <Card title="Worker" meta="WORKER_MODEL_NAME">
             <p>Writes the Python for each step and repairs it when it fails. Called once per step.</p>
@@ -93,22 +93,35 @@ export default function ProvidersPage() {
         </div>
       </Section>
 
-      <Section id="local" eyebrow="Fully local" title="Two small models are enough to start">
+      <Section id="local" eyebrow="Fully local" title="Pick models for your machine">
         <Prose>
           <p>
             You do not need a terminal to get models: the <strong>Models</strong> page in Wizard installs them for you,
-            with starter picks for each provider and progress shown in the page. If you prefer the command line, a code
-            model and a small instruct model are a good split:
+            with starter picks for each provider and progress shown in the page. If you prefer the command line, these
+            are two good starting points. The manager's size decides how much Wizard does, so it matters more than the
+            worker's.
           </p>
         </Prose>
-        <div className="mt-4 max-w-2xl space-y-3">
-          <CopyCommand
-            lines={[
-              "ollama pull qwen2.5:3b            # manager: plain instruct model",
-              "ollama pull qwen2.5-coder:7b      # worker: code model",
-              "ollama pull embeddinggemma        # optional: embeddings",
-            ]}
-          />
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          <div>
+            <p className="mb-3 text-sm text-foreground">Full investigation with verification (about 16 GB of RAM)</p>
+            <CopyCommand
+              lines={[
+                "ollama pull qwen2.5:7b            # manager: plain instruct model",
+                "ollama pull qwen2.5-coder:7b      # worker: code model",
+                "ollama pull embeddinggemma        # optional: embeddings",
+              ]}
+            />
+          </div>
+          <div>
+            <p className="mb-3 text-sm text-foreground">Smaller machines (short loop, no verification pass)</p>
+            <CopyCommand
+              lines={[
+                "ollama pull qwen2.5:3b            # manager: plain instruct model",
+                "ollama pull qwen2.5-coder:7b      # worker: code model",
+              ]}
+            />
+          </div>
         </div>
         <div className="mt-6">
           <Prose>
@@ -127,8 +140,9 @@ export default function ProvidersPage() {
             A cloud provider needs only an API key. Which roles may use it is decided by your{" "}
             <InlineLink href="/docs/concepts/data-modes-and-privacy">data mode</InlineLink>: <code>local-only</code>{" "}
             refuses cloud models outright, <code>hybrid</code> lets you mix per role, and <code>cloud-only</code> uses
-            cloud models for everything. Keys are stored in Wizard's settings directory on your machine and are never
-            printed back.
+            cloud models for everything. Keys stay on your machine and are never printed back: a key passed to{" "}
+            <code>wizard init</code> goes into the install's <code>backend/.env</code>, and a key added in the app goes
+            into an owner-only <code>credentials.json</code> in Wizard's settings directory.
           </p>
         </Prose>
         <div className="mt-4 max-w-2xl">
@@ -139,11 +153,11 @@ export default function ProvidersPage() {
       <Section id="sizing" eyebrow="Hardware" title="How big a model do you need?">
         <DataTable
           caption="Model size guidance"
-          headers={["Model size", "What Wizard does"]}
+          headers={["Manager model size", "What Wizard does"]}
           rows={[
-            ["Under 4B parameters", "A short, deterministic loop: write the code, repair it, answer. About three model calls per question."],
-            ["7B and up", "The full investigation: the manager decides each step, revises the plan and verifies the result."],
-            ["Any size, Deep selected", "The full investigation, whatever the model size."],
+            ["4B parameters or fewer", "A short, deterministic loop: write the code, repair it, answer. About three model calls per question, and no verification pass."],
+            ["Larger than 4B (7B and up is the useful range)", "The full investigation: the manager decides each step, revises the plan and verifies the result."],
+            ["4B or fewer, Deep selected", "The manager decides each step again, but there is still no verification pass."],
           ]}
         />
         <p className="mt-6 text-sm text-muted-foreground max-w-2xl leading-relaxed">
