@@ -100,7 +100,7 @@ export default function AboutPage() {
           rows={[
             ["Current release", <span key="v">v{LATEST_VERSION} · <InlineLink href="/changelog">changelog</InlineLink></span>],
             ["License", "BSD 3-Clause"],
-            ["Runs on", "macOS (Apple Silicon and Intel), Linux (x86-64 and ARM64), Windows 10/11 (x86-64)"],
+            ["Runs on", "macOS (Apple Silicon and Intel), Windows 10/11 (x86-64), Linux (x86-64 and ARM64), or Docker on any of them"],
             ["Built with", "Python and FastAPI (agent and API), Next.js (workspace), Go (the wizard CLI)"],
             ["Model providers", "Ollama, LM Studio, Anthropic, OpenAI, Gemini, any OpenAI-compatible gateway"],
             ["Testing", "Over 1,900 backend tests and 35 GitHub Actions workflows, including fuzzing and mutation testing"],

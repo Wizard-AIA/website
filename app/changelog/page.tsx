@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { PageGlow } from "@/components/page-glow"
 import { ArrowUpRight, Rocket, Sparkles, BookOpen } from "lucide-react"
 import { Navigation } from "@/components/landing/navigation"
 import { FooterSection } from "@/components/landing/footer-section"
@@ -26,7 +27,8 @@ function formatDate(iso: string) {
 
 export default function ChangelogPage() {
   return (
-    <main className="relative min-h-screen overflow-x-hidden bg-black text-white">
+    <main className="relative isolate min-h-screen overflow-x-hidden bg-black text-white">
+      <PageGlow />
       <Navigation />
 
       {/* Header */}

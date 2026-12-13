@@ -88,3 +88,25 @@ export function formatBytes(bytes: number): string {
   if (!bytes || bytes <= 0) return "";
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
+
+// One install command per platform, taken from the Wizard-w2 README's Install
+// section. The landing page, /download and /cli all show these, so the four
+// platforms read the same everywhere.
+const AFTER_INSTALL = "Then run wizard init, then wizard start.";
+export const DOCKER_COMMAND =
+  "git clone https://github.com/Wizard-AIA/Wizard-w2.git && cd Wizard-w2 && docker compose up --build -d";
+
+export const INSTALL_TABS = [
+  { id: "macos", label: "macOS", os: "mac", command: "brew install Wizard-AIA/wizard/wizard", next: AFTER_INSTALL },
+  { id: "windows", label: "Windows", os: "windows", command: "irm https://wizardw2.vercel.app/install.ps1 | iex", next: `Open a new PowerShell window. ${AFTER_INSTALL}` },
+  { id: "linux", label: "Linux", os: "linux", command: "curl -fsSL https://wizardw2.vercel.app/install.sh | sh", next: `Open a new terminal. ${AFTER_INSTALL}` },
+  { id: "docker", label: "Docker", command: DOCKER_COMMAND, next: "Then open http://localhost:3000. Works on any system with Docker." },
+] as const;
+
+// The same four, plus the other supported ways in, for /download.
+export const ALL_INSTALL_TABS = [
+  ...INSTALL_TABS,
+  { id: "scoop", label: "Windows (Scoop)", command: "scoop install https://github.com/Wizard-AIA/Wizard-w2/releases/latest/download/wizard.json", next: AFTER_INSTALL },
+  { id: "script-mac", label: "macOS (no Homebrew)", command: "curl -fsSL https://wizardw2.vercel.app/install.sh | sh", next: `Open a new terminal. ${AFTER_INSTALL}` },
+  { id: "brew-linux", label: "Linux (Homebrew)", command: "brew install Wizard-AIA/wizard/wizard", next: AFTER_INSTALL },
+] as const;

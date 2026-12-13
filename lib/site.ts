@@ -14,19 +14,18 @@ export interface SiteLink {
 }
 
 // Primary header navigation. Kept short on purpose: the footer carries the rest.
-// Docs, the web app and Download sit on the right of the header, so they are
-// not repeated here.
+// The web app, GitHub and Download sit on the right of the header.
 export const PRIMARY_NAV: SiteLink[] = [
   { name: "Features", href: "/features" },
   { name: "Security", href: "/security" },
   { name: "Providers", href: "/providers" },
   { name: "Cloud", href: "/cloud" },
+  { name: "Docs", href: "/docs" },
   { name: "About", href: "/about" },
 ]
 
 // Secondary links shown in the mobile menu under the primary ones.
 export const MOBILE_SECONDARY_NAV: SiteLink[] = [
-  { name: "Documentation", href: "/docs" },
   { name: "CLI reference", href: "/cli" },
   { name: "Changelog", href: "/changelog" },
   { name: "FAQ", href: "/faq" },

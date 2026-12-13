@@ -26,6 +26,21 @@ export default [
     },
   },
   {
+    // The rendered-experience eval: Node, plus browser globals inside page.evaluate callbacks.
+    files: ["evals/**/*.mjs"],
+    languageOptions: {
+      globals: {
+        console: "readonly",
+        process: "readonly",
+        URL: "readonly",
+        window: "readonly",
+        document: "readonly",
+        getComputedStyle: "readonly",
+        Navigator: "readonly",
+      },
+    },
+  },
+  {
     rules: {
       "@typescript-eslint/no-explicit-any": "warn",
       "@typescript-eslint/no-unused-vars": ["warn", { 

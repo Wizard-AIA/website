@@ -16,7 +16,7 @@ const sections = [
   {
     title: "Getting Started",
     description:
-      "Install on macOS, Linux or Windows, ask your first question, try Cloud Mode, and upgrade without losing your history.",
+      "Install on macOS, Windows, Linux or Docker, ask your first question, try Cloud Mode, and upgrade without losing your history.",
     href: "/docs/getting-started/installation",
   },
   {
