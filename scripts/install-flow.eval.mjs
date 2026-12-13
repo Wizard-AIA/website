@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import net from "node:net";
 import { join } from "node:path";
@@ -27,6 +27,12 @@ const platforms = [
     id: "linux",
     platform: "Linux x86_64",
     userAgent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
+  },
+  {
+    name: "unsupported/mobile",
+    id: "macos",
+    platform: "Linux armv8l",
+    userAgent: "Mozilla/5.0 (Linux; Android 14; Mobile) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36",
   },
 ];
 const installTabs = [
@@ -83,6 +89,30 @@ async function assertRenderedTab(page, tab) {
   await page.getByText(tab.next, { exact: true }).waitFor({ state: "visible" });
 }
 
+function findChromiumExecutable() {
+  const candidates = [
+    process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH,
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
+    "/usr/bin/google-chrome",
+    chromium.executablePath(),
+  ].filter(Boolean);
+  return candidates.find(existsSync);
+}
+
+function installChromium() {
+  const result = spawnSync(
+    process.execPath,
+    [join(root, "node_modules", "playwright", "cli.js"), "install", "chromium"],
+    { cwd: root, stdio: "inherit" },
+  );
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw new Error("Playwright could not install Chromium.");
+  const executablePath = chromium.executablePath();
+  if (!existsSync(executablePath)) throw new Error("Playwright installed Chromium but its executable is missing.");
+  return executablePath;
+}
+
 async function run() {
   if (!existsSync(nextCli)) throw new Error("Install project dependencies before running this evaluation.");
 
@@ -111,11 +141,10 @@ async function run() {
   try {
     const baseUrl = `http://127.0.0.1:${port}`;
     await waitForServer(server, baseUrl, output);
-    const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
-      ?? ["/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/google-chrome"].find(existsSync);
+    const executablePath = findChromiumExecutable() ?? installChromium();
     browser = await chromium.launch({
       headless: true,
-      ...(executablePath ? { executablePath } : {}),
+      executablePath,
     });
 
     for (const route of routes) {
